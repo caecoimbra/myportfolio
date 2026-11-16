@@ -37,7 +37,7 @@ O comando verifica a sintaxe do JavaScript. As verificações de navegação e l
 ## Funcionalidades
 
 - Paletas Cobre, Neblina e Íris, com preferência persistida neste navegador.
-- Moeda da apresentação com a arte anterior e um espaço provisório para foto. Passar o mouse, clicar, tocar, usar o teclado ou arrastar horizontalmente alterna as faces, com algumas rotações. A primeira rolagem com a moeda visível a vira uma única vez, desde que não tenha havido interação anterior. O botão com ícone pausa a flutuação. Com movimento reduzido, os giros automáticos e as animações ficam desativados.
+- Moeda da apresentação com a marca Caê e detalhes de gravação na frente e um espaço provisório para foto no verso. Passar o mouse, clicar, tocar, usar o teclado ou arrastar horizontalmente alterna as faces, com algumas rotações. A primeira rolagem com a moeda visível a vira uma única vez, desde que não tenha havido interação anterior. O botão com ícone pausa a flutuação. Com movimento reduzido, os giros automáticos e as animações ficam desativados.
 - Conteúdo em português e inglês, com idioma persistido.
 - Navegação móvel, linha do tempo com detalhes expansíveis e seletor de idioma adicional na seção pessoal.
 - Download do currículo, contatos diretos e botão de copiar e-mail com retorno de sucesso ou alternativa manual.
