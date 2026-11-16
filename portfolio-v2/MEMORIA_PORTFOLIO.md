@@ -32,6 +32,8 @@ Após a primeira prévia, Caetano pediu uma flutuação mais perceptível, sem l
 
 Caetano aprovou a velocidade atual da flutuação. Pediu que a face inicial use a marca Caê gravada e detalhes visuais que lembrem uma moeda, em substituição à arte com `cc.`. A nova arte é uma proposta em avaliação. A foto ainda não foi tirada: manter o verso identificado como provisório e retomar o assunto mais tarde.
 
+Para evitar que uma rolagem rápida esconda o primeiro giro, Caetano pediu para testar uma interrupção apenas no primeiro gesto de rolagem descendente com a moeda visível. O gesto seguinte deve rolar normalmente; não interceptar se a moeda já foi acionada ou se há preferência por movimento reduzido. Esta é uma exceção pontual em avaliação à diretriz de rolagem nativa, não uma autorização para scroll-jacking em outras partes. Testar especialmente mouse, trackpad, teclado e toque; mecanismos que não permitem cancelar o gesto podem continuar a rolar normalmente.
+
 ## Seção de projetos: ideia futura, ainda não aprovada
 
 A seção ficará reservada enquanto os projetos são desenvolvidos. O portfólio não será divulgado antes de ter pelo menos quatro projetos. A apresentação prevista inclui imagem de prévia, título, descrição e acesso à demonstração; o desenho final será discutido quando houver material real.
