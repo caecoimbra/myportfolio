@@ -6,7 +6,7 @@ const translations = {
     heroEyebrow: 'DESENVOLVIMENTO WEB · BRASIL', heroPosition: 'Desenvolvimento web.<br>Uma trajetória com pessoas.',
     heroDescription: 'Neste universo de interfaces, atendimento, treinamento e liderança operacional, aprendi a olhar para as necessidades de cada pessoa. Hoje, trago essa experiência para pensar e propor soluções digitais, desde o brainstorm até a implementação.',
     heroCta: 'Conheça minha trajetória', heroContact: 'Vamos conversar', heroNote: 'Uma nova fase. Um projeto de cada vez.', folioCaption: 'Espaço para criar.',
-    coinHint: 'Clique, toque ou arraste para girar <span aria-hidden="true">↻</span>', coinPhotoEyebrow: 'OUTRO LADO', coinPhotoTitle: 'Foto em breve', coinPhotoNote: 'ESPAÇO RESERVADO',
+    coinHint: 'Passe o mouse, clique, toque ou arraste para girar.', coinPhotoEyebrow: 'OUTRO LADO', coinPhotoTitle: 'Foto em breve', coinPhotoNote: 'ESPAÇO RESERVADO',
     coinShowPhoto: 'Virar moeda para ver o espaço da foto', coinShowArt: 'Virar moeda para ver a arte', coinStatusArt: 'Frente da moeda: arte do portfólio.', coinStatusPhoto: 'Verso da moeda: espaço reservado para foto.', coinPause: 'Pausar flutuação', coinResume: 'Retomar flutuação',
     perspectiveEyebrow: 'A MINHA BAGAGEM?', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
     perspectiveDescription: 'Minha trajetória reúne desenvolvimento de interfaces e soluções, relacionamento, treinamento e liderança. Entre todos os elementos dela, surge o meu contexto: criar experiências digitais claras, úteis e otimizadas.', downloadCv: 'Baixar currículo',
@@ -28,7 +28,7 @@ const translations = {
     heroEyebrow: 'WEB DEVELOPMENT · BRAZIL', heroPosition: 'Web development.<br>A background working with people.',
     heroDescription: 'Through interface work, customer service, training and operational leadership, I learned to pay attention to each person’s needs. Today I bring that experience to thinking through and proposing digital solutions, from brainstorming to implementation.',
     heroCta: 'Explore my background', heroContact: 'Let’s talk', heroNote: 'A new chapter. One project at a time.', folioCaption: 'Room to create.',
-    coinHint: 'Click, tap or drag to turn <span aria-hidden="true">↻</span>', coinPhotoEyebrow: 'OTHER SIDE', coinPhotoTitle: 'Photo coming soon', coinPhotoNote: 'SPACE RESERVED',
+    coinHint: 'Hover, click, tap or drag to turn.', coinPhotoEyebrow: 'OTHER SIDE', coinPhotoTitle: 'Photo coming soon', coinPhotoNote: 'SPACE RESERVED',
     coinShowPhoto: 'Turn the coin to see the photo space', coinShowArt: 'Turn the coin to see the artwork', coinStatusArt: 'Front of the coin: portfolio artwork.', coinStatusPhoto: 'Back of the coin: space reserved for a photo.', coinPause: 'Pause floating', coinResume: 'Resume floating',
     perspectiveEyebrow: 'MY BACKGROUND?', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
     perspectiveDescription: 'My background brings together interface and solution development, relationships, training and leadership. Together, these experiences shape my context: creating clear, useful and optimized digital experiences.', downloadCv: 'Download résumé (PT)',
@@ -91,7 +91,7 @@ function setLanguage(nextLanguage) {
   document.querySelector('#copy-email').title = copy.copyLabel;
   document.querySelector('.contact__arrow').setAttribute('aria-label', copy.emailLabel);
   heroCoin.setAttribute('aria-label', heroCoin.dataset.face === 'art' ? copy.coinShowPhoto : copy.coinShowArt);
-  coinMotion.textContent = heroCoin.dataset.motion === 'paused' ? copy.coinResume : copy.coinPause;
+  updateCoinMotionControl();
   if (coinStatus.textContent) coinStatus.textContent = heroCoin.dataset.face === 'art' ? copy.coinStatusArt : copy.coinStatusPhoto;
   document.querySelector('#copy-feedback').textContent = '';
   savePreference('cc-language', language);
@@ -120,8 +120,9 @@ function closeNavigation() {
 let coinVisited = false;
 let coinPointer = null;
 let suppressCoinClick = false;
-let scrollIntentAt = 0;
-let coinVisibleAtScrollIntent = false;
+let coinRotation = 0;
+let coinSpinning = false;
+let coinScrollReady = false;
 
 function coinIsVisible() {
   const rect = heroCoin.getBoundingClientRect();
@@ -129,13 +130,25 @@ function coinIsVisible() {
 }
 
 function turnCoin() {
+  if (coinSpinning) return;
   coinVisited = true;
   const showingPhoto = heroCoin.dataset.face === 'art';
   heroCoin.dataset.face = showingPhoto ? 'photo' : 'art';
+  coinRotation += 900;
+  heroCoin.style.setProperty('--coin-rotation', `${coinRotation}deg`);
   const copy = translations[language];
   heroCoin.setAttribute('aria-label', showingPhoto ? copy.coinShowArt : copy.coinShowPhoto);
   coinStatus.textContent = showingPhoto ? copy.coinStatusPhoto : copy.coinStatusArt;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    coinSpinning = true;
+    setTimeout(() => { coinSpinning = false; }, 1600);
+  }
 }
+
+heroCoin.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  turnCoin();
+});
 
 heroCoin.addEventListener('click', event => {
   if (suppressCoinClick) { event.preventDefault(); return; }
@@ -160,29 +173,25 @@ heroCoin.addEventListener('pointerup', event => {
 });
 heroCoin.addEventListener('pointercancel', () => { coinPointer = null; });
 
+function updateCoinMotionControl() {
+  const paused = heroCoin.dataset.motion === 'paused';
+  const label = paused ? translations[language].coinResume : translations[language].coinPause;
+  coinMotion.textContent = paused ? '▶' : 'Ⅱ';
+  coinMotion.setAttribute('aria-label', label);
+  coinMotion.title = label;
+}
+
 coinMotion.addEventListener('click', () => {
   coinVisited = true;
   const paused = heroCoin.dataset.motion !== 'paused';
   heroCoin.dataset.motion = paused ? 'paused' : 'running';
-  coinMotion.textContent = paused ? translations[language].coinResume : translations[language].coinPause;
+  updateCoinMotionControl();
 });
 
-function noteScrollIntent() {
-  if (coinVisited) return;
-  scrollIntentAt = Date.now();
-  coinVisibleAtScrollIntent = coinIsVisible();
-}
-
-window.addEventListener('wheel', event => { if (event.deltaY) noteScrollIntent(); }, { passive: true });
-window.addEventListener('touchmove', noteScrollIntent, { passive: true });
-window.addEventListener('keydown', event => {
-  if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) return;
-  if (event.target.closest('button, a, input, select, textarea, [contenteditable="true"]')) return;
-  noteScrollIntent();
-});
+if (document.readyState === 'complete') coinScrollReady = true;
+else window.addEventListener('load', () => { coinScrollReady = true; }, { once: true });
 window.addEventListener('scroll', () => {
-  if (coinVisited || Date.now() - scrollIntentAt > 1000) return;
-  if (!coinVisibleAtScrollIntent && !coinIsVisible()) return;
+  if (!coinScrollReady || coinVisited || !coinIsVisible()) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   turnCoin();
 }, { passive: true });
