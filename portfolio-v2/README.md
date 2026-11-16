@@ -27,6 +27,7 @@ O comando verifica a sintaxe do JavaScript. As verificações de navegação e l
 | `dist/styles.css` | Layout responsivo, tipografia e três paletas |
 | `dist/app.js` | Traduções PT/EN, preferências, menus, diálogo e cópia do e-mail |
 | `dist/assets/Caetano-Coimbra-Curriculo.pdf` | Currículo em português |
+| `dist/assets/cae-logo.png` | Imagem transparente da marca experimental no cabeçalho |
 | `scripts/preview.mjs` | Servidor local, atualização ao salvar e isolamento da pasta pública |
 | `DESIGN_RESEARCH.md` | Fontes, decisões e próximos projetos propostos |
 | `docs/preview.jpg` | Registro visual da primeira versão |
