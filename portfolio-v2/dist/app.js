@@ -125,6 +125,12 @@ let suppressCoinClick = false;
 let coinRotation = 0;
 let coinSpinning = false;
 let coinScrollReady = false;
+let coinWheelBlocked = false;
+let coinWheelTimer;
+let coinTouchStart = null;
+let coinTouchBlocked = false;
+let coinScrollKey = null;
+let coinKeyTimer;
 
 function coinIsVisible() {
   const rect = heroCoin.getBoundingClientRect();
@@ -134,6 +140,7 @@ function coinIsVisible() {
 function turnCoin() {
   if (coinSpinning) return;
   coinVisited = true;
+  releaseCoinScrollListeners();
   const showingPhoto = heroCoin.dataset.face === 'art';
   heroCoin.dataset.face = showingPhoto ? 'photo' : 'art';
   coinRotation += 900;
@@ -146,6 +153,106 @@ function turnCoin() {
     setTimeout(() => { coinSpinning = false; }, 1600);
   }
 }
+
+function canTriggerCoinFromScroll(event) {
+  if (coinVisited || event.defaultPrevented || !event.cancelable || !coinIsVisible()) return false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  return !event.target.closest?.('input, select, textarea, [contenteditable="true"]');
+}
+
+function releaseCoinScrollListeners() {
+  if (!coinVisited || coinWheelBlocked || coinTouchBlocked || coinScrollKey) return;
+  window.removeEventListener('wheel', handleCoinWheel);
+  window.removeEventListener('touchstart', handleCoinTouchStart);
+  window.removeEventListener('touchmove', handleCoinTouchMove);
+  window.removeEventListener('touchend', handleCoinTouchEnd);
+  window.removeEventListener('touchcancel', handleCoinTouchEnd);
+  window.removeEventListener('keydown', handleCoinScrollKeyDown);
+  window.removeEventListener('keyup', handleCoinScrollKeyUp);
+}
+
+function finishCoinWheelGesture() {
+  coinWheelBlocked = false;
+  releaseCoinScrollListeners();
+}
+
+function handleCoinWheel(event) {
+  if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+  if (!coinWheelBlocked) {
+    if (!canTriggerCoinFromScroll(event)) return;
+    coinWheelBlocked = true;
+    event.preventDefault();
+    turnCoin();
+  } else if (event.cancelable) {
+    event.preventDefault();
+  }
+  clearTimeout(coinWheelTimer);
+  coinWheelTimer = setTimeout(finishCoinWheelGesture, 180);
+}
+
+function handleCoinTouchStart(event) {
+  coinTouchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
+}
+
+function handleCoinTouchMove(event) {
+  if (event.touches.length !== 1) {
+    coinTouchStart = null;
+    coinTouchBlocked = false;
+    releaseCoinScrollListeners();
+    return;
+  }
+  if (coinTouchBlocked) {
+    if (event.cancelable) event.preventDefault();
+    return;
+  }
+  if (!coinTouchStart) return;
+  const dx = event.touches[0].clientX - coinTouchStart.x;
+  const dy = coinTouchStart.y - event.touches[0].clientY;
+  if (dy <= 0 || dy <= Math.abs(dx) || !canTriggerCoinFromScroll(event)) return;
+  coinTouchBlocked = true;
+  event.preventDefault();
+  turnCoin();
+}
+
+function handleCoinTouchEnd(event) {
+  if (event.touches.length) return;
+  coinTouchStart = null;
+  coinTouchBlocked = false;
+  releaseCoinScrollListeners();
+}
+
+function handleCoinScrollKeyDown(event) {
+  if (coinScrollKey === event.key) {
+    if (event.cancelable) event.preventDefault();
+    return;
+  }
+  const isScrollKey = ['ArrowDown', 'PageDown', 'End', ' '].includes(event.key);
+  if (!isScrollKey || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target !== document.body && event.target !== document.documentElement) return;
+  if (!canTriggerCoinFromScroll(event)) return;
+  coinScrollKey = event.key;
+  event.preventDefault();
+  turnCoin();
+  coinKeyTimer = setTimeout(() => {
+    coinScrollKey = null;
+    releaseCoinScrollListeners();
+  }, 1600);
+}
+
+function handleCoinScrollKeyUp(event) {
+  if (event.key !== coinScrollKey) return;
+  clearTimeout(coinKeyTimer);
+  coinScrollKey = null;
+  releaseCoinScrollListeners();
+}
+
+window.addEventListener('wheel', handleCoinWheel, { passive: false });
+window.addEventListener('touchstart', handleCoinTouchStart, { passive: true });
+window.addEventListener('touchmove', handleCoinTouchMove, { passive: false });
+window.addEventListener('touchend', handleCoinTouchEnd);
+window.addEventListener('touchcancel', handleCoinTouchEnd);
+window.addEventListener('keydown', handleCoinScrollKeyDown);
+window.addEventListener('keyup', handleCoinScrollKeyUp);
 
 heroCoin.addEventListener('pointerenter', event => {
   if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -185,6 +292,7 @@ function updateCoinMotionControl() {
 
 coinMotion.addEventListener('click', () => {
   coinVisited = true;
+  releaseCoinScrollListeners();
   const paused = heroCoin.dataset.motion !== 'paused';
   heroCoin.dataset.motion = paused ? 'paused' : 'running';
   updateCoinMotionControl();
