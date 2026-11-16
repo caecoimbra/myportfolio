@@ -120,13 +120,28 @@ h1 em > span { color: var(--secondary); }
 .hero__buttons { display: flex; align-items: center; gap: 27px; flex-wrap: wrap; margin-top: 28px; }
 .hero__footnote { display: flex; align-items: center; gap: 12px; font-size: 10px; color: var(--muted); margin-top: 35px; }
 .small-rule { width: 26px; height: 1px; background: var(--secondary); }
-.folio { position: relative; color: var(--accent); min-width: 0; height: 506px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; transform: rotate(2deg); }
-.folio::before { content: ''; position: absolute; inset: 12px; border: 1px solid var(--line); pointer-events: none; }
-.folio__top, .folio__bottom { position: absolute; z-index: 2; left: 28px; right: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 8px; letter-spacing: .14em; }
-.folio__top { top: 26px; }
-.folio__bottom { bottom: 19px; color: var(--secondary); letter-spacing: .04em; font-size: 10px; }
-.folio__asterisk { font-size: 29px; line-height: 1; }
-.folio__drawing { position: absolute; width: 109%; height: 100%; left: -4.5%; top: 0; }
+.coin-area { width: min(100%, 470px); min-width: 0; margin-inline: auto; display: grid; justify-items: center; gap: 10px; }
+.coin { width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent); perspective: 1200px; touch-action: pan-y; user-select: none; }
+.coin:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+.coin__float { display: block; width: 100%; height: 100%; animation: coin-float 5s ease-in-out infinite; }
+.coin:hover .coin__float, .coin:focus-visible .coin__float, .coin[data-motion='paused'] .coin__float { animation-play-state: paused; }
+.coin__turn { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.coin[data-face='photo'] .coin__turn { transform: rotateY(180deg); }
+.coin__face { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 8px var(--line); }
+.coin__face::after { content: ''; position: absolute; inset: 17px; border: 1px solid var(--line); border-radius: 50%; pointer-events: none; }
+.coin__back { transform: rotateY(180deg); align-content: center; gap: 15px; }
+.coin__drawing { width: 100%; height: 100%; stroke: none; }
+.coin__caption { position: absolute; z-index: 1; font-size: 9px; letter-spacing: .14em; color: var(--secondary); }
+.coin__caption--top { top: 34px; }
+.coin__caption--bottom { bottom: 34px; }
+.coin__portrait { width: 34%; max-width: 135px; stroke: var(--secondary); stroke-width: 1; }
+.coin__photo-title { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 29px); font-style: italic; color: var(--accent); }
+.coin__hint { font-size: 12px; color: var(--muted); text-align: center; }
+.coin__hint span { color: var(--accent); margin-left: 5px; }
+.coin__motion { min-height: 44px; border: 0; padding: 10px 12px; background: transparent; color: var(--muted); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.coin__motion:hover { color: var(--accent); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@keyframes coin-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 .folio__sheet { fill: var(--art-sheet); stroke: var(--accent); stroke-opacity: .35; stroke-width: .7; }
 .sheet-back { opacity: .5; }
 .sheet-middle { opacity: .7; }
@@ -209,7 +224,6 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
   .hero { gap: 45px; }
   .hero__buttons { gap: 20px; }
   .hero__buttons .text-link { font-size: 11px; }
-  .folio { height: 475px; }
   .about { gap: 60px; }
   .nav { gap: 21px; }
 }
@@ -224,9 +238,6 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
   .hero__description { font-size: 13px; }
   .hero__buttons { gap: 20px; }
   .hero__buttons .text-link { font-size: 12px; }
-  .folio { height: 440px; }
-  .folio__top, .folio__bottom { left: 22px; right: 22px; }
-  .folio__top { font-size: 7px; }
   .perspective__grid { gap: 50px; }
   .about { gap: 50px; }
   .section { padding-block: 75px; }
@@ -251,8 +262,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
   .hero__description { max-width: 480px; font-size: 14px; margin-top: 17px; }
   .hero__buttons { margin-top: 25px; gap: 25px; }
   .hero__footnote { margin-top: 26px; }
-  .folio { width: min(100% - 8px, 460px); height: 440px; margin: 0 auto; }
-  .folio__top { font-size: 8px; }
+  .coin-area { width: min(100%, 390px); }
   .perspective { padding-block: 34px 43px; }
   .perspective__grid { grid-template-columns: 1fr; gap: 22px; }
   .perspective__copy > p { max-width: 530px; }
@@ -286,13 +296,14 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
   .hero__buttons { gap: 22px; }
   .button { font-size: 11px; padding-inline: 16px; gap: 20px; }
   .hero__buttons .text-link { font-size: 11px; }
-  .folio { height: 380px; }
-  .folio__top { font-size: 7px; }
+  .coin__caption--top { top: 26px; }
+  .coin__caption--bottom { bottom: 26px; }
   .footer > a:last-child { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .coin__motion { display: none; }
 }
 
 .language-switch { display: inline-flex; position: relative; border: 1px solid var(--line); border-radius: 30px; padding: 3px; isolation: isolate; touch-action: pan-y; }

@@ -37,6 +37,7 @@ O comando verifica a sintaxe do JavaScript. As verificações de navegação e l
 ## Funcionalidades
 
 - Paletas Cobre, Neblina e Íris, com preferência persistida neste navegador.
+- Moeda da apresentação com a arte anterior e um espaço provisório para foto. Clique, toque, teclado ou arraste horizontal alternam as faces; a primeira rolagem real enquanto a moeda está visível a vira uma única vez, desde que não tenha havido interação anterior. O movimento contínuo pode ser pausado. Com movimento reduzido, o giro automático e as animações ficam desativados.
 - Conteúdo em português e inglês, com idioma persistido.
 - Navegação móvel, linha do tempo com detalhes expansíveis e seletor de idioma adicional na seção pessoal.
 - Download do currículo, contatos diretos e botão de copiar e-mail com retorno de sucesso ou alternativa manual.
@@ -56,6 +57,8 @@ As diretrizes de desenvolvimento estão em `../AGENTS.md` e a continuidade das d
 ## Verificações desta versão
 
 Na atualização de novembro de 2026, a prévia foi conferida visualmente em largura de desktop e de celular, com verificação da troca PT/EN pelos dois seletores e da abertura e do fechamento da trajetória por clique e teclado. A paleta Neblina também foi conferida e a preferência anterior foi restaurada.
+
+A moeda foi adicionada depois dessas verificações. Sua lógica de giro único, interação, arraste, pausa e movimento reduzido foi conferida isoladamente; ainda falta a revisão visual e de gestos no navegador e em dispositivo de toque.
 
 As larguras de 390 e 320 pixels foram verificadas sem rolagem horizontal após um ajuste no título para telas estreitas. A visão normal também foi conferida. HTML, CSS, JavaScript e PDF responderam com HTTP 200. Os 21 pares de cores de texto verificados nos três temas superaram 4,5:1; isso não cobre todos os critérios de acessibilidade. A atualização automática ao salvar foi observada durante a correção.
 
