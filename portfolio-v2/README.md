@@ -1,0 +1,67 @@
+# Caetano Coimbra · portfolio v2
+
+Primeira versão visual de um portfólio novo, criada do zero. O conteúdo distingue experiência profissional anterior, atuação voluntária e projetos futuros. Os projetos antigos não compõem a nova seleção. A identidade visual ainda está em avaliação por Caetano.
+
+## Rodar e editar
+
+Requer Node.js 20 ou superior. Não há dependências para instalar.
+
+```sh
+cd portfolio-v2
+npm run dev
+```
+
+Abra http://127.0.0.1:4177/. O servidor recarrega a página quando um arquivo de `dist` muda. A variável `PORT` permite escolher outra porta. Para encerrar, use Ctrl+C.
+
+```sh
+npm run check
+```
+
+O comando verifica a sintaxe do JavaScript. As verificações de navegação e layout são manuais; não há uma suíte automatizada de acessibilidade ou desempenho.
+
+## Estrutura
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `dist/index.html` | Conteúdo semântico, navegação, trajetória e estrutura dos projetos |
+| `dist/styles.css` | Layout responsivo, tipografia e três paletas |
+| `dist/app.js` | Traduções PT/EN, preferências, menus, diálogo e cópia do e-mail |
+| `dist/assets/Caetano-Coimbra-Curriculo.pdf` | Currículo em português |
+| `scripts/preview.mjs` | Servidor local, atualização ao salvar e isolamento da pasta pública |
+| `DESIGN_RESEARCH.md` | Fontes, decisões e próximos projetos propostos |
+| `docs/preview.jpg` | Registro visual da primeira versão |
+
+`dist` contém o código fonte publicável: este projeto não tem etapa de compilação. HTML, CSS e JavaScript atendem ao escopo atual sem um framework. Os próximos aplicativos podem usar React quando houver uma necessidade concreta de componentes e estado mais complexo.
+
+## Funcionalidades
+
+- Paletas Cobre, Neblina e Íris, com preferência persistida neste navegador.
+- Conteúdo em português e inglês, com idioma persistido.
+- Navegação móvel, detalhes expansíveis da trajetória e diálogo sobre os futuros estudos de caso.
+- Download do currículo, contatos diretos e botão de copiar e-mail com retorno de sucesso ou alternativa manual.
+- Link para pular ao conteúdo, foco visível e respeito à preferência de movimento reduzido.
+- Sem analytics, formulários de captura, fontes externas ou bibliotecas de terceiros.
+
+As traduções são constantes locais. O uso de HTML nas traduções não aceita entrada externa.
+
+## Conteúdo e integridade
+
+Wexark é apresentada como atuação voluntária; Penumbra Digital como trabalho freelancer remunerado por entrega. A experiência com HTML, CSS, JavaScript e React é descrita como anterior. O portfólio não afirma domínio atual de ferramentas ainda não demonstrado, graduação em andamento ou projetos que não existem.
+
+A área de projetos permanece em planejamento até existir uma entrega funcional e explicável. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
+
+## Verificações desta versão
+
+Prévia conferida no navegador: alternância entre as três paletas, tradução PT/EN, persistência após recarregar, abertura e fechamento do diálogo por botão e Escape, detalhes de Wexark/Penumbra e cópia de e-mail com mensagem de sucesso. O menu móvel fecha após selecionar uma seção. Não houve erros de console durante essas interações.
+
+As larguras de 390 e 320 pixels foram verificadas sem rolagem horizontal após um ajuste no título para telas estreitas. A visão normal também foi conferida. HTML, CSS, JavaScript e PDF responderam com HTTP 200. Os 21 pares de cores de texto verificados nos três temas superaram 4,5:1; isso não cobre todos os critérios de acessibilidade. A atualização automática ao salvar foi observada durante a correção.
+
+## Hospedagem e publicação
+
+Qualquer hospedagem estática compatível pode servir o conteúdo de `dist` na raiz de um domínio. Para hospedar em um subdiretório, ajuste os caminhos absolutos dos recursos. O servidor de prévia escuta apenas em `127.0.0.1` e não deve ser usado como servidor de produção.
+
+Na preparação desta versão, a prévia local funcionou. O envio ao serviço de hospedagem integrado falhou por conexão com o repositório de origem; nenhum endereço permanente foi publicado. Os arquivos foram preparados para revisão na branch `portfolio-refresh-2026` do repositório privado `caetcoimbra/myportfolio`, dentro de `portfolio-v2`.
+
+## Antes de apresentar a recrutadores
+
+Concluir o primeiro projeto novo, revisar seu estudo de caso, confirmar a identidade visual com Caetano e publicar uma versão acessível por HTTPS. Medir desempenho e executar uma auditoria de acessibilidade na versão publicada; esta prévia não representa certificação WCAG nem pontuação Lighthouse.
