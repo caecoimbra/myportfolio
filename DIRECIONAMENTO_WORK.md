@@ -8,18 +8,18 @@ Os exercícios, desafios de recrutamento e projetos de hobby do GitHub antigo fi
 
 ## Mensagem para continuar em outro chat
 
-> Continue a construção da minha carreira em desenvolvimento web e do meu novo portfólio. Meu GitHub é caetcoimbra. Leia este direcionamento e os três currículos originais em Carreira_e_Portfolio_Caetano/Originais. Minha experiência profissional anterior em desenvolvimento veio de trabalhos intermediados por Wexark e Penumbra Digital. Os antigos exercícios de curso, desafios de seleção e projetos de hobby não devem entrar na nova apresentação nem servir como prova de domínio atual. Vamos avaliar o que sei hoje com tarefas novas e construir projetos profissionais que eu consiga entender, explicar, modificar e validar, usando IA como apoio. Confirme minhas preferências pessoais antes de fechar a identidade visual.
+> Continue a construção da minha carreira em desenvolvimento web e do meu novo portfólio. Meu GitHub é caetcoimbra. Leia este direcionamento e os três currículos originais em Carreira_e_Portfolio_Caetano/Originais. Minha experiência anterior em desenvolvimento inclui atuação voluntária na Wexark e trabalho freelancer, remunerado por entrega, na Penumbra Digital. Os antigos exercícios de curso, desafios de seleção e projetos de hobby não devem entrar na nova apresentação nem servir como prova de domínio atual. Vamos avaliar o que sei hoje com tarefas novas e construir projetos profissionais que eu consiga entender, explicar, modificar e validar, usando IA como apoio. Confirme minhas preferências pessoais antes de fechar a identidade visual.
 
 ## Experiência anterior em desenvolvimento
 
 | Empresa | Período informado no terceiro currículo | Escopo confirmado |
 | --- | --- | --- |
-| Wexark | Janeiro a abril de 2023 | Desenvolvimento de interfaces web para projetos intermediados pela empresa. O usuário descreve atuação como consultor e trabalhos repassados pela empresa. |
-| Penumbra Digital | Abril a agosto de 2023 | Desenvolvimento de interfaces e landing pages para projetos intermediados pela empresa. |
+| Wexark | Janeiro a abril de 2023 | Desenvolvimento de interfaces web em atuação voluntária, confirmado pelo usuário. |
+| Penumbra Digital | Abril a agosto de 2023 | Desenvolvimento de interfaces e landing pages como freelancer, com remuneração por entrega, confirmado pelo usuário. |
 
 Os trabalhos dessas empresas não estão no GitHub e o usuário já não possui os arquivos. Essa ausência não elimina a experiência profissional relatada. A quantidade de entregas é opcional e só será usada se puder ser informada com segurança.
 
-Há uma diferença a esclarecer sobre a Wexark: o terceiro currículo registra atuação voluntária; o relato atual menciona consultoria e freelas intermediados. Até confirmar, apresentar empresa, função, período e entregas sem atribuir vínculo empregatício nem afirmar remuneração específica dessa experiência.
+Natureza da atuação confirmada pelo usuário: Wexark foi voluntária; na Penumbra Digital, o usuário recebia por trabalho freelancer entregue.
 
 ## Formação e trajetória complementar
 
@@ -55,7 +55,7 @@ As paletas são propostas para comparação, não escolhas do usuário. Levantar
 
 ## Próximas etapas
 
-1. Confirmar a natureza da atuação na Wexark e a situação acadêmica atual.
+1. Confirmar a situação acadêmica atual.
 2. Avaliar a base atual com exercícios novos e definir uma rotina de estudo viável.
 3. Escolher um primeiro projeto profissional e uma entrega pequena, com objetivo e critérios claros.
 4. Definir a identidade visual a partir das preferências do usuário.
