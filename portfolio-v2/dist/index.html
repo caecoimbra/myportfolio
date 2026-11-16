@@ -53,24 +53,20 @@
         <button class="coin" id="hero-coin" type="button" data-face="art" aria-label="Virar moeda para ver o espaço da foto" aria-describedby="coin-hint">
           <span class="coin__float" aria-hidden="true"><span class="coin__turn">
             <span class="coin__face coin__front">
-              <span class="coin__caption coin__caption--top">CAETANO / WEB</span>
-              <svg class="coin__drawing" viewBox="0 0 500 470" fill="none">
-                <defs><pattern id="dot-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="currentColor" opacity=".2"/></pattern></defs>
-                <rect x="32" y="24" width="436" height="410" fill="url(#dot-grid)"/>
-                <path class="folio__sheet sheet-back" d="M111 86 352 54 394 371 153 404z"/>
-                <path class="folio__sheet sheet-middle" d="m93 73 265 13-15 314-265-13z"/>
-                <rect class="folio__sheet sheet-front" x="104" y="84" width="258" height="315" rx="3"/>
-                <path class="folio__hairline" d="M124 114h53m153 0h12M124 365h211M124 377h58"/>
-                <circle class="folio__ring" cx="246" cy="245" r="114"/>
-                <circle class="folio__ring" cx="246" cy="245" r="135"/>
-                <path class="folio__orbit" d="M88 307c53 61 195 40 286-45S470 94 404 81"/>
-                <text class="folio__letter letter-solid" x="133" y="310">c</text>
-                <text class="folio__letter letter-outline" x="220" y="310">c</text>
-                <path class="folio__star" d="m376 120 7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/>
-                <circle class="folio__point" cx="103" cy="322" r="5"/>
-                <path class="folio__hairline" d="M76 322H52m51 27v-13m0-28v-14M400 357h27m-13-13v27"/>
+              <svg class="coin__engraving" viewBox="0 0 500 500" fill="none">
+                <defs>
+                  <path id="coin-arc-top" d="M 69 250 A 181 181 0 0 1 431 250"/>
+                  <path id="coin-arc-bottom" d="M 69 250 A 181 181 0 0 0 431 250"/>
+                </defs>
+                <circle class="coin__rim coin__rim--outer" cx="250" cy="250" r="222"/>
+                <circle class="coin__rim coin__rim--ticks" cx="250" cy="250" r="209"/>
+                <circle class="coin__rim coin__rim--inner" cx="250" cy="250" r="198"/>
+                <circle class="coin__field" cx="250" cy="250" r="145"/>
+                <path class="coin__diamond" d="m 64 244 6 6 -6 6 -6 -6 z M 436 244 l 6 6 -6 6 -6 -6 z"/>
+                <text class="coin__lettering" text-anchor="middle"><textPath href="#coin-arc-top" startOffset="50%">CAETANO · COIMBRA</textPath></text>
+                <text class="coin__lettering" text-anchor="middle"><textPath href="#coin-arc-bottom" startOffset="50%" data-i18n="coinRimLabel">DESENVOLVIMENTO WEB</textPath></text>
               </svg>
-              <span class="coin__caption coin__caption--bottom" data-i18n="folioCaption">Espaço para criar.</span>
+              <span class="coin__emblem"><span class="coin__emblem-mark"></span></span>
             </span>
             <span class="coin__face coin__back">
               <span class="coin__caption coin__caption--top" data-i18n="coinPhotoEyebrow">OUTRO LADO</span>
