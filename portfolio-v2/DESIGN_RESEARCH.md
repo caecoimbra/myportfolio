@@ -26,7 +26,7 @@ A proposta editorial conecta artes, linguagem e histórias ao repertório de Cae
 | Neblina | Papel, azul petróleo e terracota; clareza e caráter editorial |
 | Íris | Azul muito escuro, violeta e ciano; maior proximidade com o universo digital |
 
-Nenhuma preferência de cor foi atribuída a Caetano como fato. As três opções existem para avaliação na própria página.
+Nenhuma preferência de cor foi atribuída a Caetano como fato. As três opções existem para avaliação na própria página. A marca `cc.` está em discussão e não é uma escolha definitiva.
 
 ## Acessibilidade e desempenho
 
@@ -43,7 +43,7 @@ O código evita downloads de bibliotecas, fontes e imagens pesadas para este esc
 1. **Base de conhecimento para atendimento.** Aplicação em React com busca, categorias, artigos e estados vazios/erro; dados demonstrativos e armazenamento local no primeiro escopo. Usa o repertório de CX sem expor material ou informações de empregadores. Permite demonstrar componentes, estado, filtros, acessibilidade e testes do comportamento de busca.
 2. **Caderno de sessão de RPG.** Aplicação pequena para preparar e consultar personagens, locais e acontecimentos, com busca e registro de notas. Usa um interesse real para sustentar o estudo. O primeiro escopo não inclui captura de áudio, integração com Discord ou um copiloto de IA em tempo real.
 
-Nenhuma das propostas está implementada ou constitui trabalho publicado. Fazer uma por vez. A primeira entrega deve conter um fluxo completo e utilizável antes de ampliar funcionalidades.
+Nenhuma das propostas está implementada ou constitui trabalho publicado. Fazer uma por vez. A primeira entrega deve conter um fluxo completo e utilizável antes de ampliar funcionalidades. A ideia de apresentação em roleta foi registrada em `MEMORIA_PORTFOLIO.md` para discussão posterior, sem decisão de implementação.
 
 ## Critérios para cada estudo de caso
 
