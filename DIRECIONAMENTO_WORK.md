@@ -23,7 +23,7 @@ Natureza da atuação confirmada pelo usuário: Wexark foi voluntária; na Penum
 
 ## Formação e trajetória complementar
 
-- Trybe: Desenvolvimento Web Full Stack, junho de 2021 a agosto de 2022.
+- Trybe: Desenvolvimento Web Full Stack, junho de 2021 a agosto de 2022; Caetano concluiu três dos quatro módulos e interrompeu o curso. Não apresentar a formação como concluída.
 - Concilig: operador de telemarketing de novembro de 2022 a setembro de 2023; multiplicador de treinamento de setembro de 2023 a outubro de 2024; supervisor de CX de outubro de 2024 a agosto de 2025.
 - Porto Vale Consórcios: vendedor de consórcios de agosto de 2025 a maio de 2026, conforme versões anteriores e o relato de desemprego atual. O termo Atualmente no terceiro currículo está desatualizado.
 - Experiência em CX com atendimento, treinamento, indicadores, feedbacks e liderança, apresentada de forma resumida no currículo de desenvolvimento.
@@ -32,7 +32,7 @@ Natureza da atuação confirmada pelo usuário: Wexark foi voluntária; na Penum
 
 ## Critérios para competências e novos projetos
 
-Tecnologias usadas em trabalhos anteriores podem ser descritas como experiência anterior, sem presumir fluência atual. A formação concluída permanece como credencial, mesmo com conteúdos a revisar. Competências atuais serão avaliadas em tarefas novas, pequenas e explicáveis.
+Tecnologias usadas em trabalhos anteriores podem ser descritas como experiência anterior, sem presumir fluência atual. Os módulos concluídos podem ser informados, sem declarar a conclusão do curso. Competências atuais serão avaliadas em tarefas novas, pequenas e explicáveis.
 
 O currículo e o portfólio devem distinguir histórico profissional, formação e capacidade demonstrada nesta nova etapa. Novos projetos só entram como concluídos depois de implementados, revisados e compreendidos. Primeiro será definido o problema, o público e a menor entrega útil; depois, a implementação e a apresentação.
 
@@ -50,7 +50,7 @@ As paletas são propostas para comparação, não escolhas do usuário. Levantar
 - Proposta de perfil em rascunho: https://github.com/caetcoimbra/caetcoimbra/pull/1
 - Este direcionamento: caetcoimbra/myportfolio, branch portfolio-refresh-2026.
 - Originais: Carreira_e_Portfolio_Caetano/Originais, incluindo o terceiro currículo que contém Wexark e Penumbra Digital.
-- Currículo atual corrigido para retirar os projetos antigos, atualizar o telefone e incluir a experiência profissional anterior.
+- Currículo anterior retirou os projetos antigos e incluiu a experiência profissional anterior. A formação da Trybe precisa ser revista para explicitar que o curso não foi concluído antes de divulgação.
 - A primeira base gerada de portfólio é um rascunho de estudo. Não teve compilação e publicação concluídas e não define a identidade visual final.
 
 ## Próximas etapas

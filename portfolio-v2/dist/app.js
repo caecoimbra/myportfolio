@@ -3,49 +3,41 @@ const translations = {
   pt: {
     skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Grafite, marfim e calor', themeMist: 'Neblina', themeMistNote: 'Papel, azul e terracota', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
-    heroEyebrow: 'DESENVOLVIMENTO WEB · BRASIL', heroPosition: 'Experiência em front-end.<br>Uma trajetória com pessoas.',
-    heroDescription: 'Estou construindo minha carreira em desenvolvimento web, conectando minha experiência anterior com interfaces ao que aprendi trabalhando com clientes e equipes.',
+    heroEyebrow: 'DESENVOLVIMENTO WEB · BRASIL', heroPosition: 'Desenvolvimento web.<br>Uma trajetória com pessoas.',
+    heroDescription: 'Entre interfaces, atendimento e liderança, aprendi a olhar para o que as pessoas precisam. Agora, trago essa experiência para criar soluções para a web, da ideia à implementação.',
     heroCta: 'Conheça minha trajetória', heroContact: 'Vamos conversar', heroNote: 'Uma nova fase. Um projeto de cada vez.', folioCaption: 'Espaço para criar.',
-    perspectiveEyebrow: 'O QUE TRAGO COMIGO', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
-    perspectiveDescription: 'Minha trajetória reúne desenvolvimento de interfaces, atendimento, treinamento e liderança de equipes. É desse encontro que parte meu interesse em criar experiências digitais claras e úteis.', downloadCv: 'Baixar currículo',
-    projectsEyebrow: '01 / NOVA COLEÇÃO', projectsTitle: 'Projetos novos.<br><em>Feitos do zero.</em>',
-    projectsDescription: 'Estou começando uma nova coleção de projetos autorais. Cada entrega terá demonstração, código e uma explicação das decisões que a fizeram funcionar.',
-    projectStatus: 'Em planejamento', projectTitle: 'A próxima entrega<br>começa por um problema.', projectDescription: 'Este espaço vai receber o primeiro projeto desta etapa quando ele estiver pronto para ser demonstrado e explicado.', projectCta: 'O que vai acompanhar cada projeto',
-    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Experiências diferentes me trouxeram até aqui. Hoje, desenvolvimento web é a carreira que estou construindo.', journeyCta: 'Entre em contato',
-    educationTitle: 'Formação em desenvolvimento', educationDescription: 'Desenvolvimento Web Full Stack na Trybe, concluído em agosto de 2022.',
-    developmentTitle: 'Interfaces e entregas', developmentDescription: 'Atuação anterior em desenvolvimento front-end, com interfaces web e landing pages.', developmentDetails: 'Ver experiências',
-    wexark: '<strong>Wexark · jan–abr 2023</strong><br>Desenvolvedor front-end em atuação voluntária.', penumbra: '<strong>Penumbra Digital · abr–ago 2023</strong><br>Desenvolvedor front-end freelancer, remunerado por entrega.', pastStack: 'HTML, CSS, JavaScript e React utilizados em trabalhos anteriores.',
-    cxTitle: 'Pessoas e operações', cxDescription: 'Na Concilig, passei de operador a multiplicador de treinamento e supervisor de Customer Experience.', cxDetails: 'O que essa experiência envolveu', cxDetailsDescription: 'Capacitação de equipes, análise de indicadores, feedbacks, monitoria de qualidade e construção de planos de ação.',
-    today: 'HOJE', nowTitle: 'Desenvolvimento como carreira', nowDescription: 'Consolidação dos fundamentos e construção de novos projetos profissionais, com atenção à clareza e à qualidade de cada entrega.',
-    aboutEyebrow: '03 / UM POUCO ALÉM', aboutTitle: 'Histórias, escolhas<br><em>e outros repertórios.</em>',
-    aboutDescription: 'Gosto de artes, de criar histórias e de narrar RPG. Linguagem e imaginação fazem parte do meu repertório, assim como o interesse em entender pessoas e diferentes contextos.', aboutDescriptionTwo: 'Quero que meu trabalho em desenvolvimento tenha essa curiosidade, junto de uma base técnica construída com prática e cuidado.', languagesNote: 'Português e inglês para conversar e construir.',
+    perspectiveEyebrow: 'A MINHA BAGAGEM?', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
+    perspectiveDescription: 'Minha trajetória reúne desenvolvimento de interfaces e soluções, relacionamento, treinamento e liderança. Entre todos os elementos dela, surge o meu contexto: criar experiências digitais claras, úteis e otimizadas.', downloadCv: 'Baixar currículo',
+    projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
+    projectsDescription: 'Este espaço está reservado para projetos em desenvolvimento.',
+    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Da construção de interfaces ao trabalho com pessoas, cada etapa mudou a forma como encaro um problema e procuro uma solução.', journeyCta: 'Entre em contato',
+    educationTitle: 'Primeiros fundamentos', educationDescription: 'Estudei desenvolvimento web e concluí três dos quatro módulos de uma formação full stack. Ali comecei a transformar ideias em interfaces e código.',
+    developmentTitle: 'Interfaces em prática', developmentDescription: 'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.', developmentDetails: 'Ver experiências',
+    cxTitle: 'Pessoas e operações', cxDescription: 'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Acompanhei equipes, indicadores e qualidade, aprendendo a ouvir, orientar e ajustar processos.', cxDetails: 'O que essa experiência envolveu', cxDetailsDescription: 'Capacitação de equipes, análise de indicadores, feedbacks, monitoria de qualidade e construção de planos de ação.',
+    today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Retomo o desenvolvimento, reconstruindo minha prática e reunindo o que aprendi sobre tecnologia, pessoas e processos em novos projetos.',
+    aboutEyebrow: '03 / UM POUCO ALÉM', aboutTitle: 'Histórias, caminhos<br><em>e diferentes repertórios.</em>',
+    aboutDescription: 'Gosto de artes e literatura, filosófica e romântica em especial. Ocasionalmente, escrevo histórias, narro ou jogo RPG. Linguagem, harmonia e imaginação estão bastante presentes no meu repertório, assim como o interesse em entregar serviços que proporcionem experiências capazes de dialogar com pessoas e diferentes contextos.', aboutDescriptionTwo: 'Meu objetivo é que meu trabalho em desenvolvimento sempre traga consigo essa curiosidade, aliada a uma base técnica pensada com praticidade e cuidado.', languagesNote: 'Português e inglês para conversar e construir.',
     contactEyebrow: '04 / CONTATO', contactTitle: 'Uma boa conversa<br><em>pode ser o começo.</em>', backTop: 'Voltar ao início ↑',
-    notesEyebrow: 'PROJETOS / CONTEXTO E EVIDÊNCIAS', notesTitle: 'Mais do que uma<br><em>tela bonita.</em>', notesIntro: 'Esta é a estrutura que vai acompanhar os novos projetos quando forem publicados.',
-    noteOneTitle: 'O problema e a pessoa', noteOne: 'Para quem o projeto existe, qual necessidade atende e o que entra no escopo.', noteTwoTitle: 'Minha contribuição', noteTwo: 'O que desenvolvi, como usei apoio de IA e o que consigo explicar e modificar.', noteThreeTitle: 'Decisões e limites', noteThree: 'As escolhas técnicas, os testes e o que ainda precisa melhorar.', noteFourTitle: 'Demonstração e código', noteFour: 'Uma versão para experimentar e um repositório organizado, com instruções de execução.',
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', closeNotes: 'Fechar detalhes', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie: caetanocoimbra@gmail.com', pageTitle: 'Caetano Coimbra — Desenvolvimento web', description: 'Caetano Coimbra. Desenvolvimento web, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
   },
   en: {
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Graphite, ivory and warmth', themeMist: 'Mist', themeMistNote: 'Paper, blue and terracotta', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
-    heroEyebrow: 'WEB DEVELOPMENT · BRAZIL', heroPosition: 'Front-end experience.<br>A background working with people.',
-    heroDescription: 'I’m building my career in web development, connecting my previous interface work with what I learned working with customers and teams.',
+    heroEyebrow: 'WEB DEVELOPMENT · BRAZIL', heroPosition: 'Web development.<br>A background working with people.',
+    heroDescription: 'Through interface work, customer service and leadership, I learned to pay attention to what people need. Now I bring that experience to creating web solutions, from idea to implementation.',
     heroCta: 'Explore my background', heroContact: 'Let’s talk', heroNote: 'A new chapter. One project at a time.', folioCaption: 'Room to create.',
-    perspectiveEyebrow: 'WHAT I BRING WITH ME', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
-    perspectiveDescription: 'My background combines interface development, customer service, training, and team leadership. That combination shapes my interest in creating clear, useful digital experiences.', downloadCv: 'Download résumé (PT)',
-    projectsEyebrow: '01 / A NEW COLLECTION', projectsTitle: 'New projects.<br><em>Built from scratch.</em>',
-    projectsDescription: 'I’m starting a new collection of original projects. Each release will include a demo, source code, and an explanation of the decisions behind it.',
-    projectStatus: 'Planning', projectTitle: 'The next release<br>starts with a problem.', projectDescription: 'This space will feature the first project of this chapter when it is ready to be demonstrated and explained.', projectCta: 'What each project will include',
-    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'Different experiences brought me here. Today, web development is the career I’m building.', journeyCta: 'Get in touch',
-    educationTitle: 'Web development training', educationDescription: 'Full-stack web development at Trybe, completed in August 2022.',
-    developmentTitle: 'Interfaces and deliveries', developmentDescription: 'Previous front-end development experience with web interfaces and landing pages.', developmentDetails: 'Explore the experience',
-    wexark: '<strong>Wexark · Jan–Apr 2023</strong><br>Volunteer front-end developer.', penumbra: '<strong>Penumbra Digital · Apr–Aug 2023</strong><br>Freelance front-end developer, paid per assignment.', pastStack: 'HTML, CSS, JavaScript, and React used in previous work.',
-    cxTitle: 'People and operations', cxDescription: 'At Concilig, I progressed from customer service representative to trainer and Customer Experience supervisor.', cxDetails: 'What the work involved', cxDetailsDescription: 'Team training, operational indicators, feedback, quality monitoring, and action plans.',
-    today: 'TODAY', nowTitle: 'Development as a career', nowDescription: 'Strengthening my foundations and building new professional projects, with attention to clarity and the quality of each delivery.',
-    aboutEyebrow: '03 / BEYOND THE EDITOR', aboutTitle: 'Stories, choices<br><em>and other perspectives.</em>',
-    aboutDescription: 'I enjoy arts, creating stories, and running tabletop RPG. Language and imagination are part of my interests, along with understanding people and different contexts.', aboutDescriptionTwo: 'I want to bring that curiosity to development, alongside technical foundations built through practice and care.', languagesNote: 'Portuguese and English to talk and build.',
+    perspectiveEyebrow: 'MY BACKGROUND?', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
+    perspectiveDescription: 'My background brings together interface and solution development, relationships, training and leadership. Together, these experiences shape my context: creating clear, useful and optimized digital experiences.', downloadCv: 'Download résumé (PT)',
+    projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
+    projectsDescription: 'This space is reserved for projects in development.',
+    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From building interfaces to working with people, each step has changed how I approach problems and look for solutions.', journeyCta: 'Get in touch',
+    educationTitle: 'First foundations', educationDescription: 'I studied web development and completed three of four modules in a full-stack program. There I began turning ideas into interfaces and code.',
+    developmentTitle: 'Interfaces in practice', developmentDescription: 'I worked on interfaces and landing pages as a volunteer and on paid freelance assignments, using HTML, CSS, JavaScript and React.', developmentDetails: 'Explore the experience',
+    cxTitle: 'People and operations', cxDescription: 'I worked in customer service, training and supervision in Customer Experience operations. Supporting teams and following performance and quality taught me to listen, guide and improve processes.', cxDetails: 'What the work involved', cxDetailsDescription: 'Team training, operational indicators, feedback, quality monitoring, and action plans.',
+    today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am returning to development, rebuilding my practice and bringing what I have learned about technology, people and processes into new projects.',
+    aboutEyebrow: '03 / BEYOND THE EDITOR', aboutTitle: 'Stories, paths<br><em>and different perspectives.</em>',
+    aboutDescription: 'I enjoy the arts and literature, especially philosophy and romance. I occasionally write stories, run or play tabletop RPGs. Language, harmony and imagination are central to my interests, along with creating services and experiences that speak to people in different contexts.', aboutDescriptionTwo: 'I want my development work to carry that curiosity, supported by technical foundations built with practicality and care.', languagesNote: 'Portuguese and English to talk and build.',
     contactEyebrow: '04 / CONTACT', contactTitle: 'A good conversation<br><em>can be the beginning.</em>', backTop: 'Back to top ↑',
-    notesEyebrow: 'PROJECTS / CONTEXT AND EVIDENCE', notesTitle: 'More than a<br><em>good-looking screen.</em>', notesIntro: 'This is the structure that will accompany new projects when they are published.',
-    noteOneTitle: 'The problem and the person', noteOne: 'Who the project is for, what need it addresses, and what falls within its scope.', noteTwoTitle: 'My contribution', noteTwo: 'What I built, how I used AI assistance, and what I can explain and modify.', noteThreeTitle: 'Decisions and limitations', noteThree: 'The technical choices, tests, and what still needs improvement.', noteFourTitle: 'Demo and source code', noteFour: 'A version to try and an organized repository with setup instructions.',
     appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', closeNotes: 'Close details', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy: caetanocoimbra@gmail.com', pageTitle: 'Caetano Coimbra — Web development', description: 'Caetano Coimbra. Web development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
   },
 };
@@ -55,7 +47,6 @@ const appearanceButton = document.querySelector('#appearance-toggle');
 const appearancePanel = document.querySelector('#appearance-panel');
 const menuButton = document.querySelector('#menu-toggle');
 const navigation = document.querySelector('#navegacao');
-const notesDialog = document.querySelector('#project-notes');
 let language = readPreference('cc-language', 'pt');
 if (!translations[language]) language = 'pt';
 
@@ -82,13 +73,13 @@ function setLanguage(nextLanguage) {
   for (const button of document.querySelectorAll('[data-language]')) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
+  document.querySelectorAll('.language-switch').forEach(control => control.dataset.active = language);
   root.lang = language === 'pt' ? 'pt-BR' : 'en';
   document.title = copy.pageTitle;
   document.querySelector('meta[name="description"]').content = copy.description;
   appearanceButton.setAttribute('aria-label', copy.appearanceLabel);
   appearanceButton.title = copy.appearanceLabel;
   menuButton.setAttribute('aria-label', navigation.classList.contains('is-open') ? copy.menuClose : copy.menuOpen);
-  document.querySelector('#close-notes').setAttribute('aria-label', copy.closeNotes);
   document.querySelector('#copy-email').setAttribute('aria-label', copy.copyLabel);
   document.querySelector('#copy-email').title = copy.copyLabel;
   document.querySelector('.contact__arrow').setAttribute('aria-label', copy.emailLabel);
@@ -118,6 +109,27 @@ function closeNavigation() {
 
 document.querySelectorAll('[data-language]').forEach(button => {
   button.addEventListener('click', () => setLanguage(button.dataset.language));
+});
+
+const languageSwitch = document.querySelector('.language-switch');
+let dragStart = null;
+let suppressLanguageClick = false;
+languageSwitch.addEventListener('pointerdown', event => { dragStart = event.clientX; });
+document.addEventListener('pointerup', event => {
+  if (dragStart === null) return;
+  const distance = event.clientX - dragStart;
+  dragStart = null;
+  if (Math.abs(distance) < 15) return;
+  setLanguage(distance > 0 ? 'en' : 'pt');
+  suppressLanguageClick = true;
+  setTimeout(() => { suppressLanguageClick = false; }, 0);
+});
+languageSwitch.addEventListener('click', event => {
+  if (suppressLanguageClick) { event.stopImmediatePropagation(); event.preventDefault(); }
+}, true);
+document.querySelectorAll('.timeline details').forEach(item => {
+  item.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') item.open = true; });
+  item.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !item.matches(':focus-within')) item.open = false; });
 });
 
 appearanceButton.addEventListener('click', () => {
@@ -155,9 +167,6 @@ document.addEventListener('keydown', event => {
   if (navigation.classList.contains('is-open')) { closeNavigation(); menuButton.focus(); }
 });
 
-document.querySelector('#project-notes-button').addEventListener('click', () => notesDialog.showModal());
-document.querySelector('#close-notes').addEventListener('click', () => notesDialog.close());
-notesDialog.addEventListener('click', event => { if (event.target === notesDialog) notesDialog.close(); });
 
 document.querySelector('#copy-email').addEventListener('click', async () => {
   const feedback = document.querySelector('#copy-feedback');

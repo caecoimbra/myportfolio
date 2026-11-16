@@ -37,7 +37,7 @@ O comando verifica a sintaxe do JavaScript. As verificações de navegação e l
 
 - Paletas Cobre, Neblina e Íris, com preferência persistida neste navegador.
 - Conteúdo em português e inglês, com idioma persistido.
-- Navegação móvel, detalhes expansíveis da trajetória e diálogo sobre os futuros estudos de caso.
+- Navegação móvel, linha do tempo com detalhes expansíveis e seletor de idioma adicional na seção pessoal.
 - Download do currículo, contatos diretos e botão de copiar e-mail com retorno de sucesso ou alternativa manual.
 - Link para pular ao conteúdo, foco visível e respeito à preferência de movimento reduzido.
 - Sem analytics, formulários de captura, fontes externas ou bibliotecas de terceiros.
@@ -48,11 +48,13 @@ As traduções são constantes locais. O uso de HTML nas traduções não aceita
 
 Wexark é apresentada como atuação voluntária; Penumbra Digital como trabalho freelancer remunerado por entrega. A experiência com HTML, CSS, JavaScript e React é descrita como anterior. O portfólio não afirma domínio atual de ferramentas ainda não demonstrado, graduação em andamento ou projetos que não existem.
 
-A área de projetos permanece em planejamento até existir uma entrega funcional e explicável. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
+A área de projetos permanece reservada até existirem entregas funcionais e explicáveis. O curso da Trybe foi interrompido após três dos quatro módulos. O currículo PDF ainda precisa esclarecer essa informação antes de divulgação. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
+
+As diretrizes de desenvolvimento estão em `../AGENTS.md` e a continuidade das decisões do site em `MEMORIA_PORTFOLIO.md`.
 
 ## Verificações desta versão
 
-Prévia conferida no navegador: alternância entre as três paletas, tradução PT/EN, persistência após recarregar, abertura e fechamento do diálogo por botão e Escape, detalhes de Wexark/Penumbra e cópia de e-mail com mensagem de sucesso. O menu móvel fecha após selecionar uma seção. Não houve erros de console durante essas interações.
+Na primeira versão, a prévia foi conferida no navegador, incluindo paletas, PT/EN e navegação. A atualização de novembro de 2026 alterou a trajetória, a área de projetos e os controles de idioma; essas mudanças ainda requerem conferência visual e interativa no navegador.
 
 As larguras de 390 e 320 pixels foram verificadas sem rolagem horizontal após um ajuste no título para telas estreitas. A visão normal também foi conferida. HTML, CSS, JavaScript e PDF responderam com HTTP 200. Os 21 pares de cores de texto verificados nos três temas superaram 4,5:1; isso não cobre todos os critérios de acessibilidade. A atualização automática ao salvar foi observada durante a correção.
 
