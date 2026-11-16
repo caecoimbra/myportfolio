@@ -26,7 +26,9 @@ Atualizada em 16 de novembro de 2026. As preferências visuais permanecem aberta
 
 ## Moeda na apresentação — protótipo para avaliação
 
-Caetano propôs substituir o quadro inicial por uma moeda circular: uma face com a arte e outra com sua foto. Ela deve ter movimento sutil, girar por clique, toque ou arraste e, sem interação anterior, girar uma única vez na primeira rolagem real com a moeda visível. Interações posteriores podem alternar as faces. O protótipo preserva provisoriamente a arte anterior, inclusive `cc.`, e usa um espaço identificado como provisório para foto; o desenho definitivo e a foto serão discutidos depois. Para movimento reduzido, desativar o movimento automático e trocar as faces sem animação. A regra de giro único vale por carregamento da página.
+Caetano propôs substituir o quadro inicial por uma moeda circular: uma face com a arte e outra com sua foto. Ela deve flutuar, girar por clique, toque ou arraste e, sem interação anterior, girar automaticamente uma única vez na primeira rolagem com a moeda visível. Interações posteriores podem alternar as faces. O protótipo preserva provisoriamente a arte anterior, inclusive `cc.`, e usa um espaço identificado como provisório para foto; o desenho definitivo e a foto serão discutidos depois. Para movimento reduzido, desativar o movimento automático e trocar as faces sem animação. A regra de giro automático único vale por carregamento da página.
+
+Após a primeira prévia, Caetano pediu uma flutuação mais perceptível, sem legenda visível, e um giro com algumas rotações rápidas, como em cara ou coroa. Também pediu que a moeda gire ao passar o mouse e que o giro pela primeira rolagem funcione. O novo comportamento ainda precisa de avaliação visual por Caetano.
 
 ## Seção de projetos: ideia futura, ainda não aprovada
 

@@ -120,13 +120,12 @@ h1 em > span { color: var(--secondary); }
 .hero__buttons { display: flex; align-items: center; gap: 27px; flex-wrap: wrap; margin-top: 28px; }
 .hero__footnote { display: flex; align-items: center; gap: 12px; font-size: 10px; color: var(--muted); margin-top: 35px; }
 .small-rule { width: 26px; height: 1px; background: var(--secondary); }
-.coin-area { width: min(100%, 470px); min-width: 0; margin-inline: auto; display: grid; justify-items: center; gap: 10px; }
+.coin-area { position: relative; width: min(100%, 470px); min-width: 0; margin-inline: auto; display: grid; justify-items: center; }
 .coin { width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent); perspective: 1200px; touch-action: pan-y; user-select: none; }
 .coin:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
-.coin__float { display: block; width: 100%; height: 100%; animation: coin-float 5s ease-in-out infinite; }
-.coin:hover .coin__float, .coin:focus-visible .coin__float, .coin[data-motion='paused'] .coin__float { animation-play-state: paused; }
-.coin__turn { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
-.coin[data-face='photo'] .coin__turn { transform: rotateY(180deg); }
+.coin__float { display: block; width: 100%; height: 100%; animation: coin-float 3.8s ease-in-out infinite; }
+.coin:focus-visible .coin__float, .coin[data-motion='paused'] .coin__float { animation-play-state: paused; }
+.coin__turn { display: block; width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transform: rotateY(var(--coin-rotation, 0deg)); transition: transform 1.6s cubic-bezier(.22, .65, .25, 1); }
 .coin__face { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: inset 0 0 0 7px var(--surface), inset 0 0 0 8px var(--line); }
 .coin__face::after { content: ''; position: absolute; inset: 17px; border: 1px solid var(--line); border-radius: 50%; pointer-events: none; }
 .coin__back { transform: rotateY(180deg); align-content: center; gap: 15px; }
@@ -136,12 +135,10 @@ h1 em > span { color: var(--secondary); }
 .coin__caption--bottom { bottom: 34px; }
 .coin__portrait { width: 34%; max-width: 135px; stroke: var(--secondary); stroke-width: 1; }
 .coin__photo-title { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 29px); font-style: italic; color: var(--accent); }
-.coin__hint { font-size: 12px; color: var(--muted); text-align: center; }
-.coin__hint span { color: var(--accent); margin-left: 5px; }
-.coin__motion { min-height: 44px; border: 0; padding: 10px 12px; background: transparent; color: var(--muted); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
-.coin__motion:hover { color: var(--accent); }
+.coin__motion { position: absolute; z-index: 2; top: 2%; right: 2%; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--muted); font-size: 15px; }
+.coin__motion:hover { color: var(--accent); border-color: var(--accent); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-@keyframes coin-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes coin-float { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(-12px); } }
 .folio__sheet { fill: var(--art-sheet); stroke: var(--accent); stroke-opacity: .35; stroke-width: .7; }
 .sheet-back { opacity: .5; }
 .sheet-middle { opacity: .7; }
