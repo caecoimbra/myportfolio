@@ -4,14 +4,14 @@ const translations = {
     skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Grafite, marfim e calor', themeMist: 'Neblina', themeMistNote: 'Papel, azul e terracota', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
     heroEyebrow: 'DESENVOLVIMENTO WEB · BRASIL', heroPosition: 'Desenvolvimento web.<br>Uma trajetória com pessoas.',
-    heroDescription: 'Entre interfaces, atendimento e liderança, aprendi a olhar para o que as pessoas precisam. Agora, trago essa experiência para criar soluções para a web, da ideia à implementação.',
+    heroDescription: 'Neste universo de interfaces, atendimento, treinamento e liderança operacional, aprendi a olhar para as necessidades de cada pessoa. Hoje, trago essa experiência para pensar e propor soluções digitais, desde o brainstorm até a implementação.',
     heroCta: 'Conheça minha trajetória', heroContact: 'Vamos conversar', heroNote: 'Uma nova fase. Um projeto de cada vez.', folioCaption: 'Espaço para criar.',
     perspectiveEyebrow: 'A MINHA BAGAGEM?', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
     perspectiveDescription: 'Minha trajetória reúne desenvolvimento de interfaces e soluções, relacionamento, treinamento e liderança. Entre todos os elementos dela, surge o meu contexto: criar experiências digitais claras, úteis e otimizadas.', downloadCv: 'Baixar currículo',
     projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
     projectsDescription: 'Este espaço está reservado para projetos em desenvolvimento.',
     journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Da construção de interfaces ao trabalho com pessoas, cada etapa mudou a forma como encaro um problema e procuro uma solução.', journeyCta: 'Entre em contato',
-    educationTitle: 'Primeiros fundamentos', educationDescription: 'Estudei desenvolvimento web e concluí três dos quatro módulos de uma formação full stack. Ali comecei a transformar ideias em interfaces e código.',
+    educationTitle: 'Primeiros fundamentos', educationDescription: 'Estudei desenvolvimento web em cursos e módulos online, conhecendo fundamentos de HTML, CSS e JavaScript e dando meus primeiros passos na construção de interfaces.',
     developmentTitle: 'Interfaces em prática', developmentDescription: 'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.', developmentDetails: 'Ver experiências',
     cxTitle: 'Pessoas e operações', cxDescription: 'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Acompanhei equipes, indicadores e qualidade, aprendendo a ouvir, orientar e ajustar processos.', cxDetails: 'O que essa experiência envolveu', cxDetailsDescription: 'Capacitação de equipes, análise de indicadores, feedbacks, monitoria de qualidade e construção de planos de ação.',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Retomo o desenvolvimento, reconstruindo minha prática e reunindo o que aprendi sobre tecnologia, pessoas e processos em novos projetos.',
@@ -24,14 +24,14 @@ const translations = {
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Graphite, ivory and warmth', themeMist: 'Mist', themeMistNote: 'Paper, blue and terracotta', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
     heroEyebrow: 'WEB DEVELOPMENT · BRAZIL', heroPosition: 'Web development.<br>A background working with people.',
-    heroDescription: 'Through interface work, customer service and leadership, I learned to pay attention to what people need. Now I bring that experience to creating web solutions, from idea to implementation.',
+    heroDescription: 'Through interface work, customer service, training and operational leadership, I learned to pay attention to each person’s needs. Today I bring that experience to thinking through and proposing digital solutions, from brainstorming to implementation.',
     heroCta: 'Explore my background', heroContact: 'Let’s talk', heroNote: 'A new chapter. One project at a time.', folioCaption: 'Room to create.',
     perspectiveEyebrow: 'MY BACKGROUND?', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
     perspectiveDescription: 'My background brings together interface and solution development, relationships, training and leadership. Together, these experiences shape my context: creating clear, useful and optimized digital experiences.', downloadCv: 'Download résumé (PT)',
     projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
     projectsDescription: 'This space is reserved for projects in development.',
     journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From building interfaces to working with people, each step has changed how I approach problems and look for solutions.', journeyCta: 'Get in touch',
-    educationTitle: 'First foundations', educationDescription: 'I studied web development and completed three of four modules in a full-stack program. There I began turning ideas into interfaces and code.',
+    educationTitle: 'First foundations', educationDescription: 'I studied web development through online courses and modules, learning the fundamentals of HTML, CSS and JavaScript and taking my first steps in building interfaces.',
     developmentTitle: 'Interfaces in practice', developmentDescription: 'I worked on interfaces and landing pages as a volunteer and on paid freelance assignments, using HTML, CSS, JavaScript and React.', developmentDetails: 'Explore the experience',
     cxTitle: 'People and operations', cxDescription: 'I worked in customer service, training and supervision in Customer Experience operations. Supporting teams and following performance and quality taught me to listen, guide and improve processes.', cxDetails: 'What the work involved', cxDetailsDescription: 'Team training, operational indicators, feedback, quality monitoring, and action plans.',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am returning to development, rebuilding my practice and bringing what I have learned about technology, people and processes into new projects.',
@@ -128,8 +128,28 @@ languageSwitch.addEventListener('click', event => {
   if (suppressLanguageClick) { event.stopImmediatePropagation(); event.preventDefault(); }
 }, true);
 document.querySelectorAll('.timeline details').forEach(item => {
-  item.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') item.open = true; });
-  item.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse' && !item.matches(':focus-within')) item.open = false; });
+  let openedByHover = false;
+  let pinned = false;
+
+  item.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || item.open) return;
+    item.open = true;
+    openedByHover = true;
+  });
+  item.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    if (openedByHover && !pinned && !item.matches(':focus-within')) item.open = false;
+    openedByHover = false;
+  });
+  item.querySelector('summary').addEventListener('click', event => {
+    if (event.detail > 0 && openedByHover) {
+      event.preventDefault();
+      openedByHover = false;
+      pinned = true;
+      return;
+    }
+    pinned = false;
+  });
 });
 
 appearanceButton.addEventListener('click', () => {

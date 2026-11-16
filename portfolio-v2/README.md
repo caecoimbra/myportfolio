@@ -48,13 +48,13 @@ As traduções são constantes locais. O uso de HTML nas traduções não aceita
 
 Wexark é apresentada como atuação voluntária; Penumbra Digital como trabalho freelancer remunerado por entrega. A experiência com HTML, CSS, JavaScript e React é descrita como anterior. O portfólio não afirma domínio atual de ferramentas ainda não demonstrado, graduação em andamento ou projetos que não existem.
 
-A área de projetos permanece reservada até existirem entregas funcionais e explicáveis. O curso da Trybe foi interrompido após três dos quatro módulos. O currículo PDF ainda precisa esclarecer essa informação antes de divulgação. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
+A área de projetos permanece reservada até existirem entregas funcionais e explicáveis. O curso da Trybe foi interrompido após três dos quatro módulos; o currículo anexado apresenta o período como estudos e não declara conclusão do curso. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
 
 As diretrizes de desenvolvimento estão em `../AGENTS.md` e a continuidade das decisões do site em `MEMORIA_PORTFOLIO.md`.
 
 ## Verificações desta versão
 
-Na primeira versão, a prévia foi conferida no navegador, incluindo paletas, PT/EN e navegação. A atualização de novembro de 2026 alterou a trajetória, a área de projetos e os controles de idioma; essas mudanças ainda requerem conferência visual e interativa no navegador.
+Na atualização de novembro de 2026, a prévia foi conferida visualmente em largura de desktop e de celular, com verificação da troca PT/EN pelos dois seletores e da abertura e do fechamento da trajetória por clique e teclado. A paleta Neblina também foi conferida e a preferência anterior foi restaurada.
 
 As larguras de 390 e 320 pixels foram verificadas sem rolagem horizontal após um ajuste no título para telas estreitas. A visão normal também foi conferida. HTML, CSS, JavaScript e PDF responderam com HTTP 200. Os 21 pares de cores de texto verificados nos três temas superaram 4,5:1; isso não cobre todos os critérios de acessibilidade. A atualização automática ao salvar foi observada durante a correção.
 

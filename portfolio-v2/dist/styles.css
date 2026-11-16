@@ -140,8 +140,8 @@ h1 em > span { color: var(--secondary); }
 .folio__star { fill: var(--secondary); stroke: var(--secondary); stroke-width: .4; }
 .folio__point { fill: var(--accent); }
 
-.perspective { padding-block: 100px 110px; }
-.perspective > .eyebrow { color: var(--muted); }
+.perspective { padding-block: 100px 110px; background: var(--surface); }
+.perspective .eyebrow { color: var(--muted); }
 .perspective__grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 100px; }
 h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; }
 .perspective__copy > p { font-size: 14px; line-height: 1.9; color: var(--muted); }
