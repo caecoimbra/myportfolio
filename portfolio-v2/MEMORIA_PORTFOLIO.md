@@ -8,8 +8,21 @@ Atualizada em 16 de novembro de 2026. As preferências visuais permanecem aberta
 - Apresentar desenvolvimento web sem limitar a intenção profissional ao front-end. A experiência anterior é em interfaces; a atuação futura em back-end é uma intenção, não uma competência já demonstrada.
 - Trybe: três dos quatro módulos concluídos; não afirmar a conclusão do curso. Wexark: voluntariado; Penumbra Digital: freelancer remunerado por entrega. Não usar projetos antigos como prova das competências atuais nem inventar resultados.
 - A marca `cc.` está em revisão por possível associação com “cecê”. Caetano sugeriu `Cae` ou `Caê`, apelido que a família usa; as duas grafias ainda precisam ser escolhidas e testadas visualmente antes de substituir a identidade.
-- Três paletas estão disponíveis; nenhuma foi escolhida definitivamente. Preservar PT/EN e identidade própria.
+- Caetano gostou das três paletas disponíveis e vê valor em manter opções de tema para os visitantes. As cores e a quantidade final ainda serão discutidas. Preservar PT/EN e identidade própria.
 - O currículo PDF do portfólio apresenta a experiência na Trybe como estudos, sem declarar a conclusão do curso. Outros currículos podem precisar da mesma revisão.
+
+## Briefing de identidade visual — respostas de Caetano
+
+- **Impressão desejada:** dedicação, profissionalismo, criatividade, praticidade, acessibilidade, cuidado e organização. Deseja que o visitante perceba carinho pelo trabalho, comunicação interativa e vontade de iniciar uma conversa sobre uma ideia. Isso é objetivo de comunicação, não comprovação de competência.
+- **Atmosfera:** galeria acolhedora, inspiradora, minimalista e bela nos detalhes, que também seja um estúdio criativo. Busca combinar o humano e acolhedor, o elegante e sóbrio, o criativo e expressivo, e o contemporâneo e tecnológico.
+- **Intensidade:** expressividade de aproximadamente 6 ou 7 em 10. Composição, formas e movimento devem servir à experiência, sem confundir visitantes nem desviar da clareza e do profissionalismo.
+- **Limites:** evitar formalidade e informalidade excessivas, estética corporativa genérica, falta de originalidade, estética de jogo exagerada e referências preconceituosas, discriminatórias, violentas ou normativas. Não copiar a identidade, os elementos ou o código do site de Vic Baetas; sua originalidade e apresentação são uma referência ampla.
+- **Interação e implementação:** manter rolagem nativa, navegação compreensível, responsividade, leitura, acessibilidade, manutenção e desempenho como prioridades. Evitar scroll-jacking, cenas 3D e efeitos pesados sem necessidade, tipografia caótica, elementos piscantes, cursores especiais e composições rígidas que quebrem em outras telas. Interações e movimentos são desejáveis quando claros, proporcionais e adequados ao dispositivo; respeitar movimento reduzido.
+- **Cores de interesse:** preto; amarelo canário e ouro; verdes musgo, oliva e militar; roxo; vermelho mordente; ciano; azuis escuros e tons terrosos. Prefere evitar rosa, salmão, laranja e cores berrantes em grandes áreas; contrastes intensos pontuais podem ser explorados. Preferências não determinam combinações finais nem dispensam teste de contraste.
+- **Repertório de referência:** fantasia, ficção e filosofia; arquitetura gótica, tatuagens neotradicionais e blackwork, e Van Gogh. Também gosta de cinema, animação e quadrinhos com tons variados. São referências pessoais para investigar, não instruções para reproduzir franquias, personagens, imagens protegidas, símbolos violentos ou uma estética gótica literal.
+- **Marca:** `Caê` é um apelido de família que imagina associado a confiança e criatividade. Ainda não definiu o desenho; aceita explorar letras com ou sem serifa e um acento discretamente destacado. A seleção final de grafia e tipografia segue em aberto.
+- **Tipografia e símbolos:** Caetano pede ajuda para explorar tipografia e ainda não indicou um símbolo pessoal específico. Propor alternativas visuais e decidir com ele, sem atribuir significados não confirmados.
+- **Validação:** funcionar bem em português e inglês, em telas pequenas e grandes, com facilidade de leitura tão importante quanto efeitos e técnica. O fundo alternado na seção “A minha bagagem?” foi aprovado por criar a separação visual desejada.
 
 ## Seção de projetos: ideia futura, ainda não aprovada
 
