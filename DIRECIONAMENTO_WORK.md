@@ -1,69 +1,62 @@
-# Direcionamento para reconstruir o portfólio de Caetano
+# Direcionamento para a nova carreira e o portfólio de Caetano
 
-## Objetivo
+## Decisão atual
 
-Construir uma apresentação profissional para entrada em desenvolvimento web, com foco inicial em front-end, articulando a experiência anterior em JavaScript e React com a trajetória em Customer Experience. O usuário prefere bacharelado EAD, considera Sistemas de Informação, quer flexibilidade e tem interesse em morar fora. Comunica-se em português e inglês.
+Caetano quer construir desenvolvimento de software como sua carreira principal. A experiência anterior foi uma ocupação secundária. Esta etapa começa com fundamentos, avaliação prática da base atual e projetos novos, desenvolvidos para a apresentação profissional.
 
-Podemos continuar no chat atual. Se houver outro chat no mesmo projeto, use o texto abaixo como início, acompanhado das fontes referenciadas.
+Os exercícios, desafios de recrutamento e projetos de hobby do GitHub antigo ficam fora do novo currículo, do novo portfólio e das evidências de competências atuais. O usuário relata não lembrar de como os desenvolveu nem de parte do aprendizado da época. A existência desses repositórios não permite presumir domínio técnico.
 
-## Mensagem de continuidade
+## Mensagem para continuar em outro chat
 
-> Continue a reconstrução do meu portfólio e a organização da minha entrada em desenvolvimento web. Meu GitHub é caetcoimbra. Comece lendo este direcionamento, os currículos originais na pasta Carreira_e_Portfolio_Caetano e as alterações propostas no GitHub. Confirme minhas competências atuais e minhas preferências visuais antes de fechar o posicionamento. Use os projetos antigos como evidência de experiência anterior e como material de avaliação. Trabalhe em passos que eu consiga estudar, explicar e modificar, com apoio de IA.
+> Continue a construção da minha carreira em desenvolvimento web e do meu novo portfólio. Meu GitHub é caetcoimbra. Leia este direcionamento e os três currículos originais em Carreira_e_Portfolio_Caetano/Originais. Minha experiência profissional anterior em desenvolvimento veio de trabalhos intermediados por Wexark e Penumbra Digital. Os antigos exercícios de curso, desafios de seleção e projetos de hobby não devem entrar na nova apresentação nem servir como prova de domínio atual. Vamos avaliar o que sei hoje com tarefas novas e construir projetos profissionais que eu consiga entender, explicar, modificar e validar, usando IA como apoio. Confirme minhas preferências pessoais antes de fechar a identidade visual.
 
-## Fontes e estado do trabalho
+## Experiência anterior em desenvolvimento
 
-- [Perfil](https://github.com/caetcoimbra).
-- [Proposta de atualização do README do perfil](https://github.com/caetcoimbra/caetcoimbra/pull/1), em rascunho.
-- Repositório deste direcionamento: caetcoimbra/myportfolio, branch portfolio-refresh-2026.
-- Currículos originais preservados em Carreira_e_Portfolio_Caetano/Originais.
-- A nova versão de currículo prioriza front-end, contém uma página e aguarda confirmação de dados acadêmicos e de contato.
-- A primeira base de portfólio gerada anteriormente é um rascunho de estudo. Compilação e publicação não foram concluídas naquele ambiente por bloqueios de rede. Sua aparência não representa uma escolha visual definitiva do usuário.
-
-## Experiência confirmada pelo relato e pelos currículos
-
-- Formação em Desenvolvimento Web Full Stack pela Trybe, concluída em agosto de 2022.
-- Trabalhos freelance anteriores com landing pages em HTML, CSS, JavaScript e React.
-- Concilig: operador de telemarketing de novembro de 2022 a setembro de 2023; multiplicador de treinamento de setembro de 2023 a outubro de 2024; supervisor de CX de outubro de 2024 a agosto de 2025.
-- Porto Vale Consórcios: vendedor de consórcios de agosto de 2025 a maio de 2026.
-- Experiência com atendimento, treinamento, indicadores, feedbacks, planos de ação e liderança.
-- Interesse por histórias, artes e RPG de mesa e textual. Inglês avançado autodeclarado.
-
-## Evidências técnicas anteriores
-
-| Projeto | O que foi encontrado na leitura | Limite da conclusão |
+| Empresa | Período informado no terceiro currículo | Escopo confirmado |
 | --- | --- | --- |
-| [Shopping Challenge](https://github.com/caetcoimbra/shopping-challenge) | Next.js, TypeScript, Redux Toolkit, integração com API, inclusão e remoção de itens, quantidades e seletores de totais; arquivos de testes em Jest e React Testing Library | Fonte lida; aplicação e testes ainda não executados nesta avaliação. Confirmar autoria e autonomia atuais. |
-| [Pokédex Challenge](https://github.com/caetcoimbra/pokedex-challenge) | React, consulta à PokéAPI, busca e validação de formulário; testes de renderização e busca | Fonte lida; execução e funcionamento atual dependem de revisão. |
-| [Recipes App](https://github.com/caetcoimbra/recipes-app) | README descreve projeto em equipe realizado na Trybe com React e gestão de estado | Preservar os créditos e confirmar a contribuição individual. |
+| Wexark | Janeiro a abril de 2023 | Desenvolvimento de interfaces web para projetos intermediados pela empresa. O usuário descreve atuação como consultor e trabalhos repassados pela empresa. |
+| Penumbra Digital | Abril a agosto de 2023 | Desenvolvimento de interfaces e landing pages para projetos intermediados pela empresa. |
 
-A presença de bibliotecas em um package.json não comprova domínio atual. As habilidades devem ser classificadas como uso atual com autonomia, experiência anterior em retomada, contato durante a formação ou conteúdo a aprender. Python, Power BI, DAX, SQL, Node.js, Express e Docker aparecem em currículos ou formação; precisam de avaliação específica antes de receber destaque equivalente ao front-end.
+Os trabalhos dessas empresas não estão no GitHub e o usuário já não possui os arquivos. Essa ausência não elimina a experiência profissional relatada. A quantidade de entregas é opcional e só será usada se puder ser informada com segurança.
 
-## Decisões para o currículo
+Há uma diferença a esclarecer sobre a Wexark: o terceiro currículo registra atuação voluntária; o relato atual menciona consultoria e freelas intermediados. Até confirmar, apresentar empresa, função, período e entregas sem atribuir vínculo empregatício nem afirmar remuneração específica dessa experiência.
 
-A versão principal usa desenvolvimento web como objetivo. A experiência de CX permanece resumida porque demonstra progressão, treinamento, análise de indicadores e atendimento a necessidades. Vendas fica condensada. A experiência mais antiga na Ótica Cidade e cursos complementares sem ligação direta com a vaga ficam no histórico completo, fora do recorte principal de uma página. Cada candidatura deve ser ajustada à descrição da oportunidade.
+## Formação e trajetória complementar
+
+- Trybe: Desenvolvimento Web Full Stack, junho de 2021 a agosto de 2022.
+- Concilig: operador de telemarketing de novembro de 2022 a setembro de 2023; multiplicador de treinamento de setembro de 2023 a outubro de 2024; supervisor de CX de outubro de 2024 a agosto de 2025.
+- Porto Vale Consórcios: vendedor de consórcios de agosto de 2025 a maio de 2026, conforme versões anteriores e o relato de desemprego atual. O termo Atualmente no terceiro currículo está desatualizado.
+- Experiência em CX com atendimento, treinamento, indicadores, feedbacks e liderança, apresentada de forma resumida no currículo de desenvolvimento.
+- Inglês com boa conversação e escrita; o terceiro currículo informa B2. Espanhol A2 consta no mesmo documento.
+- Formação acadêmica atual pendente: versões diferentes mencionaram Administração em andamento, ADS com conclusão prevista em 2028 e Psicologia incompleta. A preferência atual é bacharelado EAD e Sistemas de Informação é uma hipótese de formação. Não registrar matrícula ativa sem confirmação.
+
+## Critérios para competências e novos projetos
+
+Tecnologias usadas em trabalhos anteriores podem ser descritas como experiência anterior, sem presumir fluência atual. A formação concluída permanece como credencial, mesmo com conteúdos a revisar. Competências atuais serão avaliadas em tarefas novas, pequenas e explicáveis.
+
+O currículo e o portfólio devem distinguir histórico profissional, formação e capacidade demonstrada nesta nova etapa. Novos projetos só entram como concluídos depois de implementados, revisados e compreendidos. Primeiro será definido o problema, o público e a menor entrega útil; depois, a implementação e a apresentação.
+
+A IA pode apoiar decomposição de problemas, explicações, revisão e implementação por partes. O aprendizado exige que Caetano consiga alterar o comportamento, identificar erros e explicar as decisões do que apresentar.
 
 ## Identidade visual
 
-![Três estudos de paleta para comparação](PALETAS_PORTFOLIO.svg)
+![Estudos iniciais de paleta](PALETAS_PORTFOLIO.svg)
 
-| Direção | Fundo | Principal | Destaque |
-| --- | --- | --- | --- |
-| A Noite e nebulosa | #0F1322 | #A98BFF | #5EEAD4 |
-| B Papel e pigmento | #F6F2E9 | #256575 | #BC6446 |
-| C Grafite e cobre | #181A1B | #D3A77B | #8AA6A0 |
+As paletas são propostas para comparação, não escolhas do usuário. Levantar cores preferidas, referências visuais e tom desejado. Interesses já relatados: artes, histórias, jogos e RPG de mesa e textual. A apresentação deve ter leitura clara, acessibilidade e versão em inglês.
 
-São estudos para escolha, sem inferência sobre a preferência do usuário. Além da cor, levantar referências de sites, jogos, capas, artes ou estilos de que ele gosta, intensidade de animação, uso de fotografia e tom do texto. A interface deve funcionar bem em celular, ter contraste adequado, navegação por teclado e versão em inglês.
+## Fontes e integração
 
-## Pendências para fechar a apresentação
+- Perfil: https://github.com/caetcoimbra
+- Proposta de perfil em rascunho: https://github.com/caetcoimbra/caetcoimbra/pull/1
+- Este direcionamento: caetcoimbra/myportfolio, branch portfolio-refresh-2026.
+- Originais: Carreira_e_Portfolio_Caetano/Originais, incluindo o terceiro currículo que contém Wexark e Penumbra Digital.
+- Currículo atual corrigido para retirar os projetos antigos, atualizar o telefone e incluir a experiência profissional anterior.
+- A primeira base gerada de portfólio é um rascunho de estudo. Não teve compilação e publicação concluídas e não define a identidade visual final.
 
-1. Situação atual da graduação: um currículo menciona Administração na Cruzeiro do Sul desde fevereiro de 2026 e outro registra Psicologia incompleta entre 2017 e 2019. Confirmar o que é atual e o que deve aparecer.
-2. Período dos freelas, quantidade e escopo de entregas; quais trabalhos de clientes podem ser mostrados.
-3. Telefone completo atualizado, pois a sequência informada nos currículos precisa de conferência.
-4. Autoria e contribuição individual em cada projeto a destacar, inclusive se houve trabalho em equipe, modelo de curso ou ajuda de terceiros.
-5. Competências recuperadas com autonomia e tecnologias apenas estudadas no passado.
-6. Preferências visuais pessoais e revisão das opções de paleta.
-7. Números de equipes treinadas ou supervisionadas, turmas, pessoas e resultados que o usuário consiga comprovar ou explicar, se disponíveis.
+## Próximas etapas
 
-## Próximas entregas
-
-Primeiro, fechar os dados profissionais e o currículo. Depois, selecionar dois projetos para revisar e documentar. A reconstrução do portfólio deve aplicar a identidade escolhida, incluir demonstrações reais e distinguir entregas concluídas de ideias futuras. O uso de IA deve apoiar explicações, revisão e implementação por partes; o usuário precisa conseguir demonstrar e alterar o que apresentar como competência.
+1. Confirmar a natureza da atuação na Wexark e a situação acadêmica atual.
+2. Avaliar a base atual com exercícios novos e definir uma rotina de estudo viável.
+3. Escolher um primeiro projeto profissional e uma entrega pequena, com objetivo e critérios claros.
+4. Definir a identidade visual a partir das preferências do usuário.
+5. Construir o novo portfólio com evidências recentes e compreendidas.
