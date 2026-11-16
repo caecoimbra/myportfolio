@@ -8,11 +8,11 @@
 <text x="24" y="305" fill="#F6F1FF" font-size="16">Desenvolvimento front-end.</text>
 <text x="24" y="329" fill="#F6F1FF" font-size="12">Experiência em Customer Experience.</text>
 <rect x="24" y="352" width="145" height="39" rx="6" fill="#A98BFF"/>
-<text x="41" y="377" fill="#0F1322" font-size="12" font-weight="700">Ver projetos →</text>
+<text x="41" y="377" fill="#0F1322" font-size="12" font-weight="700">Conhecer trajetória</text>
 <rect x="24" y="416" width="332" height="100" rx="10" fill="#1B2136"/>
-<text x="42" y="443" fill="#5EEAD4" font-size="9" letter-spacing="1.1">PROJETO ANTERIOR</text>
-<text x="42" y="469" fill="#F6F1FF" font-size="18" font-weight="700">Shopping Challenge</text>
-<text x="42" y="493" fill="#F6F1FF" font-size="11">React · TypeScript · Redux Toolkit</text>
+<text x="42" y="443" fill="#5EEAD4" font-size="9" letter-spacing="1.1">NOVA ETAPA</text>
+<text x="42" y="469" fill="#F6F1FF" font-size="18" font-weight="700">Carreira em desenvolvimento</text>
+<text x="42" y="493" fill="#F6F1FF" font-size="11">Formação e experiência profissional</text>
 <rect x="24" y="545" width="106" height="28" rx="4" fill="#A98BFF" stroke="#F6F1FF" stroke-opacity=".35"/><text x="24" y="594" fill="#F6F1FF" font-size="10">Principal</text><text x="24" y="611" fill="#F6F1FF" font-size="10" font-family="monospace">#A98BFF</text><rect x="137" y="545" width="106" height="28" rx="4" fill="#5EEAD4" stroke="#F6F1FF" stroke-opacity=".35"/><text x="137" y="594" fill="#F6F1FF" font-size="10">Destaque</text><text x="137" y="611" fill="#F6F1FF" font-size="10" font-family="monospace">#5EEAD4</text><rect x="250" y="545" width="106" height="28" rx="4" fill="#0F1322" stroke="#F6F1FF" stroke-opacity=".35"/><text x="250" y="594" fill="#F6F1FF" font-size="10">Fundo</text><text x="250" y="611" fill="#F6F1FF" font-size="10" font-family="monospace">#0F1322</text>
 </g>
 <g transform="translate(440,0)">
@@ -25,11 +25,11 @@
 <text x="24" y="305" fill="#183E4B" font-size="16">Desenvolvimento front-end.</text>
 <text x="24" y="329" fill="#183E4B" font-size="12">Experiência em Customer Experience.</text>
 <rect x="24" y="352" width="145" height="39" rx="6" fill="#256575"/>
-<text x="41" y="377" fill="#FFFFFF" font-size="12" font-weight="700">Ver projetos →</text>
+<text x="41" y="377" fill="#FFFFFF" font-size="12" font-weight="700">Conhecer trajetória</text>
 <rect x="24" y="416" width="332" height="100" rx="10" fill="#E9E3D8"/>
-<text x="42" y="443" fill="#BC6446" font-size="9" letter-spacing="1.1">PROJETO ANTERIOR</text>
-<text x="42" y="469" fill="#183E4B" font-size="18" font-weight="700">Shopping Challenge</text>
-<text x="42" y="493" fill="#183E4B" font-size="11">React · TypeScript · Redux Toolkit</text>
+<text x="42" y="443" fill="#BC6446" font-size="9" letter-spacing="1.1">NOVA ETAPA</text>
+<text x="42" y="469" fill="#183E4B" font-size="18" font-weight="700">Carreira em desenvolvimento</text>
+<text x="42" y="493" fill="#183E4B" font-size="11">Formação e experiência profissional</text>
 <rect x="24" y="545" width="106" height="28" rx="4" fill="#256575" stroke="#183E4B" stroke-opacity=".35"/><text x="24" y="594" fill="#183E4B" font-size="10">Principal</text><text x="24" y="611" fill="#183E4B" font-size="10" font-family="monospace">#256575</text><rect x="137" y="545" width="106" height="28" rx="4" fill="#BC6446" stroke="#183E4B" stroke-opacity=".35"/><text x="137" y="594" fill="#183E4B" font-size="10">Destaque</text><text x="137" y="611" fill="#183E4B" font-size="10" font-family="monospace">#BC6446</text><rect x="250" y="545" width="106" height="28" rx="4" fill="#F6F2E9" stroke="#183E4B" stroke-opacity=".35"/><text x="250" y="594" fill="#183E4B" font-size="10">Fundo</text><text x="250" y="611" fill="#183E4B" font-size="10" font-family="monospace">#F6F2E9</text>
 </g>
 <g transform="translate(852,0)">
@@ -42,10 +42,10 @@
 <text x="24" y="305" fill="#F2EBDD" font-size="16">Desenvolvimento front-end.</text>
 <text x="24" y="329" fill="#F2EBDD" font-size="12">Experiência em Customer Experience.</text>
 <rect x="24" y="352" width="145" height="39" rx="6" fill="#D3A77B"/>
-<text x="41" y="377" fill="#181A1B" font-size="12" font-weight="700">Ver projetos →</text>
+<text x="41" y="377" fill="#181A1B" font-size="12" font-weight="700">Conhecer trajetória</text>
 <rect x="24" y="416" width="332" height="100" rx="10" fill="#242728"/>
-<text x="42" y="443" fill="#8AA6A0" font-size="9" letter-spacing="1.1">PROJETO ANTERIOR</text>
-<text x="42" y="469" fill="#F2EBDD" font-size="18" font-weight="700">Shopping Challenge</text>
-<text x="42" y="493" fill="#F2EBDD" font-size="11">React · TypeScript · Redux Toolkit</text>
+<text x="42" y="443" fill="#8AA6A0" font-size="9" letter-spacing="1.1">NOVA ETAPA</text>
+<text x="42" y="469" fill="#F2EBDD" font-size="18" font-weight="700">Carreira em desenvolvimento</text>
+<text x="42" y="493" fill="#F2EBDD" font-size="11">Formação e experiência profissional</text>
 <rect x="24" y="545" width="106" height="28" rx="4" fill="#D3A77B" stroke="#F2EBDD" stroke-opacity=".35"/><text x="24" y="594" fill="#F2EBDD" font-size="10">Principal</text><text x="24" y="611" fill="#F2EBDD" font-size="10" font-family="monospace">#D3A77B</text><rect x="137" y="545" width="106" height="28" rx="4" fill="#8AA6A0" stroke="#F2EBDD" stroke-opacity=".35"/><text x="137" y="594" fill="#F2EBDD" font-size="10">Destaque</text><text x="137" y="611" fill="#F2EBDD" font-size="10" font-family="monospace">#8AA6A0</text><rect x="250" y="545" width="106" height="28" rx="4" fill="#181A1B" stroke="#F2EBDD" stroke-opacity=".35"/><text x="250" y="594" fill="#F2EBDD" font-size="10">Fundo</text><text x="250" y="611" fill="#F2EBDD" font-size="10" font-family="monospace">#181A1B</text>
 </g><text x="28" y="686" fill="#535C64" font-size="13">Avalie fundo, cor principal e destaque. Podemos combinar elementos de direções diferentes.</text></g></svg>
