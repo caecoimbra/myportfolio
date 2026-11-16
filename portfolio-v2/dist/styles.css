@@ -169,7 +169,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
 .journey { background: var(--surface); padding-block: 100px 110px; }
 .journey__intro h2 { margin-top: 21px; }
 .journey__intro > p:not(.eyebrow) { max-width: 530px; margin-top: 24px; color: var(--muted); font-size: 14px; line-height: 1.9; }
-.timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 58px; }
+.timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 58px; }
 .timeline > li { position: relative; border-top: 1px solid var(--line); padding-top: 26px; min-width: 0; }
 .timeline > li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border: 1px solid var(--secondary); background: var(--surface); border-radius: 50%; transition: box-shadow .2s, background .2s; }
 .timeline > li:has(details[open])::before, .timeline > .timeline__now::before { background: var(--accent); box-shadow: 0 0 15px var(--accent); }
@@ -220,6 +220,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
 @media (min-width: 1600px) { .hero { gap: 100px; } }
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 64px); }
+  .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero { gap: 45px; }
   .hero__buttons { gap: 20px; }
   .hero__buttons .text-link { font-size: 11px; }
