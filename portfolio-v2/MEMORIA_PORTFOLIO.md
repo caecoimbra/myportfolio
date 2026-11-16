@@ -5,7 +5,7 @@ Atualizada em 16 de novembro de 2026. As preferências visuais permanecem aberta
 ## Direção e conteúdo
 
 - Este chat trata do site; decisões de estudos e carreira são tratadas em outros chats do projeto.
-- Apresentar desenvolvimento web sem limitar a intenção profissional ao front-end. A experiência anterior é em interfaces; a atuação futura em back-end é uma intenção, não uma competência já demonstrada.
+- Apresentar o posicionamento profissional como desenvolvimento de software, sem restringi-lo à web ou ao front-end; manter referências à web quando descrevem estudos ou trabalhos anteriores específicos. A experiência anterior é em interfaces; a atuação futura em back-end é uma intenção, não uma competência já demonstrada.
 - Trybe: três dos quatro módulos concluídos; não afirmar a conclusão do curso. Wexark: voluntariado; Penumbra Digital: freelancer remunerado por entrega. Não usar projetos antigos como prova das competências atuais nem inventar resultados.
 - A marca `cc.` está em revisão por possível associação com “cecê”. Caetano propôs `Caê`, apelido de família, e preferiu o desenho “Equilíbrio”. A marca experimental do cabeçalho usa uma imagem com fundo transparente baseada no estudo visual; a arte principal, o rodapé e o favicon ainda não foram redesenhados.
 - Caetano gostou das três paletas disponíveis e vê valor em manter opções de tema para os visitantes. As cores e a quantidade final ainda serão discutidas. Preservar PT/EN e identidade própria.
