@@ -7,9 +7,9 @@ Atualizada em 16 de novembro de 2026. As preferências visuais permanecem aberta
 - Este chat trata do site; decisões de estudos e carreira são tratadas em outros chats do projeto.
 - Apresentar desenvolvimento web sem limitar a intenção profissional ao front-end. A experiência anterior é em interfaces; a atuação futura em back-end é uma intenção, não uma competência já demonstrada.
 - Trybe: três dos quatro módulos concluídos; não afirmar a conclusão do curso. Wexark: voluntariado; Penumbra Digital: freelancer remunerado por entrega. Não usar projetos antigos como prova das competências atuais nem inventar resultados.
-- A marca `cc.` está em revisão por possível associação com “cecê”; propor alternativas e escolher com Caetano antes de substituir toda a identidade.
+- A marca `cc.` está em revisão por possível associação com “cecê”. Caetano sugeriu `Cae` ou `Caê`, apelido que a família usa; as duas grafias ainda precisam ser escolhidas e testadas visualmente antes de substituir a identidade.
 - Três paletas estão disponíveis; nenhuma foi escolhida definitivamente. Preservar PT/EN e identidade própria.
-- O currículo PDF atual descreve formação na Trybe sem esclarecer que o curso ficou incompleto; precisa de revisão antes de divulgação.
+- O currículo PDF do portfólio apresenta a experiência na Trybe como estudos, sem declarar a conclusão do curso. Outros currículos podem precisar da mesma revisão.
 
 ## Seção de projetos: ideia futura, ainda não aprovada
 

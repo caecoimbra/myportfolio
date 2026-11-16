@@ -50,7 +50,7 @@ As paletas são propostas para comparação, não escolhas do usuário. Levantar
 - Proposta de perfil em rascunho: https://github.com/caetcoimbra/caetcoimbra/pull/1
 - Este direcionamento: caetcoimbra/myportfolio, branch portfolio-refresh-2026.
 - Originais: Carreira_e_Portfolio_Caetano/Originais, incluindo o terceiro currículo que contém Wexark e Penumbra Digital.
-- Currículo anterior retirou os projetos antigos e incluiu a experiência profissional anterior. A formação da Trybe precisa ser revista para explicitar que o curso não foi concluído antes de divulgação.
+- O currículo do portfólio apresenta o período na Trybe como estudos, sem declarar que o curso foi concluído. Outras versões do currículo devem ser revisadas para evitar essa afirmação.
 - A primeira base gerada de portfólio é um rascunho de estudo. Não teve compilação e publicação concluídas e não define a identidade visual final.
 
 ## Próximas etapas
