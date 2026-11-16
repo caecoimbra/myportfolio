@@ -46,6 +46,10 @@
 }
 
 * { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) {
+  .text-reveal { animation: text-reveal 520ms ease-out; }
+  @keyframes text-reveal { from { transform: translateY(9px); } to { transform: translateY(0); } }
+}
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }

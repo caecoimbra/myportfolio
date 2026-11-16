@@ -409,6 +409,17 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
 }
 
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const textObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('text-reveal');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.perspective__grid h2, .perspective__copy > p, .journey__intro h2, .journey__intro > p:not(.eyebrow), .about__copy h2, .about__copy > p:not(.eyebrow), .contact h2').forEach(element => textObserver.observe(element));
+}
+
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 setTheme(readPreference('cc-theme', root.dataset.theme));
 setLanguage(language);
