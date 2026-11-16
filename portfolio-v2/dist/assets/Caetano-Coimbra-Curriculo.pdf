@@ -17,7 +17,7 @@ endobj
 3 0 obj
 <<
 /Annots [ 4 0 R 5 0 R 6 0 R 7 0 R ]
-/Contents 8 0 R
+/Contents 20 0 R
 /MediaBox [ 0 0 595.2756 841.8898 ]
 /Parent 2 0 R
 /Resources <<
@@ -921,35 +921,483 @@ endobj
 /Trapped /False
 >>
 endobj
+20 0 obj
+<<
+/Length 6593
+>>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+q
+1 0 0 1 47 776.8898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 4 Tm
+/F2+0 22 Tf
+26 TL
+(Caetano Coimbra Rodrigues) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 759.6898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3 Tm
+/F2+0 10.2 Tf
+13.2 TL
+(DESENVOLVIMENTO DE SOFTWARE) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 742.6898 cm
+q
+BT
+1 0 0 1 0 3.3 Tm
+12 TL
+0.282353 0.282353 0.282353 rg
+/F3+0 8.7 Tf
+12 TL
+(Bauru \055 SP \174 ) Tj
+(\05014\051 99779\0550699) Tj
+( \174 ) Tj
+(caetanocoimbra\100gmail\056com) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 728.6898 cm
+q
+BT
+1 0 0 1 0 3.3 Tm
+12 TL
+0.282353 0.282353 0.282353 rg
+/F3+0 8.7 Tf
+12 TL
+(github\056com\057caetcoimbra) Tj
+( \174 ) Tj
+(linkedin\056com\057in\057caetano\055coimbra\055826b34192) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 704.1898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.5 Tm
+/F2+0 10 Tf
+13.5 TL
+(RESUMO PROFISSIONAL) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 644.3898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 44.7 Tm
+/F3+0 10.1 Tf
+13.7 TL
+<45737475646f7320656d20446573656e766f6c76696d656e746f205765622046756c6c20537461636b2070656c612054727962652065206174756101026f20616e746572696f7220656d20646573656e766f6c76696d656e746f206465> Tj
+T*
+(interfaces e landing pages por interm\003dio da Wexark e da Penumbra Digital\056 Experi\004ncia em Customer) Tj
+T*
+(Experience\054 com progress\002o de operador a multiplicador de treinamento e supervisor\056 Direcionamento) Tj
+T*
+(profissional em desenvolvimento de software\054 com experi\004ncia em atendimento\054 treinamento e lideran\001a\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 619.8898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.5 Tm
+/F2+0 10 Tf
+13.5 TL
+(EXPERI\001NCIA T\002CNICA ANTERIOR) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 601.1898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.6 Tm
+/F3+0 10.1 Tf
+13.7 TL
+(HTML\054 CSS\054 JavaScript\054 React e versionamento com Git utilizados em trabalhos anteriores\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 576.6898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.5 Tm
+/F2+0 10 Tf
+13.5 TL
+(EXPERI\001NCIA EM DESENVOLVIMENTO WEB) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 557.9898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.6 Tm
+/F2+0 10.1 Tf
+13.7 TL
+(Penumbra Digital \174 Desenvolvedor Front\055end \174 abr 2023 \055 ago 2023) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 542.5898 cm
+q
+0.282353 0.282353 0.282353 rg
+BT
+1 0 0 1 0 3.2 Tm
+/F3+0 9.2 Tf
+12.4 TL
+(Freelancer\054 com remunera\001\002o por entrega\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 511.6898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 17.3 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Desenvolvimento de interfaces e landing pages para projetos intermediados pela empresa\054 utilizando HTML\054) Tj
+T*
+9 0 Td
+(CSS\054 JavaScript e React\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 494.4898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 3.6 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Atua\001\002o com versionamento em Git e organiza\001\002o de entregas em rotinas \005geis\056) Tj
+T*
+9 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 47 476.7898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.6 Tm
+/F2+0 10.1 Tf
+13.7 TL
+(Wexark \174 Desenvolvedor Front\055end \174 jan 2023 \055 abr 2023) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 461.3898 cm
+q
+0.282353 0.282353 0.282353 rg
+BT
+1 0 0 1 0 3.2 Tm
+/F3+0 9.2 Tf
+12.4 TL
+(Atua\001\002o volunt\005ria\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 444.1898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 3.6 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Desenvolvimento de interfaces web para diferentes projetos intermediados pela empresa\056) Tj
+T*
+9 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 47 426.9898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 3.6 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Participa\001\002o em rotinas de versionamento e organiza\001\002o do trabalho com Scrum e Kanban\056) Tj
+T*
+9 0 Td
+ET
+Q
+Q
+q
+1 0 0 1 47 402.4898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.5 Tm
+/F2+0 10 Tf
+13.5 TL
+(EXPERI\001NCIA PROFISSIONAL COMPLEMENTAR) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 383.7898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.6 Tm
+/F2+0 10.1 Tf
+13.7 TL
+(Porto Vale Cons\003rcios \174 Vendedor de Cons\003rcios \174 ago 2025 \055 mai 2026) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 353.3898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 17.3 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Prospec\001\002o e atendimento consultivo por canais remotos\054 identifica\001\002o de necessidades e acompanhamento) Tj
+T*
+9 0 Td
+(de indicadores comerciais\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 335.6898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.6 Tm
+/F2+0 10.1 Tf
+13.7 TL
+(Concilig \174 Customer Experience \174 nov 2022 \055 ago 2025) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 307.8898 cm
+q
+BT
+1 0 0 1 0 15.6 Tm
+12.4 TL
+0.282353 0.282353 0.282353 rg
+/F2+0 9.2 Tf
+12.4 TL
+(Supervisor de CX\072) Tj
+/F3+0 9.2 Tf
+12.4 TL
+( out 2024 \055 ago 2025 \174 ) Tj
+/F2+0 9.2 Tf
+12.4 TL
+(Multiplicador de Treinamento\072) Tj
+/F3+0 9.2 Tf
+12.4 TL
+( set 2023 \055 out 2024) Tj
+T*
+/F2+0 9.2 Tf
+12.4 TL
+(Operador de Telemarketing\072) Tj
+/F3+0 9.2 Tf
+12.4 TL
+( nov 2022 \055 set 2023) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 276.9898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 17.3 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 An\005lise de indicadores operacionais\054 monitoria de qualidade\054 aplica\001\002o de feedbacks e elabora\001\002o de planos) Tj
+T*
+9 0 Td
+(de a\001\002o para equipes de atendimento\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 246.0898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 17.3 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Cria\001\002o e aplica\001\002o de treinamentos t\003cnicos e comportamentais\054 materiais did\005ticos e trilhas de) Tj
+T*
+9 0 Td
+(desenvolvimento para opera\001\006es de seguros\054 SAC\054 Help Desk e vendas\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 215.1898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 9 17.3 Tm
+-9 0 Td
+/F3+0 10.1 Tf
+13.7 TL
+(\055 Destaque na opera\001\002o em notas promotoras de NPS por seis meses consecutivos durante a atua\001\002o como) Tj
+T*
+9 0 Td
+(operador\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 190.6898 cm
+q
+0.082353 0.082353 0.082353 rg
+BT
+1 0 0 1 0 3.5 Tm
+/F2+0 10 Tf
+13.5 TL
+(FORMA\004\005O PROFISSIONAL E IDIOMAS) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 171.9898 cm
+q
+BT
+1 0 0 1 0 3.6 Tm
+13.7 TL
+0.082353 0.082353 0.082353 rg
+/F2+0 10.1 Tf
+13.7 TL
+<45737475646f733a20446573656e766f6c76696d656e746f205765622046756c6c20537461636b207c205472796265> Tj
+/F3+0 10.1 Tf
+13.7 TL
+( \174 jun 2021 \055 ago 2022\056) Tj
+T*
+ET
+Q
+Q
+q
+1 0 0 1 47 154.7898 cm
+q
+BT
+1 0 0 1 0 3.6 Tm
+13.7 TL
+0.082353 0.082353 0.082353 rg
+/F2+0 10.1 Tf
+13.7 TL
+(Ingl\006s\072) Tj
+/F3+0 10.1 Tf
+13.7 TL
+( B2\054 com leitura\054 escrita e conversa\001\002o\056 ) Tj
+/F2+0 10.1 Tf
+13.7 TL
+(Espanhol\072) Tj
+/F3+0 10.1 Tf
+13.7 TL
+( A2\056) Tj
+T*
+ET
+Q
+Q
+
+endstream
+endobj
 xref
-0 20
+0 21
 0000000000 65535 f 
 0000000015 00000 n 
 0000000083 00000 n 
 0000000142 00000 n 
-0000000377 00000 n 
-0000000553 00000 n 
-0000000745 00000 n 
-0000000935 00000 n 
-0000001171 00000 n 
-0000007818 00000 n 
-0000007876 00000 n 
-0000007984 00000 n 
-0000009146 00000 n 
-0000009401 00000 n 
-0000039772 00000 n 
-0000040541 00000 n 
-0000041657 00000 n 
-0000041900 00000 n 
-0000080501 00000 n 
-0000081263 00000 n 
+0000000378 00000 n 
+0000000554 00000 n 
+0000000746 00000 n 
+0000000936 00000 n 
+0000001172 00000 n 
+0000007819 00000 n 
+0000007877 00000 n 
+0000007985 00000 n 
+0000009147 00000 n 
+0000009402 00000 n 
+0000039773 00000 n 
+0000040542 00000 n 
+0000041658 00000 n 
+0000041901 00000 n 
+0000080502 00000 n 
+0000081264 00000 n 
+0000081668 00000 n 
 trailer
 <<
-/Size 20
+/Size 21
 /Root 1 0 R
 /Info 19 0 R
-/ID [ ( \037\310\204\006\075\257Zf\221\016\042\313\254\024H) ( \037\310\204\006\075\257Zf\221\016\042\313\254\024H) ]
+/ID [ <201fc884063daf5a66910e22cbac1448> <201fc884063daf5a66910e22cbac1448> ]
 >>
 startxref
-81667
+88314
 %%EOF
