@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Estudos da trajetória · Caê</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: #f2eee5; background: #171b1b; font: 16px/1.55 'Segoe UI', Arial, sans-serif; }
+    main { width: min(960px, calc(100% - 40px)); margin: 0 auto; padding: 38px 0 60px; }
+    .back { color: #d8ad83; text-decoration: none; }
+    .eyebrow { margin: 32px 0 8px; color: #a7bcb0; letter-spacing: .12em; font-size: 12px; }
+    h1 { margin: 0; font: 400 clamp(32px, 5vw, 48px)/1.15 Georgia, serif; }
+    .intro { max-width: 680px; color: #d1d4cc; }
+    .variants { display: flex; gap: 9px; flex-wrap: wrap; margin: 25px 0 14px; }
+    .variants button { appearance: none; border: 1px solid #58645f; border-radius: 4px; background: transparent; color: #f2eee5; padding: 11px 16px; font: inherit; cursor: pointer; }
+    .variants button[aria-pressed="true"] { color: #171b1b; background: #d8ad83; border-color: #d8ad83; }
+    .variants button:focus-visible, .back:focus-visible { outline: 2px solid #a7bcb0; outline-offset: 4px; }
+    .guide { color: #d1d4cc; min-height: 50px; margin: 0 0 15px; }
+    #cae-timeline-studies { border: 1px solid #3a4440; }
+    .note { color: #aeb9b3; font-size: 13px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Voltar ao portfólio</a>
+    <p class="eyebrow">ESTUDOS VISUAIS · TRAJETÓRIA</p>
+    <h1>Como contar essa história?</h1>
+    <p class="intro">Escolha uma opção e interaja com os estudos separados do portfólio. O painel deslizante apresenta os cinco períodos da trajetória.</p>
+    <div class="variants" role="group" aria-label="Escolha um estudo visual">
+      <button type="button" data-index="0" aria-pressed="false">Cartões expansíveis</button>
+      <button type="button" data-index="1" aria-pressed="false">Prévia e fixação</button>
+      <button type="button" data-index="2" aria-pressed="true">Painel deslizante</button>
+    </div>
+    <p class="guide" aria-live="polite">Deslize o ponto brilhante ou escolha uma data para explorar a trajetória.</p>
+    <div id="cae-timeline-studies" class="viz-carousel viz-dotted-background" aria-label="Estudos para a linha do tempo" data-previous-label="Anterior" data-next-label="Próxima">
+  <section class="study" data-variant="Cartões expansíveis" aria-label="Cartões expansíveis">
+    <div class="stage">
+      <div class="kicker">02 / TRAJETÓRIA</div>
+      <h2>O caminho também<br><em>faz parte do trabalho.</em></h2>
+      <div class="timeline cards">
+        <div class="item"><span class="point"></span><details open><summary><span class="date">2013 — 2015</span><strong>Primeiras descobertas</strong><span class="control"><span class="closed-label">Ver detalhes +</span><span class="open-label">Fechar −</span></span></summary><p>Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.</p></details></div>
+        <div class="item"><span class="point"></span><details><summary><span class="date">2021 — 2022</span><strong>Formação e fundamentos</strong><span class="control"><span class="closed-label">Ver detalhes +</span><span class="open-label">Fechar −</span></span></summary><p>Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online.</p></details></div>
+      </div>
+    </div>
+  </section>
+  <section class="study" data-variant="Prévia e fixação" aria-label="Prévia e fixação" hidden>
+    <div class="stage">
+      <div class="kicker">02 / TRAJETÓRIA</div>
+      <h2>O caminho também<br><em>faz parte do trabalho.</em></h2>
+      <div class="timeline previews">
+        <div class="item preview-item" data-pinned="true"><span class="point"></span><div class="panel"><button type="button" class="preview-toggle" aria-expanded="true"><span class="date">2013 — 2015</span><strong>Primeiras descobertas</strong><span class="state">Aberto · Fechar −</span></button><p>Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.</p></div></div>
+        <div class="item preview-item" data-pinned="false"><span class="point"></span><div class="panel"><button type="button" class="preview-toggle" aria-expanded="false"><span class="date">2021 — 2022</span><strong>Formação e fundamentos</strong><span class="state">Ver detalhes +</span></button><p hidden>Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="study" data-variant="Painel em destaque" aria-label="Painel em destaque" hidden>
+    <div class="stage">
+      <div class="kicker">02 / TRAJETÓRIA</div>
+      <h2>O caminho também<br><em>faz parte do trabalho.</em></h2>
+      <div class="slider-guide"><p class="slider-instruction">Deslize para viajar no tempo ou escolha uma data.</p><button class="halo-control" type="button">Pausar brilho</button></div>
+      <div class="time-slider">
+        <div class="slider-rail">
+          <input class="time-range" type="range" min="0" max="4" step="1" value="0" aria-label="Escolher período da trajetória" aria-valuetext="2013 a 2015: Primeiras descobertas">
+          <div class="slider-grid" aria-hidden="true">
+            <div class="slider-dust"></div>
+            <span class="drawer-line is-open"></span>
+            <span class="slider-handle"></span>
+            <div class="slider-marks"><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="periods" role="group" aria-label="Períodos da trajetória">
+          <button type="button" class="period-choice" data-index="0" aria-label="2013 a 2015: Primeiras descobertas" aria-pressed="true">2013</button>
+          <button type="button" class="period-choice" data-index="1" aria-label="2021 a 2022: Formação e fundamentos" aria-pressed="false">2021</button>
+          <button type="button" class="period-choice" data-index="2" aria-label="2022 a 2025: Pessoas e operações" aria-pressed="false">2022</button>
+          <button type="button" class="period-choice" data-index="3" aria-label="2023: Interfaces em prática" aria-pressed="false">2023</button>
+          <button type="button" class="period-choice" data-index="4" aria-label="Hoje: Novos caminhos" aria-pressed="false">HOJE</button>
+        </div>
+      </div>
+      <div class="featured is-open" aria-live="polite">
+        <div class="drawer-frame" aria-hidden="true"><span class="frame-top-left"></span><span class="frame-top-right"></span><span class="frame-side-left"></span><span class="frame-side-right"></span><span class="frame-bottom-left"></span><span class="frame-bottom-right"></span></div>
+        <div class="drawer-content"><span class="date">2013 — 2015</span><strong>Primeiras descobertas</strong><p>Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.</p><p class="draft-note" hidden>Texto proposto para quando a graduação estiver em andamento e os projetos estiverem disponíveis.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+#cae-timeline-studies { --surface: #1e2424; --line: #58605c; --ivory: #f2eee5; --muted: #d1d4cc; --accent: #d8ad83; --secondary: #afc2b8; --frame-top-duration: 280ms; --frame-side-duration: 220ms; --frame-bottom-duration: 280ms; }
+#cae-timeline-studies .stage { box-sizing: border-box; min-height: 450px; padding: 28px; color: var(--ivory); background: var(--surface); font-family: 'Segoe UI', Arial, sans-serif; }
+#cae-timeline-studies h2 { color: var(--ivory); font-weight: 400; font-size: 29px; line-height: 1.12; letter-spacing: -.025em; margin: 14px 0 0; }
+#cae-timeline-studies h2 em { font-family: Georgia, serif; font-weight: 400; color: var(--accent); }
+#cae-timeline-studies .kicker, #cae-timeline-studies .date { color: var(--secondary); font-size: 11px; letter-spacing: .09em; }
+#cae-timeline-studies .timeline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 38px; }
+#cae-timeline-studies .item { min-width: 0; position: relative; border-top: 1px solid var(--line); padding-top: 22px; }
+#cae-timeline-studies .point { position: absolute; top: -6px; left: 16px; width: 10px; height: 10px; border: 1px solid var(--secondary); border-radius: 50%; background: var(--surface); }
+#cae-timeline-studies .item:has(details[open]) .point, #cae-timeline-studies .item[data-pinned="true"] .point, #cae-timeline-studies .item[data-preview="true"] .point, #cae-timeline-studies .item.selected .point { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px var(--accent); }
+#cae-timeline-studies details, #cae-timeline-studies .panel { background: #252c2b; border: 1px solid #495550; border-radius: 5px; }
+#cae-timeline-studies details[open], #cae-timeline-studies .preview-item[data-pinned="true"] .panel { border-color: var(--accent); }
+#cae-timeline-studies .preview-item[data-preview="true"] .panel { border-color: var(--secondary); }
+#cae-timeline-studies summary, #cae-timeline-studies .preview-toggle { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; color: inherit; font: inherit; }
+#cae-timeline-studies summary, #cae-timeline-studies .preview-toggle { width: 100%; box-sizing: border-box; padding: 17px; }
+#cae-timeline-studies summary { list-style: none; }
+#cae-timeline-studies summary::-webkit-details-marker { display: none; }
+#cae-timeline-studies .preview-toggle { border: 0; background: transparent; cursor: pointer; }
+#cae-timeline-studies strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
+#cae-timeline-studies p { color: var(--muted); font-size: 13px; line-height: 1.65; margin: 0; }
+#cae-timeline-studies details p, #cae-timeline-studies .panel p { padding: 0 17px 18px; }
+#cae-timeline-studies .control, #cae-timeline-studies .state { color: var(--accent); font-size: 12px; }
+#cae-timeline-studies .open-label, #cae-timeline-studies details[open] .closed-label { display: none; }
+#cae-timeline-studies details[open] .open-label { display: inline; }
+#cae-timeline-studies .slider-guide { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+#cae-timeline-studies .halo-control { min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#cae-timeline-studies .time-slider { display: flex; flex-direction: column; margin-top: 30px; }
+#cae-timeline-studies .slider-rail { position: relative; height: 32px; display: flex; align-items: center; }
+#cae-timeline-studies .slider-grid { position: absolute; inset: 0 14px; z-index: 2; pointer-events: none; }
+#cae-timeline-studies .slider-marks, #cae-timeline-studies .slider-dust { position: absolute; inset: 0; }
+#cae-timeline-studies .slider-marks { z-index: 3; }
+#cae-timeline-studies .slider-marks span { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); transform: translate(-50%, -50%); }
+#cae-timeline-studies .slider-marks span:nth-child(1) { left: 0%; }
+#cae-timeline-studies .slider-marks span:nth-child(2) { left: 25%; }
+#cae-timeline-studies .slider-marks span:nth-child(3) { left: 50%; }
+#cae-timeline-studies .slider-marks span:nth-child(4) { left: 75%; }
+#cae-timeline-studies .slider-marks span:nth-child(5) { left: 100%; }
+#cae-timeline-studies .drawer-line { position: absolute; z-index: 1; top: 50%; left: 0%; height: 33px; width: 1px; background: var(--accent); opacity: .8; transform: translateX(-50%) scaleY(0); transform-origin: top; transition: transform var(--connector-duration) ease-in-out 180ms; }
+#cae-timeline-studies .drawer-line.is-open { transform: translateX(-50%) scaleY(1); transition-delay: 0ms; }
+#cae-timeline-studies .slider-handle { position: absolute; z-index: 2; top: 50%; left: 0%; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); box-shadow: 0 0 15px var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 25px color-mix(in srgb, var(--accent) 30%, transparent); transform: translate(-50%, -50%); transition: left var(--travel-duration) cubic-bezier(.22,.7,.25,1); }
+#cae-timeline-studies .slider-handle::after { content: ''; position: absolute; inset: -6px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%; animation: timeline-halo 2.8s ease-in-out infinite; }
+#cae-timeline-studies.halo-paused .slider-handle::after { animation-play-state: paused; }
+@keyframes timeline-halo { 0%, 100% { transform: scale(.95); opacity: .55; box-shadow: 0 0 3px var(--accent); } 50% { transform: scale(1.1); opacity: .95; box-shadow: 0 0 10px var(--accent); } }
+#cae-timeline-studies .sparkle { position: absolute; top: 50%; width: var(--size); height: var(--size); border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); pointer-events: none; animation: timeline-dust 800ms ease-out forwards; }
+@keyframes timeline-dust { from { opacity: .9; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, calc(-50% - var(--rise))) scale(.3); } }
+#cae-timeline-studies .time-range { appearance: none; -webkit-appearance: none; position: relative; z-index: 1; display: block; width: 100%; height: 32px; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; }
+#cae-timeline-studies .time-range:active { cursor: grabbing; }
+#cae-timeline-studies .time-range::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
+#cae-timeline-studies .time-range::-moz-range-track { height: 2px; background: var(--line); }
+#cae-timeline-studies .time-range::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 28px; height: 28px; margin-top: -13px; border: 0; background: transparent; }
+#cae-timeline-studies .time-range::-moz-range-thumb { width: 28px; height: 28px; border: 0; background: transparent; }
+#cae-timeline-studies .time-range:focus-visible { outline: 2px solid var(--secondary); outline-offset: 4px; }
+#cae-timeline-studies .periods { order: -1; position: relative; height: 44px; margin: 0 14px 3px; }
+#cae-timeline-studies .period-choice { position: absolute; top: 0; min-width: 44px; min-height: 44px; padding: 8px 0; border: 0; background: transparent; color: var(--secondary); font: inherit; font-size: 12px; transform: translateX(-50%); cursor: pointer; }
+#cae-timeline-studies .period-choice:nth-child(1) { left: 0%; }
+#cae-timeline-studies .period-choice:nth-child(2) { left: 25%; }
+#cae-timeline-studies .period-choice:nth-child(3) { left: 50%; }
+#cae-timeline-studies .period-choice:nth-child(4) { left: 75%; }
+#cae-timeline-studies .period-choice:nth-child(5) { left: 100%; }
+#cae-timeline-studies .period-choice[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+#cae-timeline-studies .featured { --frame-anchor: 14px; position: relative; margin-top: 17px; padding: 18px; }
+#cae-timeline-studies .featured::before { content: ''; position: absolute; inset: 1px; border-radius: 9px; background: #252c2b; opacity: 0; transition: opacity 240ms ease; }
+#cae-timeline-studies .drawer-content { position: relative; opacity: 0; transform: translateY(-5px); transition: opacity 240ms ease, transform 240ms ease; }
+#cae-timeline-studies .featured.is-open::before, #cae-timeline-studies .featured.is-open .drawer-content { opacity: 1; transition-delay: calc(var(--frame-top-duration) + var(--frame-side-duration) + var(--frame-bottom-duration)); }
+#cae-timeline-studies .featured.is-open .drawer-content { transform: translateY(0); }
+#cae-timeline-studies .drawer-frame { position: absolute; inset: 0; pointer-events: none; }
+#cae-timeline-studies .drawer-frame span { position: absolute; box-sizing: border-box; opacity: .8; }
+#cae-timeline-studies .frame-top-left { top: 0; left: 0; width: var(--frame-anchor); height: 10px; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); border-top-left-radius: 10px; transform: scaleX(0); transform-origin: right; transition: transform 200ms ease-in-out 180ms; }
+#cae-timeline-studies .frame-top-right { top: 0; left: var(--frame-anchor); right: 0; height: 10px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); border-top-right-radius: 10px; transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-in-out 180ms; }
+#cae-timeline-studies .frame-side-left, #cae-timeline-studies .frame-side-right { top: 10px; bottom: 10px; width: 1px; background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform 130ms ease-in-out 80ms; }
+#cae-timeline-studies .frame-side-left { left: 0; }
+#cae-timeline-studies .frame-side-right { right: 0; }
+#cae-timeline-studies .frame-bottom-left, #cae-timeline-studies .frame-bottom-right { bottom: 0; width: 50%; height: 10px; border-bottom: 1px solid var(--accent); transform: scaleX(0); transition: transform 100ms ease-in-out; }
+#cae-timeline-studies .frame-bottom-left { left: 0; border-left: 1px solid var(--accent); border-bottom-left-radius: 10px; transform-origin: left; }
+#cae-timeline-studies .frame-bottom-right { right: 0; border-right: 1px solid var(--accent); border-bottom-right-radius: 10px; transform-origin: right; }
+#cae-timeline-studies .featured.is-open .frame-top-left, #cae-timeline-studies .featured.is-open .frame-top-right { transform: scaleX(1); transition-duration: var(--frame-top-duration); transition-delay: 0ms; }
+#cae-timeline-studies .featured.is-open .frame-side-left, #cae-timeline-studies .featured.is-open .frame-side-right { transform: scaleY(1); transition-duration: var(--frame-side-duration); transition-delay: var(--frame-top-duration); }
+#cae-timeline-studies .featured.is-open .frame-bottom-left, #cae-timeline-studies .featured.is-open .frame-bottom-right { transform: scaleX(1); transition-duration: var(--frame-bottom-duration); transition-delay: calc(var(--frame-top-duration) + var(--frame-side-duration)); }
+#cae-timeline-studies .featured strong { margin: 8px 0; }
+#cae-timeline-studies .featured .draft-note { color: var(--secondary); font-size: 12px; margin-top: 14px; }
+#cae-timeline-studies button:focus-visible, #cae-timeline-studies summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
+@media (hover: hover) { #cae-timeline-studies details:hover, #cae-timeline-studies .panel:hover { border-color: var(--secondary); } }
+@media (max-width: 500px) { #cae-timeline-studies .stage { padding: 22px; min-height: 690px; } #cae-timeline-studies .timeline { grid-template-columns: 1fr; gap: 18px; } }
+@media (prefers-reduced-motion: reduce) { #cae-timeline-studies .slider-handle, #cae-timeline-studies .drawer-line, #cae-timeline-studies .drawer-content, #cae-timeline-studies .drawer-frame span, #cae-timeline-studies .featured::before { transition: none; } #cae-timeline-studies .slider-handle::after { animation: none; } #cae-timeline-studies .sparkle, #cae-timeline-studies .halo-control { display: none; } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('cae-timeline-studies');
+  const timing = { travel: 800, connector: 200, closing: 400 };
+  root.style.setProperty('--travel-duration', `${timing.travel}ms`);
+  root.style.setProperty('--connector-duration', `${timing.connector}ms`);
+  root.querySelectorAll('.preview-item').forEach(item => {
+    const button = item.querySelector('button');
+    const description = item.querySelector('p');
+    const label = item.querySelector('.state');
+    let hovering = false;
+    const update = () => {
+      const pinned = item.dataset.pinned === 'true';
+      const preview = hovering && !pinned;
+      item.dataset.preview = String(preview);
+      description.hidden = !pinned && !preview;
+      button.setAttribute('aria-expanded', String(!description.hidden));
+      label.textContent = pinned ? 'Aberto · Fechar −' : preview ? 'Prévia · Clique para manter +' : 'Ver detalhes +';
+    };
+    item.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovering = true; update(); } });
+    item.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovering = false; update(); } });
+    button.addEventListener('click', () => { item.dataset.pinned = String(item.dataset.pinned !== 'true'); update(); });
+  });
+  const content = [
+    {date:'2013 — 2015', title:'Primeiras descobertas', description:'Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.'},
+    {date:'2021 — 2022', title:'Formação e fundamentos', description:'Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online, aprofundando os fundamentos e a teoria por trás da construção de interfaces.'},
+    {date:'2022 — 2025', title:'Pessoas e operações', description:'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Nessas funções, aprendi a ouvir, orientar pessoas e ajustar processos.'},
+    {date:'2023', title:'Interfaces em prática', description:'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.'},
+    {date:'HOJE', title:'Novos caminhos', description:'Hoje, concilio a graduação com a prática em desenvolvimento de software. Os projetos deste portfólio fazem parte desse percurso: neles, exploro ideias, enfrento desafios e coloco em prática o que venho aprendendo.'}
+  ];
+  const featured = root.querySelector('.featured');
+  const draftNote = featured.querySelector('.draft-note');
+  const range = root.querySelector('.time-range');
+  const periods = root.querySelectorAll('.period-choice');
+  const sliderGrid = root.querySelector('.slider-grid');
+  const sliderHandle = root.querySelector('.slider-handle');
+  const sliderDust = root.querySelector('.slider-dust');
+  const drawerLine = root.querySelector('.drawer-line');
+  const haloControl = root.querySelector('.halo-control');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let trailFrame = null;
+  let selectedPeriod = 0;
+  let handlePeriod = 0;
+  let sparkleCount = 0;
+  let drawerPhase = 'open';
+  let departureTimer;
+  let arrivalTimer;
+  let revealTimer;
+
+  function showTrail() {
+    if (trailFrame !== null) cancelAnimationFrame(trailFrame);
+    if (reducedMotion.matches) return;
+    let previousX = null;
+    let previousTime = 0;
+    const until = performance.now() + timing.travel + 40;
+    function draw(now) {
+      if (reducedMotion.matches) { trailFrame = null; return; }
+      const handleRect = sliderHandle.getBoundingClientRect();
+      const x = handleRect.left + handleRect.width / 2 - sliderGrid.getBoundingClientRect().left;
+      if (previousX === null) previousX = x;
+      if (Math.abs(x - previousX) >= 1.5 && now - previousTime >= 35) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = `${x}px`;
+        sparkle.style.setProperty('--size', `${4 + sparkleCount % 2}px`);
+        sparkle.style.setProperty('--rise', `${8 + sparkleCount % 3 * 3}px`);
+        sliderDust.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 950);
+        sparkleCount++;
+        previousX = x;
+        previousTime = now;
+      }
+      if (now < until) trailFrame = requestAnimationFrame(draw);
+      else trailFrame = null;
+    }
+    trailFrame = requestAnimationFrame(draw);
+  }
+
+  function updatePanel(index) {
+    const entry = content[index];
+    featured.querySelector('.date').textContent = entry.date;
+    featured.querySelector('strong').textContent = entry.title;
+    featured.querySelector('p').textContent = entry.description;
+    draftNote.hidden = index !== 4;
+  }
+
+  function openDrawer(index) {
+    drawerPhase = 'open';
+    drawerLine.style.left = `${index * 25}%`;
+    const offset = 14 - index * 7;
+    const direction = offset < 0 ? '-' : '+';
+    featured.style.setProperty('--frame-anchor', `calc(${index * 25}% ${direction} ${Math.abs(offset)}px)`);
+    updatePanel(index);
+    drawerLine.classList.add('is-open');
+    if (reducedMotion.matches) {
+      featured.classList.add('is-open');
+    } else {
+      revealTimer = setTimeout(() => featured.classList.add('is-open'), timing.connector);
+    }
+  }
+
+  function travelToSelectedPeriod() {
+    if (selectedPeriod === handlePeriod) {
+      openDrawer(selectedPeriod);
+      return;
+    }
+    drawerPhase = 'travelling';
+    handlePeriod = selectedPeriod;
+    sliderHandle.style.left = `${selectedPeriod * 25}%`;
+    showTrail();
+    clearTimeout(arrivalTimer);
+    arrivalTimer = setTimeout(() => openDrawer(selectedPeriod), timing.travel);
+  }
+
+  function selectPeriod(index) {
+    const entry = content[index];
+    if (!entry) return;
+    if (index !== selectedPeriod) {
+      selectedPeriod = index;
+      if (reducedMotion.matches) {
+        clearTimeout(departureTimer);
+        clearTimeout(arrivalTimer);
+        clearTimeout(revealTimer);
+        handlePeriod = index;
+        sliderHandle.style.left = `${index * 25}%`;
+        openDrawer(index);
+      } else if (drawerPhase === 'travelling') {
+        travelToSelectedPeriod();
+      } else if (drawerPhase !== 'closing') {
+        clearTimeout(arrivalTimer);
+        clearTimeout(revealTimer);
+        featured.classList.remove('is-open');
+        drawerLine.classList.remove('is-open');
+        drawerPhase = 'closing';
+        departureTimer = setTimeout(travelToSelectedPeriod, timing.closing);
+      }
+    }
+    range.value = String(index);
+    range.setAttribute('aria-valuetext', `${entry.date}: ${entry.title}`);
+    periods.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  }
+  range.addEventListener('input', () => selectPeriod(Number(range.value)));
+  periods.forEach(button => button.addEventListener('click', () => selectPeriod(Number(button.dataset.index))));
+  haloControl.addEventListener('click', () => {
+    const paused = !root.classList.contains('halo-paused');
+    root.classList.toggle('halo-paused', paused);
+    haloControl.textContent = paused ? 'Retomar brilho' : 'Pausar brilho';
+  });
+  reducedMotion.addEventListener?.('change', event => {
+    if (!event.matches) return;
+    clearTimeout(departureTimer);
+    clearTimeout(arrivalTimer);
+    clearTimeout(revealTimer);
+    handlePeriod = selectedPeriod;
+    sliderHandle.style.left = `${selectedPeriod * 25}%`;
+    openDrawer(selectedPeriod);
+  });
+})();
+</script>
+
+    <p class="note">Estudo visual para avaliação. As três opções podem ser adaptadas aos cinco pontos da trajetória.</p>
+  </main>
+  <script>
+    (() => {
+      const options = document.querySelectorAll('.variants button');
+      const studies = document.querySelectorAll('#cae-timeline-studies > .study');
+      const guide = document.querySelector('.guide');
+      const hints = [
+        'Passe o mouse para destacar um cartão e clique no título para abrir ou fechar os detalhes.',
+        'Passe o mouse para ver uma prévia; clique para manter o cartão aberto. No celular, toque no cartão.',
+        'Deslize o ponto brilhante ou escolha uma data para explorar a trajetória.'
+      ];
+      function selectStudy(selected) {
+        studies.forEach((study, index) => { study.hidden = index !== selected; });
+        options.forEach((option, index) => option.setAttribute('aria-pressed', String(index === selected)));
+        guide.textContent = hints[selected];
+      }
+      options.forEach(button => button.addEventListener('click', () => selectStudy(Number(button.dataset.index))));
+      selectStudy(2);
+    })();
+  </script>
+</body>
+</html>

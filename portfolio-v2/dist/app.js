@@ -5,7 +5,7 @@ const translations = {
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Grafite, marfim e calor', themeMist: 'Neblina', themeMistNote: 'Papel, azul e terracota', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
     heroEyebrow: 'DESENVOLVIMENTO DE SOFTWARE · BRASIL', heroPosition: 'Desenvolvimento de software.<br>Uma trajetória com pessoas.',
     heroDescription: 'Me desenvolvi em um universo de interfaces, aplicativos, atendimento, treinamento e liderança operacional, onde aprendi a olhar para as necessidades de cada pessoa e oferecer alternativas. Hoje, trago essa experiência para pensar e propor soluções digitais, desde o brainstorm até a implementação.',
-    heroCta: 'Conheça minha trajetória', heroContact: 'Vamos conversar', heroNote: 'Uma nova fase. Um projeto de cada vez.', folioCaption: 'Espaço para criar.',
+    heroCta: 'Conheça minha trajetória', heroContact: 'Vamos conversar', heroNote: 'Uma nova fase. Um projeto de cada vez.',
     coinHint: 'Passe o mouse, clique, toque ou arraste para girar.', coinPhotoEyebrow: 'OUTRO LADO', coinPhotoTitle: 'Foto em breve', coinPhotoNote: 'ESPAÇO RESERVADO',
     coinRimLabel: 'DESENVOLVIMENTO DE SOFTWARE',
     coinShowPhoto: 'Virar moeda para ver o espaço da foto', coinShowArt: 'Virar moeda para ver a arte', coinStatusArt: 'Frente da moeda: arte do portfólio.', coinStatusPhoto: 'Verso da moeda: espaço reservado para foto.', coinPause: 'Pausar flutuação', coinResume: 'Retomar flutuação',
@@ -13,23 +13,23 @@ const translations = {
     perspectiveDescription: 'Uma boa interface ajuda quem está do outro lado a entender o que pode fazer e a seguir com segurança. Por isso, valorizo escolhas claras, caminhos simples e atenção aos detalhes de uso.', downloadCv: 'Baixar currículo',
     projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
     projectsDescription: 'Este espaço está reservado para projetos em desenvolvimento.',
-    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.', journeyCta: 'Entre em contato',
+    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.',
     earlyTitle: 'Primeiras descobertas', earlyDescription: 'Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.',
     educationTitle: 'Formação e fundamentos', educationDescription: 'Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online, aprofundando os fundamentos e a teoria por trás da construção de interfaces.',
-    developmentTitle: 'Interfaces em prática', developmentDescription: 'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.', developmentDetails: 'Ver experiências',
-    cxTitle: 'Pessoas e operações', cxDescription: 'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Nessas funções, aprendi a ouvir, orientar pessoas e ajustar processos.', cxDetails: 'O que essa experiência envolveu', cxDetailsDescription: 'Capacitação de equipes, análise de indicadores, feedbacks, monitoria de qualidade e construção de planos de ação.',
+    developmentTitle: 'Interfaces em prática', developmentDescription: 'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.',
+    cxTitle: 'Pessoas e operações', cxDescription: 'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Nessas funções, aprendi a ouvir, orientar pessoas e ajustar processos.',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Retomo o desenvolvimento com foco em reconstruir minha prática. Os próximos projetos serão um espaço para experimentar e colocar esse aprendizado à prova.',
-    aboutEyebrow: '03 / UM POUCO ALÉM', aboutTitle: 'Histórias, caminhos<br><em>e diferentes repertórios.</em>',
+    aboutEyebrow: '03 / UM POUCO ALÉM', aboutArtCaption: 'FORA DO EDITOR', aboutTitle: 'Histórias, caminhos<br><em>e diferentes repertórios.</em>',
     aboutDescription: 'Gosto de artes e literatura, filosófica e romântica em especial. Ocasionalmente, escrevo histórias, narro ou jogo RPG. Linguagem, harmonia e imaginação estão bastante presentes no meu repertório e influenciam a forma como observo e crio.', aboutDescriptionTwo: 'Meu objetivo é que meu trabalho em desenvolvimento sempre traga consigo essa curiosidade, aliada a uma base técnica pensada com praticidade e cuidado.', languagesNote: 'Português e inglês para conversar e construir.',
     contactEyebrow: '04 / CONTATO', contactTitle: 'Uma boa conversa<br><em>pode ser o começo.</em>', backTop: 'Voltar ao início ↑',
-    appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', closeNotes: 'Fechar detalhes', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie: caetanocoimbra@gmail.com', pageTitle: 'Caetano Coimbra — Desenvolvimento de software', description: 'Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
+    appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Desenvolvimento de software', description: 'Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
   },
   en: {
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Graphite, ivory and warmth', themeMist: 'Mist', themeMistNote: 'Paper, blue and terracotta', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
     heroEyebrow: 'SOFTWARE DEVELOPMENT · BRAZIL', heroPosition: 'Software development.<br>A background working with people.',
     heroDescription: 'My background spans interfaces, applications, customer service, training and operational leadership. Along the way, I learned to consider each person’s needs and offer alternatives. Today I bring that experience to thinking through and proposing digital solutions, from brainstorming to implementation.',
-    heroCta: 'Explore my background', heroContact: 'Let’s talk', heroNote: 'A new chapter. One project at a time.', folioCaption: 'Room to create.',
+    heroCta: 'Explore my background', heroContact: 'Let’s talk', heroNote: 'A new chapter. One project at a time.',
     coinHint: 'Hover, click, tap or drag to turn.', coinPhotoEyebrow: 'OTHER SIDE', coinPhotoTitle: 'Photo coming soon', coinPhotoNote: 'SPACE RESERVED',
     coinRimLabel: 'SOFTWARE DEVELOPMENT',
     coinShowPhoto: 'Turn the coin to see the photo space', coinShowArt: 'Turn the coin to see the artwork', coinStatusArt: 'Front of the coin: portfolio artwork.', coinStatusPhoto: 'Back of the coin: space reserved for a photo.', coinPause: 'Pause floating', coinResume: 'Resume floating',
@@ -37,16 +37,16 @@ const translations = {
     perspectiveDescription: 'A good interface helps the person on the other side understand what they can do and move forward with confidence. That is why I value clear choices, simple paths and attention to the details of how things are used.', downloadCv: 'Download résumé (PT)',
     projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
     projectsDescription: 'This space is reserved for projects in development.',
-    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From my first encounter with code to my professional experience and return to learning, these are some of the moments that shaped my path so far.', journeyCta: 'Get in touch',
+    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From my first encounter with code to my professional experience and return to learning, these are some of the moments that shaped my path so far.',
     earlyTitle: 'Early discoveries', earlyDescription: 'As a teenager, curiosity led me to HTML, CSS and JavaScript. I began creating and selling custom pages to people in online communities.',
     educationTitle: 'Training and foundations', educationDescription: 'I pursued more structured web development training through online courses and modules, deepening my understanding of the fundamentals and theory behind building interfaces.',
-    developmentTitle: 'Interfaces in practice', developmentDescription: 'I worked on interfaces and landing pages as a volunteer and on paid freelance assignments, using HTML, CSS, JavaScript and React.', developmentDetails: 'Explore the experience',
-    cxTitle: 'People and operations', cxDescription: 'I worked in customer service, training and supervision in Customer Experience operations. In those roles, I learned to listen, guide people and improve processes.', cxDetails: 'What the work involved', cxDetailsDescription: 'Team training, operational indicators, feedback, quality monitoring, and action plans.',
+    developmentTitle: 'Interfaces in practice', developmentDescription: 'I worked on interfaces and landing pages as a volunteer and on paid freelance assignments, using HTML, CSS, JavaScript and React.',
+    cxTitle: 'People and operations', cxDescription: 'I worked in customer service, training and supervision in Customer Experience operations. In those roles, I learned to listen, guide people and improve processes.',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am returning to development with a focus on rebuilding my practice. My next projects will be a place to experiment and put what I am learning to the test.',
-    aboutEyebrow: '03 / BEYOND THE EDITOR', aboutTitle: 'Stories, paths<br><em>and different perspectives.</em>',
+    aboutEyebrow: '03 / BEYOND THE EDITOR', aboutArtCaption: 'OUTSIDE THE EDITOR', aboutTitle: 'Stories, paths<br><em>and different perspectives.</em>',
     aboutDescription: 'I enjoy the arts and literature, especially philosophy and romance. I occasionally write stories, run or play tabletop RPGs. Language, harmony and imagination are central to my interests and influence how I observe and create.', aboutDescriptionTwo: 'I want my development work to carry that curiosity, supported by technical foundations built with practicality and care.', languagesNote: 'Portuguese and English to talk and build.',
     contactEyebrow: '04 / CONTACT', contactTitle: 'A good conversation<br><em>can be the beginning.</em>', backTop: 'Back to top ↑',
-    appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', closeNotes: 'Close details', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy: caetanocoimbra@gmail.com', pageTitle: 'Caetano Coimbra — Software development', description: 'Caetano Coimbra. Software development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
+    appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software development', description: 'Caetano Coimbra. Software development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
   },
 };
 
@@ -58,8 +58,11 @@ const navigation = document.querySelector('#navegacao');
 const heroCoin = document.querySelector('#hero-coin');
 const coinStatus = document.querySelector('#coin-status');
 const coinMotion = document.querySelector('#coin-motion');
+const emailAddress = document.querySelector('.contact__email > a').textContent.trim();
+const coinTurnDuration = 1600;
+heroCoin.style.setProperty('--coin-turn-duration', `${coinTurnDuration}ms`);
 let language = readPreference('cc-language', 'pt');
-if (!translations[language]) language = 'pt';
+if (!Object.hasOwn(translations, language)) language = 'pt';
 
 function readPreference(key, fallback) {
   try { return localStorage.getItem(key) || fallback; }
@@ -72,7 +75,7 @@ function savePreference(key, value) {
 }
 
 function setLanguage(nextLanguage) {
-  if (!translations[nextLanguage]) return;
+  if (!Object.hasOwn(translations, nextLanguage)) return;
   language = nextLanguage;
   const copy = translations[language];
   document.querySelector('.brand').setAttribute('aria-label', language === 'en' ? 'Caetano Coimbra, home' : 'Caetano Coimbra, início');
@@ -152,7 +155,7 @@ function turnCoin() {
   coinStatus.textContent = showingPhoto ? copy.coinStatusPhoto : copy.coinStatusArt;
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     coinSpinning = true;
-    setTimeout(() => { coinSpinning = false; }, 1600);
+    setTimeout(() => { coinSpinning = false; }, coinTurnDuration);
   }
 }
 
@@ -238,7 +241,7 @@ function handleCoinScrollKeyDown(event) {
   coinKeyTimer = setTimeout(() => {
     coinScrollKey = null;
     releaseCoinScrollListeners();
-  }, 1600);
+  }, coinTurnDuration);
 }
 
 function handleCoinScrollKeyUp(event) {
@@ -393,9 +396,9 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
   const feedback = document.querySelector('#copy-feedback');
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
-    await navigator.clipboard.writeText('caetanocoimbra@gmail.com');
+    await navigator.clipboard.writeText(emailAddress);
     feedback.textContent = translations[language].copied;
-  } catch { feedback.textContent = translations[language].copyFallback; }
+  } catch { feedback.textContent = `${translations[language].copyFallback} ${emailAddress}`; }
 });
 
 if ('IntersectionObserver' in window) {

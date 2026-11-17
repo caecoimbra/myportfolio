@@ -1,6 +1,6 @@
 # Direção do novo portfólio
 
-Pesquisa e decisões para a primeira prévia, em 16 de novembro de 2026. As propostas abaixo são julgamento de projeto aplicado ao contexto de Caetano, não garantia de contratação.
+Pesquisa e decisões para a primeira prévia, em 16 de novembro de 2026. Alguns elementos evoluíram desde então; consulte `MEMORIA_PORTFOLIO.md` para o estado mais recente. As propostas abaixo são julgamento de projeto aplicado ao contexto de Caetano, não garantia de contratação.
 
 ## O que demonstrar
 
@@ -18,7 +18,7 @@ Fonte: [Nielsen Norman Group — 5 Principles of Visual Design in UX](https://ww
 
 O site [vicbaetasdev.com](https://vicbaetasdev.com) foi observado como referência de identidade coerente, organização e apresentação de projetos. A nova direção tem composição, paletas, ilustração e tipografia próprias; não reproduz código, textos, imagens ou marca da referência.
 
-A proposta editorial conecta artes, linguagem e histórias ao repertório de Caetano. Folhas, órbitas e uma bússola aparecem como detalhes geométricos discretos. Não há ambientação de jogo, partículas, cursores especiais, áudio automático, porcentagens de habilidades ou gráficos de atividade usados como prova de capacidade.
+A proposta editorial conecta artes, linguagem e histórias ao repertório de Caetano. Folhas, órbitas e uma bússola aparecem como detalhes geométricos discretos. A composição evita ambientação de jogo exagerada, cursores especiais, áudio automático e gráficos de atividade usados como prova de capacidade. O estudo separado da trajetória usa partículas discretas no rastro do marcador, como efeito decorativo opcional.
 
 | Paleta | Cores e sensação pretendida |
 | --- | --- |
@@ -26,7 +26,7 @@ A proposta editorial conecta artes, linguagem e histórias ao repertório de Cae
 | Neblina | Papel, azul petróleo e terracota; clareza e caráter editorial |
 | Íris | Azul muito escuro, violeta e ciano; maior proximidade com o universo digital |
 
-Nenhuma preferência de cor foi atribuída a Caetano como fato. As três opções existem para avaliação na própria página. A marca `cc.` está em discussão e não é uma escolha definitiva.
+As três opções existem para avaliação na própria página. A marca `Caê` foi escolhida depois da primeira pesquisa; as cores finais continuam abertas à avaliação.
 
 ## Acessibilidade e desempenho
 
@@ -34,7 +34,7 @@ O contraste mínimo de texto comum é 4,5:1; para texto grande, 3:1. As funçõe
 
 Fontes: [W3C — Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) e [W3C — Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html).
 
-O site respeita `prefers-reduced-motion`. Não há animações contínuas ou essenciais à compreensão. Fonte: [web.dev — Motion and animation](https://web.dev/learn/accessibility/motion).
+O site respeita `prefers-reduced-motion`. A flutuação contínua da moeda tem controle de pausa; o halo contínuo do protótipo separado também tem controle próprio. Os movimentos não são essenciais à compreensão. Fonte: [web.dev — Motion and animation](https://web.dev/learn/accessibility/motion).
 
 O código evita downloads de bibliotecas, fontes e imagens pesadas para este escopo. Core Web Vitals avaliam carregamento, interação e estabilidade visual; nenhum resultado foi presumido a partir do tamanho dos arquivos. Medições de campo exigem uma versão publicada e dados reais. Fonte: [web.dev — Web Vitals](https://web.dev/articles/vitals).
 
