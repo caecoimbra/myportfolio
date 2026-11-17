@@ -11,13 +11,13 @@ cd portfolio-v2
 npm run dev
 ```
 
-Abra http://127.0.0.1:4177/. O servidor recarrega a página quando um arquivo de `dist` muda. A variável `PORT` permite escolher outra porta. Para encerrar, use Ctrl+C.
+Abra http://127.0.0.1:4177/. O servidor recarrega a página quando um arquivo de `dist` ou do protótipo muda. A variável `PORT` permite escolher outra porta. Para encerrar, use Ctrl+C.
 
 ```sh
 npm run check
 ```
 
-O comando verifica a sintaxe do JavaScript. As verificações de navegação e layout são manuais; não há uma suíte automatizada de acessibilidade ou desempenho.
+O comando verifica a sintaxe e executa testes automatizados com recursos do próprio Node. Os testes exercitam a lógica de idioma, temas, navegação, moeda, trajetória, protótipo e servidor em ambiente simulado. Eles não substituem a revisão visual, os gestos em dispositivos reais nem uma auditoria de acessibilidade ou desempenho.
 
 ## Estrutura
 
@@ -29,8 +29,12 @@ O comando verifica a sintaxe do JavaScript. As verificações de navegação e l
 | `dist/assets/Caetano-Coimbra-Curriculo.pdf` | Currículo em português |
 | `dist/assets/cae-logo.png` | Imagem transparente da marca experimental no cabeçalho |
 | `scripts/preview.mjs` | Servidor local, atualização ao salvar e isolamento da pasta pública |
+| `prototypes/estudos-trajetoria.html` | Estudo separado da nova trajetória, disponível apenas na prévia local |
+| `tests/` | Testes da lógica de interações e do servidor, sem dependências externas |
 | `DESIGN_RESEARCH.md` | Fontes, decisões e próximos projetos propostos |
 | `docs/preview.jpg` | Registro visual da primeira versão |
+
+O estudo aprovado está disponível em http://127.0.0.1:4177/estudos-trajetoria.html e ainda não foi integrado ao portfólio. O servidor expõe apenas esse arquivo de `prototypes`; a pasta não faz parte da publicação.
 
 `dist` contém o código fonte publicável: este projeto não tem etapa de compilação. HTML, CSS e JavaScript atendem ao escopo atual sem um framework. Os próximos aplicativos podem usar React quando houver uma necessidade concreta de componentes e estado mais complexo.
 
@@ -71,4 +75,4 @@ Na preparação desta versão, a prévia local funcionou. O envio ao serviço de
 
 ## Antes de apresentar a recrutadores
 
-Concluir o primeiro projeto novo, revisar seu estudo de caso, confirmar a identidade visual com Caetano e publicar uma versão acessível por HTTPS. Medir desempenho e executar uma auditoria de acessibilidade na versão publicada; esta prévia não representa certificação WCAG nem pontuação Lighthouse.
+Concluir pelo menos quatro projetos novos, revisar seus estudos de caso, confirmar a identidade visual com Caetano e publicar uma versão acessível por HTTPS. Medir desempenho e executar uma auditoria de acessibilidade na versão publicada; esta prévia não representa certificação WCAG nem pontuação Lighthouse.
