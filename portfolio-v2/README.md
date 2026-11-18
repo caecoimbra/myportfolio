@@ -26,6 +26,7 @@ O comando verifica a sintaxe e executa testes automatizados com recursos do pró
 | `dist/index.html` | Conteúdo semântico, navegação, trajetória e estrutura dos projetos |
 | `dist/styles.css` | Layout responsivo, tipografia e três paletas |
 | `dist/app.js` | Traduções PT/EN, preferências, menus, diálogo e cópia do e-mail |
+| `dist/timeline.js` | Controle da trajetória deslizante e suas animações |
 | `dist/assets/Caetano-Coimbra-Curriculo.pdf` | Currículo em português |
 | `dist/assets/cae-logo.png` | Imagem transparente da marca experimental no cabeçalho |
 | `scripts/preview.mjs` | Servidor local, atualização ao salvar e isolamento da pasta pública |
@@ -34,7 +35,7 @@ O comando verifica a sintaxe e executa testes automatizados com recursos do pró
 | `DESIGN_RESEARCH.md` | Fontes, decisões e próximos projetos propostos |
 | `docs/preview.jpg` | Registro visual da primeira versão |
 
-O estudo aprovado está disponível em http://127.0.0.1:4177/estudos-trajetoria.html e ainda não foi integrado ao portfólio. O servidor expõe apenas esse arquivo de `prototypes`; a pasta não faz parte da publicação.
+O estudo original continua disponível em http://127.0.0.1:4177/estudos-trajetoria.html. A opção de painel deslizante foi integrada à seção de trajetória do portfólio, adaptada aos idiomas e paletas. O servidor expõe apenas esse arquivo de `prototypes`; a pasta não faz parte da publicação.
 
 `dist` contém o código fonte publicável: este projeto não tem etapa de compilação. HTML, CSS e JavaScript atendem ao escopo atual sem um framework. Os próximos aplicativos podem usar React quando houver uma necessidade concreta de componentes e estado mais complexo.
 
@@ -44,7 +45,7 @@ O estudo aprovado está disponível em http://127.0.0.1:4177/estudos-trajetoria.
 - Moeda da apresentação com a marca Caê e detalhes de gravação na frente e um espaço provisório para foto no verso. Passar o mouse, clicar, tocar, usar o teclado ou arrastar horizontalmente alterna as faces, com algumas rotações. Como experiência em avaliação, o primeiro gesto de rolagem para baixo com a moeda visível pode ser usado para girá-la; o gesto seguinte rola normalmente. A intervenção não ocorre após interação anterior nem com movimento reduzido. Alguns meios de rolagem, como a barra do navegador, seguem nativos. O botão com ícone pausa a flutuação.
 - Conteúdo em português e inglês, com idioma persistido.
 - Entrada sutil dos títulos e textos de algumas seções ao aparecerem na tela, uma vez por carregamento. Os textos permanecem disponíveis sem JavaScript e não se movem quando a preferência por movimento reduzido está ativa.
-- Navegação móvel, linha do tempo com detalhes expansíveis e seletor de idioma adicional na seção pessoal.
+- Navegação móvel, trajetória deslizante com painel animado e seletor de idioma adicional na seção pessoal. As datas também podem ser selecionadas por teclado ou clique; há controle para pausar o halo e uma versão de detalhes expansíveis se o JavaScript não carregar.
 - Download do currículo, contatos diretos e botão de copiar e-mail com retorno de sucesso ou alternativa manual.
 - Link para pular ao conteúdo, foco visível e respeito à preferência de movimento reduzido.
 - Sem analytics, formulários de captura, fontes externas ou bibliotecas de terceiros.

@@ -45,6 +45,7 @@ class Element {
     return event;
   }
 
+  dispatchEvent(event) { return this.dispatch(event.type, event); }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   getAttribute(name) { return this.attributes[name] ?? null; }
   closest() { return null; }
@@ -126,7 +127,7 @@ function createPage({ reduced = false, storage = {}, clipboard } = {}) {
     setItem: (key, value) => { storage[key] = value; },
   };
   const context = {
-    document, window, localStorage, navigator: { clipboard },
+    document, window, localStorage, navigator: { clipboard }, Event: class { constructor(type) { this.type = type; } },
     setTimeout(callback, duration) { const id = ++timerId; timers.set(id, { callback, at: now + duration }); return id; },
     clearTimeout(id) { timers.delete(id); },
   };

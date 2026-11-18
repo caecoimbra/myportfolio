@@ -10,6 +10,7 @@
   <script>try{const t=localStorage.getItem('cc-theme');if(['cobre','neblina','iris'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
+  <script src="/timeline.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal" data-i18n="skip">Pular para o conteúdo</a>
@@ -102,7 +103,30 @@
           <h2 id="journey-title" data-i18n="journeyTitle">O caminho também<br><em>faz parte do trabalho.</em></h2>
           <p data-i18n="journeyIntro">Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.</p>
         </div>
-        <ol class="timeline">
+        <div class="journey-slider" id="journey-slider" hidden>
+          <div class="slider-guide"><p class="slider-instruction" data-i18n="timelineInstruction">Deslize para viajar no tempo ou escolha uma data.</p><button class="halo-control" type="button">Pausar brilho</button></div>
+          <div class="time-slider">
+            <div class="slider-rail">
+              <input class="time-range" type="range" min="0" max="4" step="1" value="0" aria-label="Escolher período da trajetória" aria-valuetext="2013 — 2015: Primeiras descobertas">
+              <div class="slider-grid" aria-hidden="true">
+                <div class="slider-dust"></div><span class="drawer-line is-open"></span><span class="slider-handle"></span>
+                <div class="slider-marks"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="periods" role="group" aria-label="Períodos da trajetória">
+              <button type="button" class="period-choice" data-index="0" aria-pressed="true">2013</button>
+              <button type="button" class="period-choice" data-index="1" aria-pressed="false">2021</button>
+              <button type="button" class="period-choice" data-index="2" aria-pressed="false">2022</button>
+              <button type="button" class="period-choice" data-index="3" aria-pressed="false">2023</button>
+              <button type="button" class="period-choice" data-index="4" aria-pressed="false" data-i18n="today">HOJE</button>
+            </div>
+          </div>
+          <div class="featured is-open" aria-live="polite" aria-atomic="true">
+            <div class="drawer-frame" aria-hidden="true"><span class="frame-top-left"></span><span class="frame-top-right"></span><span class="frame-side-left"></span><span class="frame-side-right"></span><span class="frame-bottom-left"></span><span class="frame-bottom-right"></span></div>
+            <div class="drawer-content"><span class="date">2013 — 2015</span><strong>Primeiras descobertas</strong><p>Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.</p></div>
+          </div>
+        </div>
+        <ol class="timeline" id="timeline-fallback">
           <li><details><summary><span class="timeline__date">2013 — 2015</span><span class="timeline__title" data-i18n="earlyTitle">Primeiras descobertas</span></summary><p data-i18n="earlyDescription">Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.</p></details></li>
           <li><details><summary><span class="timeline__date">2021 — 2022</span><span class="timeline__title" data-i18n="educationTitle">Formação e fundamentos</span></summary><p data-i18n="educationDescription">Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online, aprofundando os fundamentos e a teoria por trás da construção de interfaces.</p></details></li>
           <li><details><summary><span class="timeline__date">2022 — 2025</span><span class="timeline__title" data-i18n="cxTitle">Pessoas e operações</span></summary><p data-i18n="cxDescription">Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Nessas funções, aprendi a ouvir, orientar pessoas e ajustar processos.</p></details></li>

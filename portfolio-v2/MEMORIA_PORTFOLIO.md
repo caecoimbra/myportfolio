@@ -38,7 +38,7 @@ Para evitar que uma rolagem rápida esconda o primeiro giro, Caetano pediu para 
 
 ## Estudo da trajetória
 
-Caetano aprovou o protótipo de painel em destaque com marcador deslizante, rastro de brilho, halo pulsante e gaveta de contorno arredondado, assim como os últimos ajustes de velocidade. O estudo permanece separado em `prototypes/estudos-trajetoria.html`, acessível pela prévia em `/estudos-trajetoria.html`; sua integração ao site ainda é uma etapa posterior. O halo dispõe de pausa e o protótipo respeita a preferência por movimento reduzido.
+Caetano aprovou o protótipo de painel em destaque com marcador deslizante, rastro de brilho, halo pulsante e gaveta de contorno arredondado, assim como os últimos ajustes de velocidade. O estudo original permanece em `prototypes/estudos-trajetoria.html`, acessível pela prévia em `/estudos-trajetoria.html`. A versão aprovada foi integrada ao portfólio com PT/EN, temas, pausa do halo e respeito à preferência por movimento reduzido. Os conteúdos também permanecem disponíveis como detalhes expansíveis sem JavaScript.
 
 O texto de “Hoje” no estudo é um rascunho para um cenário futuro, quando houver projetos prontos e a formação tiver efetivamente começado; confirmar os fatos antes de publicá-lo. Não converter intenções em formação ou projetos já realizados.
 

@@ -18,6 +18,7 @@ const translations = {
     educationTitle: 'Formação e fundamentos', educationDescription: 'Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online, aprofundando os fundamentos e a teoria por trás da construção de interfaces.',
     developmentTitle: 'Interfaces em prática', developmentDescription: 'Trabalhei com interfaces e landing pages em uma atuação voluntária e em entregas freelancer remuneradas, com HTML, CSS, JavaScript e React.',
     cxTitle: 'Pessoas e operações', cxDescription: 'Atuei em atendimento, treinamento e supervisão em operações de Customer Experience. Nessas funções, aprendi a ouvir, orientar pessoas e ajustar processos.',
+    timelineInstruction: 'Deslize para viajar no tempo ou escolha uma data.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Retomo o desenvolvimento com foco em reconstruir minha prática. Os próximos projetos serão um espaço para experimentar e colocar esse aprendizado à prova.',
     aboutEyebrow: '03 / UM POUCO ALÉM', aboutArtCaption: 'FORA DO EDITOR', aboutTitle: 'Histórias, caminhos<br><em>e diferentes repertórios.</em>',
     aboutDescription: 'Gosto de artes e literatura, filosófica e romântica em especial. Ocasionalmente, escrevo histórias, narro ou jogo RPG. Linguagem, harmonia e imaginação estão bastante presentes no meu repertório e influenciam a forma como observo e crio.', aboutDescriptionTwo: 'Meu objetivo é que meu trabalho em desenvolvimento sempre traga consigo essa curiosidade, aliada a uma base técnica pensada com praticidade e cuidado.', languagesNote: 'Português e inglês para conversar e construir.',
@@ -42,6 +43,7 @@ const translations = {
     educationTitle: 'Training and foundations', educationDescription: 'I pursued more structured web development training through online courses and modules, deepening my understanding of the fundamentals and theory behind building interfaces.',
     developmentTitle: 'Interfaces in practice', developmentDescription: 'I worked on interfaces and landing pages as a volunteer and on paid freelance assignments, using HTML, CSS, JavaScript and React.',
     cxTitle: 'People and operations', cxDescription: 'I worked in customer service, training and supervision in Customer Experience operations. In those roles, I learned to listen, guide people and improve processes.',
+    timelineInstruction: 'Slide to travel through time or choose a date.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am returning to development with a focus on rebuilding my practice. My next projects will be a place to experiment and put what I am learning to the test.',
     aboutEyebrow: '03 / BEYOND THE EDITOR', aboutArtCaption: 'OUTSIDE THE EDITOR', aboutTitle: 'Stories, paths<br><em>and different perspectives.</em>',
     aboutDescription: 'I enjoy the arts and literature, especially philosophy and romance. I occasionally write stories, run or play tabletop RPGs. Language, harmony and imagination are central to my interests and influence how I observe and create.', aboutDescriptionTwo: 'I want my development work to carry that curiosity, supported by technical foundations built with practicality and care.', languagesNote: 'Portuguese and English to talk and build.',
@@ -102,6 +104,7 @@ function setLanguage(nextLanguage) {
   if (coinStatus.textContent) coinStatus.textContent = heroCoin.dataset.face === 'art' ? copy.coinStatusArt : copy.coinStatusPhoto;
   document.querySelector('#copy-feedback').textContent = '';
   savePreference('cc-language', language);
+  document.dispatchEvent(new Event('portfolio:languagechange'));
 }
 
 function setTheme(theme) {
