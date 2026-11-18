@@ -188,7 +188,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
 .about__art::after { right: 15px; bottom: 15px; border-width: 0 1px 1px 0; }
 .about__art > svg { height: 240px; width: 240px; opacity: .55; stroke: var(--secondary); stroke-width: .7; transform: rotate(15deg); }
 .about__diamond { fill: var(--accent); stroke: none; }
-.about__serif { position: absolute; top: -11px; left: 28px; font-family: var(--serif); font-size: 89px; font-style: italic; opacity: .22; }
+.about__mark { position: absolute; top: 36px; left: 28px; width: 114px; height: 50px; opacity: .22; }
 .about__art-caption { position: absolute; bottom: 23px; left: 28px; font-size: 8px; letter-spacing: .16em; color: var(--muted); }
 .about h2 { margin-top: 20px; }
 .about__copy > p:not(.eyebrow) { color: var(--muted); font-size: 13px; line-height: 1.95; margin-top: 22px; max-width: 470px; }
