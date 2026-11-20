@@ -7,10 +7,10 @@ Atualizada em 16 de novembro de 2026. As preferências visuais permanecem aberta
 - Este chat trata do site; decisões de estudos e carreira são tratadas em outros chats do projeto.
 - Apresentar o posicionamento profissional como desenvolvimento de software, sem restringi-lo à web ou ao front-end; manter referências à web quando descrevem estudos ou trabalhos anteriores específicos. A experiência anterior é em interfaces; a atuação futura em back-end é uma intenção, não uma competência já demonstrada.
 - Entre 2013 e 2015, ainda adolescente, Caetano conheceu HTML, CSS e JavaScript por curiosidade, pesquisando guias inclusive em inglês, e criou e vendeu páginas personalizadas simples a pessoas de comunidades online, incluindo Tumblr e RPGs textuais. Em 2021–2022, buscou estudos mais estruturados e a teoria por trás do desenvolvimento; não foi seu primeiro contato com essas tecnologias. A experiência antiga não substitui projetos atuais como demonstração de competências.
-- Trybe: três dos quatro módulos concluídos; não afirmar a conclusão do curso. Wexark: voluntariado; Penumbra Digital: freelancer remunerado por entrega. Não usar projetos antigos como prova das competências atuais nem inventar resultados.
+- Trybe: Caetano informou posteriormente a conclusão do curso; não presumir a data de conclusão. Wexark: voluntariado; Penumbra Digital: freelancer remunerado por entrega. Não usar projetos antigos como prova das competências atuais nem inventar resultados.
 - A marca `cc.` está em revisão por possível associação com “cecê”. Caetano propôs `Caê`, apelido de família, e preferiu o desenho “Equilíbrio”. A marca do cabeçalho usa uma imagem com fundo transparente baseada no estudo visual; a moeda e o rodapé também usam Caê. O ícone da aba foi adaptado a partir do mesmo desenho e está disponível para avaliação visual em tamanho pequeno.
 - Caetano gostou das três paletas disponíveis e vê valor em manter opções de tema para os visitantes. As cores e a quantidade final ainda serão discutidas. Preservar PT/EN e identidade própria.
-- O currículo PDF do portfólio apresenta a experiência na Trybe como estudos, sem declarar a conclusão do curso. Outros currículos podem precisar da mesma revisão.
+- O currículo PDF do portfólio registra o curso da Trybe como concluído, conforme a atualização informada por Caetano. Outros currículos podem precisar da mesma revisão.
 
 ## Briefing de identidade visual — respostas de Caetano
 
@@ -44,7 +44,7 @@ O texto de “Hoje” no estudo é um rascunho para um cenário futuro, quando h
 
 ## Seção de projetos: ideia futura, ainda não aprovada
 
-A seção ficará reservada enquanto os projetos são desenvolvidos. O portfólio não será divulgado antes de ter pelo menos quatro projetos. A apresentação prevista inclui imagem de prévia, título, descrição e acesso à demonstração; o desenho final será discutido quando houver material real.
+A seção ficará reservada enquanto os projetos são desenvolvidos. Caetano autorizou compartilhar publicamente uma primeira versão para obter feedback, mesmo antes de haver quatro projetos. A apresentação prevista inclui imagem de prévia, título, descrição e acesso à demonstração; o desenho final será discutido quando houver material real.
 
 Caetano sugeriu uma roleta ou roda da fortuna com um projeto por espaço: ao escolher um deles, um card com os detalhes se expande ao lado, e a roleta faz uma animação de giro semelhante a uma moeda antes de mostrar a imagem de prévia no lugar da roda. É tecnicamente viável com HTML/CSS/JavaScript; a geometria, o movimento e o comportamento de seleção ainda precisam de protótipo e decisão conjunta. Oferecer alternativas sem movimento, acesso por teclado e toque, e adaptar a composição para telas pequenas. Não implementar nem apresentar como decisão fechada antes da discussão.
 
