@@ -56,7 +56,7 @@ As traduções são constantes locais. O uso de HTML nas traduções não aceita
 
 Wexark é apresentada como atuação voluntária; Penumbra Digital como trabalho freelancer remunerado por entrega. A experiência com HTML, CSS, JavaScript e React é descrita como anterior. O portfólio não afirma domínio atual de ferramentas ainda não demonstrado, graduação em andamento ou projetos que não existem.
 
-A área de projetos permanece reservada até existirem entregas funcionais e explicáveis. O curso da Trybe foi interrompido após três dos quatro módulos; o currículo anexado apresenta o período como estudos e não declara conclusão do curso. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
+A área de projetos permanece reservada até existirem entregas funcionais e explicáveis. Caetano informou posteriormente que concluiu o curso da Trybe; o currículo registra a conclusão sem presumir data. Não há métricas de resultados inventadas. CX, treinamento, liderança, inglês, artes e criação de histórias compõem o contexto profissional e pessoal confirmado.
 
 As diretrizes de desenvolvimento estão em `../AGENTS.md` e a continuidade das decisões do site em `MEMORIA_PORTFOLIO.md`.
 
