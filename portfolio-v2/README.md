@@ -60,6 +60,10 @@ A área de projetos permanece reservada até existirem entregas funcionais e exp
 
 As diretrizes de desenvolvimento estão em `../AGENTS.md` e a continuidade das decisões do site em `MEMORIA_PORTFOLIO.md`.
 
+## Participação no desenvolvimento
+
+Caetano Coimbra definiu a direção criativa, os requisitos e as decisões de conteúdo, acompanhando e avaliando as alterações. O desenvolvimento contou com assistência de IA, incluindo implementação e revisão de código. A atribuição dos commits à conta de Caetano não representa, por si só, implementação independente.
+
 ## Verificações desta versão
 
 Na atualização de novembro de 2026, a prévia foi conferida visualmente em largura de desktop e de celular, com verificação da troca PT/EN pelos dois seletores e da abertura e do fechamento da trajetória por clique e teclado. A paleta Neblina também foi conferida e a preferência anterior foi restaurada.
