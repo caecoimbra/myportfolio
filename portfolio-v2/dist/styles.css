@@ -158,8 +158,14 @@ h1 em > span { color: var(--secondary); }
 .perspective__grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 100px; }
 h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; }
 .perspective__copy > p { font-size: 14px; line-height: 1.9; color: var(--muted); }
-.perspective__copy > p + p { margin-top: 12px; }
 .perspective__copy .text-link { margin-top: 20px; }
+.services h2 { margin-top: 20px; }
+.services__intro { max-width: 610px; margin-top: 20px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.services__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 16px; margin-top: 36px; list-style: none; padding: 0; }
+.service { padding: 24px; background: var(--surface); border-radius: 6px; }
+.service h3 { color: var(--accent); font-size: 17px; font-weight: 600; line-height: 1.35; }
+.service p { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.services__contact { margin-top: 30px; }
 .projects { padding-block: 110px 150px; min-height: 360px; }
 .projects h2 { margin-top: 18px; }
 .projects__note { color: var(--muted); font-size: 13px; line-height: 1.9; margin-top: 22px; }
