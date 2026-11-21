@@ -158,6 +158,7 @@ h1 em > span { color: var(--secondary); }
 .perspective__grid { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 100px; }
 h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; }
 .perspective__copy > p { font-size: 14px; line-height: 1.9; color: var(--muted); }
+.perspective__copy > p + p { margin-top: 12px; }
 .perspective__copy .text-link { margin-top: 20px; }
 .projects { padding-block: 110px 150px; min-height: 360px; }
 .projects h2 { margin-top: 18px; }
