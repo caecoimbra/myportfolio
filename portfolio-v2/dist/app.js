@@ -19,6 +19,7 @@ const translations = {
     serviceChatTitle: 'Automação com chatbots', serviceChatDescription: 'Fluxos de conversa para responder dúvidas frequentes e tornar o primeiro contato mais ágil.', servicesContact: 'Converse sobre seu projeto',
     projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
     projectsDescription: 'Ideias que ganharam forma, do primeiro esboço à experiência de quem usa.',
+    projectsViewLabel: 'Visualizar projetos', projectsCardsView: 'Visualização em cards', projectsWheelView: 'Visualização em roleta', projectsWheelHint: 'Escolha um projeto na roda',
     pokeType: 'JOGO · PROJETO DE APRENDIZAGEM', pokeDescription: 'Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.', pokePlay: 'Jogar PokéSlot', pokeCase: 'Conhecer o projeto',
     opticaType: 'SITE INSTITUCIONAL · DEMONSTRAÇÃO', opticaDescription: 'Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.', opticaVisit: 'Ver demonstração',
     journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.',
@@ -52,6 +53,7 @@ const translations = {
     serviceChatTitle: 'Chatbot automation', serviceChatDescription: 'Conversation flows that answer common questions and make the first point of contact more efficient.', servicesContact: 'Let’s discuss your project',
     projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
     projectsDescription: 'Ideas brought to life, from the first sketch to the experience of the people using them.',
+    projectsViewLabel: 'View projects', projectsCardsView: 'Card view', projectsWheelView: 'Wheel view', projectsWheelHint: 'Choose a project on the wheel',
     pokeType: 'GAME · LEARNING PROJECT', pokeDescription: 'A slot machine and a Pokédex to complete Kanto. A project about game rules, player choices and progress.', pokePlay: 'Play PokéSlot', pokeCase: 'Explore the project',
     opticaType: 'BUSINESS WEBSITE · DEMO', opticaDescription: 'A proposed website presenting Óptica Cidade’s story, stores and products. Created as a demonstration.', opticaVisit: 'View demo',
     journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From my first encounter with code to my professional experience and return to learning, these are some of the moments that shaped my path so far.',
@@ -105,6 +107,7 @@ function setLanguage(nextLanguage) {
   for (const link of document.querySelectorAll('[data-case-link]')) {
     link.href = language === 'en' ? 'https://pokeslot.pages.dev/case/en/' : 'https://pokeslot.pages.dev/case/';
   }
+  document.querySelectorAll('[data-project-view-group]').forEach(group => group.setAttribute('aria-label', copy.projectsViewLabel));
   for (const button of document.querySelectorAll('[data-language]')) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
