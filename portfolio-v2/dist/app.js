@@ -18,7 +18,9 @@ const translations = {
     serviceAdsTitle: 'Campanhas de tráfego pago', serviceAdsDescription: 'Campanhas para conectar seus serviços a pessoas que possam se interessar pelo que você oferece.',
     serviceChatTitle: 'Automação com chatbots', serviceChatDescription: 'Fluxos de conversa para responder dúvidas frequentes e tornar o primeiro contato mais ágil.', servicesContact: 'Converse sobre seu projeto',
     projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
-    projectsDescription: 'Este espaço está reservado para projetos em desenvolvimento.',
+    projectsDescription: 'Ideias que ganharam forma, do primeiro esboço à experiência de quem usa.',
+    pokeType: 'JOGO · PROJETO DE APRENDIZAGEM', pokeDescription: 'Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.', pokePlay: 'Jogar PokéSlot', pokeCase: 'Conhecer o projeto',
+    opticaType: 'SITE INSTITUCIONAL · DEMONSTRAÇÃO', opticaDescription: 'Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.', opticaVisit: 'Ver demonstração',
     journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.',
     earlyTitle: 'Primeiras descobertas', earlyDescription: 'Na adolescência, conheci HTML, CSS e JavaScript por curiosidade e comecei a criar e vender páginas personalizadas para pessoas de comunidades online.',
     educationTitle: 'Formação e fundamentos', educationDescription: 'Busquei uma capacitação mais estruturada em desenvolvimento web por meio de cursos e módulos online, aprofundando os fundamentos e a teoria por trás da construção de interfaces.',
@@ -49,7 +51,9 @@ const translations = {
     serviceAdsTitle: 'Paid advertising campaigns', serviceAdsDescription: 'Campaigns that connect your services with people who may be interested in what you offer.',
     serviceChatTitle: 'Chatbot automation', serviceChatDescription: 'Conversation flows that answer common questions and make the first point of contact more efficient.', servicesContact: 'Let’s discuss your project',
     projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
-    projectsDescription: 'This space is reserved for projects in development.',
+    projectsDescription: 'Ideas brought to life, from the first sketch to the experience of the people using them.',
+    pokeType: 'GAME · LEARNING PROJECT', pokeDescription: 'A slot machine and a Pokédex to complete Kanto. A project about game rules, player choices and progress.', pokePlay: 'Play PokéSlot', pokeCase: 'Explore the project',
+    opticaType: 'BUSINESS WEBSITE · DEMO', opticaDescription: 'A proposed website presenting Óptica Cidade’s story, stores and products. Created as a demonstration.', opticaVisit: 'View demo',
     journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From my first encounter with code to my professional experience and return to learning, these are some of the moments that shaped my path so far.',
     earlyTitle: 'Early discoveries', earlyDescription: 'As a teenager, curiosity led me to HTML, CSS and JavaScript. I began creating and selling custom pages to people in online communities.',
     educationTitle: 'Training and foundations', educationDescription: 'I pursued more structured web development training through online courses and modules, deepening my understanding of the fundamentals and theory behind building interfaces.',
@@ -97,6 +101,9 @@ function setLanguage(nextLanguage) {
   for (const element of document.querySelectorAll('[data-i18n]')) {
     const key = element.dataset.i18n;
     if (copy[key]) element.innerHTML = copy[key];
+  }
+  for (const link of document.querySelectorAll('[data-case-link]')) {
+    link.href = language === 'en' ? 'https://pokeslot.pages.dev/case/en/' : 'https://pokeslot.pages.dev/case/';
   }
   for (const button of document.querySelectorAll('[data-language]')) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
