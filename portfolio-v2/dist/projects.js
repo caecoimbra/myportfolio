@@ -6,7 +6,13 @@ const wheelFace = projectWheel.querySelector('.project-wheel__face');
 const viewButtons = [...viewSwitch.querySelectorAll('[data-project-view]')];
 const projectButtons = [...projectWheel.querySelectorAll('[data-project-choice]')];
 const projectCards = [...projectsSection.querySelectorAll('[data-project]')];
+const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 let selectedProject = projectButtons[0].dataset.projectChoice;
+
+function clearProjectAnimations() {
+  wheelFace.classList.remove('is-turning');
+  for (const card of projectCards) card.classList.remove('is-entering');
+}
 
 function updateProjectsView(view) {
   const wheelActive = view === 'wheel';
@@ -25,16 +31,19 @@ for (const button of projectButtons) {
     selectedProject = button.dataset.projectChoice;
     for (const choice of projectButtons) choice.setAttribute('aria-pressed', String(choice === button));
     projectSelectionStatus.textContent = button.textContent.trim();
-    wheelFace.classList.remove('is-turning');
-    void wheelFace.offsetWidth;
-    wheelFace.classList.add('is-turning');
+    clearProjectAnimations();
     updateProjectsView('wheel');
-    const activeCard = projectCards.find(card => card.dataset.project === selectedProject);
-    activeCard.classList.remove('is-entering');
-    void activeCard.offsetWidth;
-    activeCard.classList.add('is-entering');
+    if (!reducedMotion?.matches) {
+      const activeCard = projectCards.find(card => card.dataset.project === selectedProject);
+      void wheelFace.offsetWidth;
+      void activeCard.offsetWidth;
+      wheelFace.classList.add('is-turning');
+      activeCard.classList.add('is-entering');
+    }
   });
 }
 wheelFace.addEventListener('animationend', () => wheelFace.classList.remove('is-turning'));
+wheelFace.addEventListener('animationcancel', () => wheelFace.classList.remove('is-turning'));
 for (const card of projectCards) card.addEventListener('animationend', () => card.classList.remove('is-entering'));
+reducedMotion?.addEventListener('change', clearProjectAnimations);
 viewSwitch.hidden = false;

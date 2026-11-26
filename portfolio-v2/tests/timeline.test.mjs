@@ -108,7 +108,7 @@ test('range input and rapid changes settle on the most recent selection', () => 
   assert.equal(page.handle.style.left, '100%');
   page.advance(1000);
   assert.equal(page.fields.strong.textContent, 'Novos caminhos');
-  assert.match(page.fields.p.textContent, /Retomo o desenvolvimento/);
+  assert.match(page.fields.p.textContent, /Engenharia de Software/);
   assert.equal(page.buttons[4].attributes['aria-pressed'], 'true');
 });
 
