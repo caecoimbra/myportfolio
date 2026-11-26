@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/styles.css">
   <script src="/app.js" defer></script>
   <script src="/timeline.js" defer></script>
+  <script src="/projects.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#principal" data-i18n="skip">Pular para o conteúdo</a>
@@ -107,15 +108,32 @@
       <p class="eyebrow" data-i18n="projectsEyebrow">01 / PROJETOS</p>
       <h2 id="projects-title" data-i18n="projectsTitle">Projetos</h2>
       <p class="projects__note" data-i18n="projectsDescription">Ideias que ganharam forma, do primeiro esboço à experiência de quem usa.</p>
+      <div class="projects__view-switch" id="projects-view-switch" hidden>
+        <span class="projects__view-label" data-i18n="projectsViewLabel">Visualizar projetos</span>
+        <div class="projects__view-controls" role="group" aria-label="Visualizar projetos" data-project-view-group>
+          <button type="button" data-project-view="cards" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><span class="visually-hidden" data-i18n="projectsCardsView">Visualização em cards</span></button>
+          <button type="button" data-project-view="wheel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2"/></svg><span class="visually-hidden" data-i18n="projectsWheelView">Visualização em roleta</span></button>
+        </div>
+      </div>
+      <div class="projects__layout">
+        <div class="project-wheel" id="project-wheel" hidden>
+          <p class="project-wheel__hint" data-i18n="projectsWheelHint">Escolha um projeto na roda</p>
+          <p class="visually-hidden" id="project-selection-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <div class="project-wheel__rim"><div class="project-wheel__face">
+            <button type="button" class="project-wheel__segment" data-project-choice="poke" aria-pressed="true"><img src="/assets/pokeslot-maquina.png" alt=""><span>PokéSlot</span></button>
+            <button type="button" class="project-wheel__segment" data-project-choice="optica" aria-pressed="false"><img src="/assets/optica-cidade-lojas.png" alt=""><span>Óptica Cidade</span></button>
+          </div><span class="project-wheel__center" aria-hidden="true">✦</span></div>
+        </div>
       <div class="projects__grid">
-        <article class="project-card">
-          <div class="project-card__visual project-card__visual--poke"><img src="https://pokeslot.pages.dev/case/maquina-pt.png" alt="" loading="lazy"></div>
+        <article class="project-card" data-project="poke">
+          <div class="project-card__visual project-card__visual--poke"><img src="/assets/pokeslot-maquina.png" alt="" loading="lazy"></div>
           <div class="project-card__content"><p class="project-card__type" data-i18n="pokeType">JOGO · PROJETO DE APRENDIZAGEM</p><h3>PokéSlot</h3><p data-i18n="pokeDescription">Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.</p><p class="project-card__tech">JavaScript · PostgreSQL · Neon · PokéAPI</p><div class="project-card__links"><a href="https://pokeslot.pages.dev/" target="_blank" rel="noopener noreferrer" data-i18n="pokePlay">Jogar PokéSlot</a><a href="https://pokeslot.pages.dev/case/" target="_blank" rel="noopener noreferrer" data-case-link data-i18n="pokeCase">Conhecer o projeto</a></div></div>
         </article>
-        <article class="project-card">
-          <div class="project-card__visual project-card__visual--optica"><img src="https://oc-demo.caecoimbra.workers.dev/public/assets/hero-original.jpg" alt="" loading="lazy"></div>
+        <article class="project-card" data-project="optica">
+          <div class="project-card__visual project-card__visual--optica"><img src="/assets/optica-cidade-lojas.png" alt="" loading="lazy"></div>
           <div class="project-card__content"><p class="project-card__type" data-i18n="opticaType">SITE INSTITUCIONAL · DEMONSTRAÇÃO</p><h3>Óptica Cidade</h3><p data-i18n="opticaDescription">Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.</p><p class="project-card__tech">HTML · CSS · JavaScript</p><div class="project-card__links"><a href="https://oc-demo.caecoimbra.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="opticaVisit">Ver demonstração</a></div></div>
         </article>
+      </div>
       </div>
     </section>
 
