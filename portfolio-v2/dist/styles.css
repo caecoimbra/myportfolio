@@ -169,9 +169,9 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 400; line-height: 1.16; 
 .projects { padding-block: 110px 150px; min-height: 360px; }
 .projects h2 { margin-top: 18px; }
 .projects__note { color: var(--muted); font-size: 16px; line-height: 1.8; margin-top: 22px; max-width: 610px; }
-.projects__view-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; }
+.projects__view-switch { display: flex; align-items: center; justify-content: center; margin-top: 32px; }
 .projects__view-switch[hidden], .project-wheel[hidden], .project-card[hidden] { display: none; }
-.projects__view-label, .project-wheel__hint { color: var(--muted); font-size: 14px; }
+.project-wheel__hint { color: var(--muted); font-size: 14px; }
 .projects__view-controls { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 4px; background: var(--surface); }
 .projects__view-controls button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
 .projects__view-controls button[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
