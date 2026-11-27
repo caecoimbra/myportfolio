@@ -48,7 +48,10 @@
         <h1 id="hero-title">Caetano<br><em>Coimbra<span>.</span></em></h1>
         <p class="hero__position" data-i18n="heroPosition">Desenvolvimento de software.<br>Atenção às pessoas e aos problemas que precisam ser resolvidos.</p>
         <p class="hero__description" data-i18n="heroDescription">Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje, levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito.</p>
-        <div class="hero__buttons"><a class="button button--accent" href="#trajetoria"><span data-i18n="heroCta">Conheça minha trajetória</span><span aria-hidden="true">↗</span></a><a class="text-link" href="#contato"><span data-i18n="heroContact">Vamos conversar</span><span aria-hidden="true">↗</span></a></div>
+        <div class="hero__buttons">
+          <a class="button button--accent" href="#projetos"><span data-i18n="heroProjects">Ver projetos</span><span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#trajetoria"><span data-i18n="heroJourney">Conheça minha trajetória</span><span aria-hidden="true">↗</span></a>
+        </div>
         <div class="hero__footnote"><span class="small-rule" aria-hidden="true"></span><span data-i18n="heroNote">Da ideia às pessoas que vão usá-la.</span></div>
       </div>
       <div class="coin-area">
@@ -127,15 +130,69 @@
       <div class="projects__grid">
         <article class="project-card" data-project="poke">
           <div class="project-card__visual project-card__visual--poke"><img src="/assets/pokeslot-maquina.png" alt="" loading="lazy"></div>
-          <div class="project-card__content"><p class="project-card__type" data-i18n="pokeType">JOGO · PROJETO DE APRENDIZAGEM</p><h3>PokéSlot</h3><p data-i18n="pokeDescription">Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.</p><p class="project-card__tech">JavaScript · PostgreSQL · Neon · PokéAPI</p><div class="project-card__links"><a href="https://pokeslot.pages.dev/" target="_blank" rel="noopener noreferrer" data-i18n="pokePlay">Jogar PokéSlot</a><a href="https://pokeslot.pages.dev/case/" target="_blank" rel="noopener noreferrer" data-case-link data-i18n="pokeCase">Conhecer o projeto</a></div></div>
+          <div class="project-card__content">
+            <p class="project-card__type" data-i18n="pokeType">JOGO · PROJETO DE APRENDIZAGEM</p>
+            <h3>PokéSlot</h3>
+            <p data-i18n="pokeDescription">Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.</p>
+            <div class="project-card__links"><a href="https://pokeslot.pages.dev/" target="_blank" rel="noopener noreferrer" data-i18n="pokePlay">Jogar PokéSlot</a></div>
+            <details class="project-card__details">
+              <summary><span data-i18n="projectHow">Como foi feito</span></summary>
+              <p data-i18n="pokeHow">Se a conexão cair depois de um giro, o jogador consegue recuperar a mesma rodada. O resultado fica registrado no PostgreSQL, então a retomada preserva o prêmio e evita cobrar o giro de novo.</p>
+              <div class="project-card__links"><a href="https://pokeslot.pages.dev/case/" target="_blank" rel="noopener noreferrer" data-case-link data-i18n="pokeCase">Ler estudo de caso</a></div>
+            </details>
+            <div class="project-card__tech">
+              <p class="project-card__tech-label" id="poke-tech" data-i18n="projectTech">Tecnologias</p>
+              <ul class="project-card__tech-list" role="list" aria-labelledby="poke-tech">
+                <li><img src="/assets/tech/javascript.svg" alt="" width="24" height="24" loading="lazy"><span>JavaScript</span></li>
+                <li><img src="/assets/tech/typescript.svg" alt="" width="24" height="24" loading="lazy"><span>TypeScript</span></li>
+                <li><img src="/assets/tech/postgresql.svg" alt="" width="24" height="24" loading="lazy"><span>PostgreSQL</span></li>
+                <li><span class="project-card__tech-mark" aria-hidden="true">N</span><span>Neon</span></li>
+                <li><span class="project-card__tech-mark" aria-hidden="true">API</span><span>PokéAPI</span></li>
+              </ul>
+            </div>
+          </div>
         </article>
         <article class="project-card" data-project="optica">
           <div class="project-card__visual project-card__visual--optica"><img src="/assets/optica-cidade-lojas.png" alt="" loading="lazy"></div>
-          <div class="project-card__content"><p class="project-card__type" data-i18n="opticaType">SITE INSTITUCIONAL · DEMONSTRAÇÃO</p><h3>Óptica Cidade</h3><p data-i18n="opticaDescription">Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.</p><p class="project-card__tech">HTML · CSS · JavaScript</p><div class="project-card__links"><a href="https://oc-demo.caecoimbra.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="opticaVisit">Ver demonstração</a></div></div>
+          <div class="project-card__content">
+            <p class="project-card__type" data-i18n="opticaType">SITE INSTITUCIONAL · DEMONSTRAÇÃO</p>
+            <h3>Óptica Cidade</h3>
+            <p data-i18n="opticaDescription">Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.</p>
+            <div class="project-card__links"><a href="https://oc-demo.caecoimbra.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="opticaVisit">Ver demonstração</a></div>
+            <details class="project-card__details">
+              <summary><span data-i18n="projectHow">Como foi feito</span></summary>
+              <p data-i18n="opticaHow">Reuni as três lojas em uma seção, com fotos das fachadas e as informações de cada unidade. A ideia era facilitar a comparação e ajudar a pessoa a decidir qual loja visitar.</p>
+            </details>
+            <div class="project-card__tech">
+              <p class="project-card__tech-label" id="optica-tech" data-i18n="projectTech">Tecnologias</p>
+              <ul class="project-card__tech-list" role="list" aria-labelledby="optica-tech">
+                <li><img src="/assets/tech/html.svg" alt="" width="24" height="24" loading="lazy"><span>HTML</span></li>
+                <li><img src="/assets/tech/css.svg" alt="" width="24" height="24" loading="lazy"><span>CSS</span></li>
+                <li><img src="/assets/tech/javascript.svg" alt="" width="24" height="24" loading="lazy"><span>JavaScript</span></li>
+              </ul>
+            </div>
+          </div>
         </article>
         <article class="project-card" data-project="portfolio">
           <div class="project-card__visual project-card__visual--portfolio"><img src="/assets/portfolio-preview.png" alt="" loading="lazy"></div>
-          <div class="project-card__content"><p class="project-card__type" data-i18n="portfolioType">SITE PESSOAL · VOCÊ ESTÁ AQUI</p><h3 data-i18n="portfolioTitle">Meu portfólio</h3><p data-i18n="portfolioDescription">Um espaço para reunir meus projetos e contar minha trajetória, com versões em português e inglês e diferentes paletas. Idealizado e desenvolvido com apoio de IA.</p><p class="project-card__tech">HTML · CSS · JavaScript</p><div class="project-card__links"><a href="#inicio" data-i18n="portfolioVisit">Voltar ao início</a></div></div>
+          <div class="project-card__content">
+            <p class="project-card__type" data-i18n="portfolioType">SITE PESSOAL · VOCÊ ESTÁ AQUI</p>
+            <h3 data-i18n="portfolioTitle">Meu portfólio</h3>
+            <p data-i18n="portfolioDescription">Um espaço para reunir meus projetos e contar minha trajetória, com versões em português e inglês e diferentes paletas. Idealizado e desenvolvido com apoio de IA.</p>
+            <div class="project-card__links"><a href="#inicio" data-i18n="portfolioVisit">Voltar ao início</a></div>
+            <details class="project-card__details">
+              <summary><span data-i18n="projectHow">Como foi feito</span></summary>
+              <p data-i18n="portfolioHow">A grade e a roleta usam os mesmos cards. O JavaScript muda quais ficam visíveis, e a grade continua disponível se o script não carregar.</p>
+            </details>
+            <div class="project-card__tech">
+              <p class="project-card__tech-label" id="portfolio-tech" data-i18n="projectTech">Tecnologias</p>
+              <ul class="project-card__tech-list" role="list" aria-labelledby="portfolio-tech">
+                <li><img src="/assets/tech/html.svg" alt="" width="24" height="24" loading="lazy"><span>HTML</span></li>
+                <li><img src="/assets/tech/css.svg" alt="" width="24" height="24" loading="lazy"><span>CSS</span></li>
+                <li><img src="/assets/tech/javascript.svg" alt="" width="24" height="24" loading="lazy"><span>JavaScript</span></li>
+              </ul>
+            </div>
+          </div>
         </article>
       </div>
       </div>
