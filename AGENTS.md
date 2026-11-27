@@ -13,9 +13,9 @@ Estas diretrizes se aplicam ao desenvolvimento de código neste projeto. A instr
 ## Forma de trabalhar
 
 - Explique decisões de forma que Caetano possa entender e revisar; preserve seu controle sobre identidade, conteúdo e prioridades.
-- Não invente projetos, competências, resultados ou formação; não use projetos antigos como evidência de competências atuais. O curso da Trybe não foi concluído: foram concluídos três de quatro módulos. Wexark foi voluntária; Penumbra Digital, freelancer remunerado por entrega.
+- Não invente projetos, competências, resultados ou formação; não use projetos antigos como evidência de competências atuais. O curso da Trybe foi concluído; não presuma a data de conclusão. Wexark foi voluntária; Penumbra Digital, freelancer remunerado por entrega.
 - Preserve versões PT/EN, responsividade, navegação por teclado, toque e redução de movimento. Teste as interações afetadas e relate limitações de verificação.
-- Mantenha as alterações do portfólio na branch `portfolio-refresh-2026` durante a revisão. O site não será divulgado antes de haver pelo menos quatro projetos novos; a seção e a ideia de roleta são assuntos para decisão futura.
+- A versão atual do portfólio fica na branch `main`. Caetano autorizou compartilhar o site e definiu a seção de projetos com visualizações em cards e roleta.
 - Não trate estas diretrizes como meta de minimizar linhas ou testes. Prefira clareza e uma solução adequada ao problema.
 
 ## Referências
