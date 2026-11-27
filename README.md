@@ -1,20 +1,27 @@
 # Portfólio — Caetano Coimbra
 
-Este repositório reúne o código do meu portfólio pessoal, com projetos, trajetória profissional e apresentação em português e inglês.
-
-O projeto atual está em [`portfolio-v2/`](portfolio-v2/). Os arquivos publicados ficam em `portfolio-v2/dist/`.
+Portfólio pessoal em português e inglês, com minha trajetória e projetos. Desenvolvido com HTML, CSS e JavaScript, com assistência de IA na implementação e revisão.
 
 ## Executar localmente
 
-Requer Node.js 20 ou superior. No terminal:
+Requer Node.js 20 ou superior. Na raiz do repositório, execute:
 
 ```sh
-cd portfolio-v2
 npm run dev
 ```
 
-Acesse `http://127.0.0.1:4177/`. Para verificar a sintaxe e executar os testes, rode `npm run check` na mesma pasta.
+A prévia fica em http://127.0.0.1:4177/. Para verificar a sintaxe e executar os testes:
 
-## Desenvolvimento
+```sh
+npm run check
+```
 
-A direção criativa e as decisões de conteúdo são de Caetano Coimbra. A implementação e a revisão contam com assistência de IA. Mais detalhes estão no [README do projeto](portfolio-v2/README.md).
+## Estrutura
+
+- `dist/`: arquivos do site, prontos para publicação estática.
+- `scripts/`: servidor local de prévia.
+- `tests/`: testes automatizados com o Node.js.
+- `prototypes/`: estudos de interface usados durante o desenvolvimento.
+- `DESIGN_RESEARCH.md` e `MEMORIA_PORTFOLIO.md`: pesquisas e registro de decisões do projeto.
+
+O código do site não possui etapa de compilação. A publicação utiliza os arquivos de `dist/`.
