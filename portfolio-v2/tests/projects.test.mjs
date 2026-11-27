@@ -25,8 +25,8 @@ class Element {
 }
 
 function page() {
-  const cards = [new Element({ project: 'poke' }), new Element({ project: 'optica' })];
-  const choices = [new Element({ projectChoice: 'poke' }, 'PokéSlot'), new Element({ projectChoice: 'optica' }, 'Óptica Cidade')];
+  const cards = [new Element({ project: 'poke' }), new Element({ project: 'optica' }), new Element({ project: 'portfolio' })];
+  const choices = [new Element({ projectChoice: 'poke' }, 'PokéSlot'), new Element({ projectChoice: 'optica' }, 'Óptica Cidade'), new Element({ projectChoice: 'portfolio' }, 'Portfólio')];
   const views = [new Element({ projectView: 'cards' }), new Element({ projectView: 'wheel' })];
   const status = new Element();
   const face = new Element();
@@ -48,17 +48,21 @@ test('view switch preserves the chosen project and restores both cards', () => {
   p.views[1].click();
   assert.equal(p.wheel.hidden, false);
   assert.equal(p.views[1].attributes['aria-pressed'], 'true');
-  assert.deepEqual(p.cards.map(card => card.hidden), [false, true]);
+  assert.deepEqual(p.cards.map(card => card.hidden), [false, true, true]);
   p.choices[1].click();
-  assert.deepEqual(p.cards.map(card => card.hidden), [true, false]);
+  assert.deepEqual(p.cards.map(card => card.hidden), [true, false, true]);
   assert.equal(p.choices[1].attributes['aria-pressed'], 'true');
   assert.equal(p.choices[0].attributes['aria-pressed'], 'false');
   assert.equal(p.status.textContent, 'Óptica Cidade');
+  p.choices[2].click();
+  assert.deepEqual(p.cards.map(card => card.hidden), [true, true, false]);
+  assert.equal(p.choices[2].attributes['aria-pressed'], 'true');
+  assert.equal(p.status.textContent, 'Portfólio');
   p.views[0].click();
   assert.equal(p.wheel.hidden, true);
-  assert.deepEqual(p.cards.map(card => card.hidden), [false, false]);
+  assert.deepEqual(p.cards.map(card => card.hidden), [false, false, false]);
   p.views[1].click();
-  assert.deepEqual(p.cards.map(card => card.hidden), [true, false]);
+  assert.deepEqual(p.cards.map(card => card.hidden), [true, true, false]);
 });
 
 test('project cards remain available without JavaScript', () => {
@@ -66,4 +70,5 @@ test('project cards remain available without JavaScript', () => {
   assert.match(html, /id="project-wheel" hidden/);
   assert.match(html, /<article class="project-card" data-project="poke">/);
   assert.match(html, /<article class="project-card" data-project="optica">/);
+  assert.match(html, /<article class="project-card" data-project="portfolio">/);
 });
