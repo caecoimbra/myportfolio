@@ -18,7 +18,6 @@ sys.path.insert(0, str(SOURCE))
 
 import head
 import motion
-import tattoo
 
 
 def arguments():
@@ -155,8 +154,7 @@ def main():
     scene = bpy.context.scene
     scene.render.fps = 24
     scene.frame_start, scene.frame_end = 1, 145
-    rig = motion.build_body(scene)
-    tattoo.apply(bpy.data.objects['CaeBodySkin'], rig, SOURCE.parents[1] / 'dist/assets/caetano-portrait.webp')
+    motion.build_body(scene)
     mount = bpy.data.objects['HeadMount']
     character = head.build_head(mount)
     head.animate_face(character)
