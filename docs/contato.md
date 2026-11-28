@@ -1,6 +1,8 @@
 # Envio pelo formulário
 
-A prévia estática abre um rascunho no aplicativo de e-mail do visitante com o nome, o endereço para resposta e a mensagem. O destinatário é `devcaecoimbra@gmail.com`.
+A prévia estática e a hospedagem pública encaminham nome, e-mail e mensagem para `devcaecoimbra@gmail.com` pelo FormSubmit, com envio AJAX e retorno na própria página. O botão exibe “Enviar” em português e “Send” em inglês. O endereço do visitante permite responder diretamente a quem entrou em contato.
+
+No primeiro envio, o FormSubmit pede ao titular do endereço uma confirmação por e-mail. A ativação precisa ser concluída pelo link recebido no Gmail antes de receber os contatos normalmente. Mensagens de ativação e falhas preservam os campos preenchidos. O formulário também funciona com POST nativo se JavaScript estiver desabilitado, usando a página de retorno e a proteção do provedor. Consulte a [documentação](https://formsubmit.co/documentation) e as [orientações de ativação](https://formsubmit.co/help).
 
 Para ativar o envio direto em Cloudflare Pages, publique o projeto pela raiz do repositório com `dist` como diretório de saída e a pasta `functions` ao lado dele. A função `/api/contact` usa a API de Email Sending. Configure o domínio remetente no serviço e, se o plano exigir, verifique o endereço de destino. Na configuração de ambiente de Pages, defina:
 

@@ -17,7 +17,7 @@ function post(fields, deliver, headers = {}) {
   return onRequestPost({ request, env }, deliver);
 }
 
-test('a static deployment can use the email draft until delivery is configured', async () => {
+test('the page can select the relay when Cloudflare delivery is unconfigured', async () => {
   assert.deepEqual(await onRequestGet({ env: {} }).json(), { available: false });
   assert.deepEqual(await onRequestGet({ env }).json(), { available: true });
 });

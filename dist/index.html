@@ -87,7 +87,7 @@
                 <circle class="coin__field" cx="250" cy="250" r="145"/>
                 <path class="coin__diamond" d="m 64 244 6 6 -6 6 -6 -6 z M 436 244 l 6 6 -6 6 -6 -6 z"/>
                 <text class="coin__lettering" text-anchor="middle"><textPath href="#coin-arc-top" startOffset="50%">CAETANO · COIMBRA</textPath></text>
-                <text class="coin__lettering" text-anchor="middle"><textPath href="#coin-arc-bottom" startOffset="50%" data-i18n="coinRimLabel">DESENVOLVIMENTO DE SOFTWARE</textPath></text>
+                <text class="coin__lettering" text-anchor="middle"><textPath href="#coin-arc-bottom" startOffset="50%" data-i18n="coinRimLabel">ENGENHARIA DE SOFTWARE</textPath></text>
               </svg>
               <span class="coin__emblem"><span class="coin__emblem-mark"></span></span>
             </span>
@@ -280,15 +280,17 @@
             <p>caecoimbra.com.br</p>
             <small data-contact-copy="soon">Domínio próprio em breve</small>
           </div>
-          <form class="studio-contact__form" id="contact-form" action="mailto:devcaecoimbra@gmail.com" method="post" enctype="text/plain">
+          <form class="studio-contact__form" id="contact-form" action="https://formsubmit.co/devcaecoimbra@gmail.com" method="post">
+            <input type="hidden" name="_subject" value="Contato pelo portfólio">
+            <input type="hidden" name="_template" value="table">
             <h3 data-contact-copy="write">Escreva para mim</h3>
             <div class="studio-contact__fields">
               <label><span data-contact-copy="name">Seu nome</span><input name="name" autocomplete="name" required maxlength="100"></label>
               <label><span data-contact-copy="email">Seu e-mail</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
             </div>
             <label><span data-contact-copy="message">Mensagem</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
-            <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
-            <button class="studio-contact__submit" type="submit"><span data-submit-label>Abrir no meu e-mail</span><span aria-hidden="true">↗</span></button>
+            <div hidden aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+            <button class="studio-contact__submit" type="submit"><span data-submit-label>Enviar</span><span aria-hidden="true">↗</span></button>
             <p role="status" aria-live="polite" class="studio-contact__status"></p>
           </form>
           <div class="studio-contact__social">
