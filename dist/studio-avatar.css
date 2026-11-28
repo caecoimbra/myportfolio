@@ -31,7 +31,17 @@
   mask-composite: intersect;
 }
 .cae-render__desk { isolation: isolate; }
-.cae-render__desk > img { display: block; width: 100%; height: 100%; }
+.cae-render__desk img { display: block; width: 100%; height: 100%; }
+.cae-render__desk > img {
+  clip-path: polygon(0 30%, 43% 30%, 43% 0, 100% 0, 100% 100%, 0 100%);
+}
+.cae-render__head-crop {
+  position: absolute; inset: 0 auto auto 0; width: 43%; height: 30%; overflow: clip;
+}
+.cae-render__head-source {
+  position: absolute; inset: 0 auto auto 0;
+  width: calc(100% / .43); height: calc(100% / .30);
+}
 .cae-render__desk-eyes { position: absolute; inset: 0; }
 .cae-render__eye {
   position: absolute;
@@ -91,7 +101,8 @@
   --led-key: #b75bff;
   --led-fill: #34eccb;
 }
-.cae-render__desk > .cae-render__lids {
+.cae-render__lids {
+  position: absolute;
   inset: 11.3238% auto auto 30.4625%;
   width: 6.9378%;
   height: 3.1101%;
@@ -102,6 +113,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .cae-render--visible.cae-render--wide .cae-render__lights { animation: studio-rgb 3s linear infinite alternate; }
   .cae-render--visible.cae-render--wide .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cae-render__head-crop, .cae-render__bust { filter: none !important; }
 }
 @keyframes studio-rgb {
   from { filter: brightness(.9); }

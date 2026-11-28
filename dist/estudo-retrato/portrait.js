@@ -64,6 +64,7 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
     varying vec2 uvFront,uvSide;
     uniform sampler2D art;
     uniform vec4 pose; // gaze x, gaze y, eyelid closure, nod
+    uniform vec2 neck;
     uniform float breath,turn,panels;
     float panel;
     const vec2 size=vec2(768.,1024.);
@@ -76,13 +77,14 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
       float upper=1.-smoothstep(577.,790.,p.y);
       float shoulders=smoothstep(570.,800.,p.y)*(1.-smoothstep(930.,1024.,p.y));
       p.y+=breath*(1.8*upper+4.*shoulders);
-      vec2 headGaze=${cutout ? 'vec2(0.)' : 'pose.xy'};
-      float turn=headGaze.x*.028+pose.w*.016;
-      vec2 local=p-vec2(383.,676.);
+      vec2 headGaze=${cutout ? 'neck' : 'pose.xy'};
+      float turn=headGaze.x*${cutout ? '.039' : '.028'}+pose.w*.016;
+      vec2 local=p-vec2(383.,${cutout ? '735.' : '676.'});
       p-=upper*vec2(-turn*local.y,turn*local.x);
       float cheek=exp(-oval((p-vec2(383.,405.))/vec2(188.,266.)));
       float nose=exp(-oval((p-vec2(393.,439.))/vec2(63.,88.)));
       p-=upper*vec2(headGaze.x*(4.*cheek+3.*nose),pose.w*(5.*cheek+2.*nose)+headGaze.y*2.*cheek);
+      ${cutout ? 'p.y -= upper * headGaze.y * .034 * max(0.,-local.y);' : ''}
       return p;
     }
     vec3 eye(vec2 p, vec2 c, vec2 radius, vec3 base){
@@ -141,14 +143,16 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
   const pose=gl.getUniformLocation(program,'pose'),breath=gl.getUniformLocation(program,'breath'),turn=gl.getUniformLocation(program,'turn');
+  const neck=gl.getUniformLocation(program,'neck');
   const dual=source.width/source.height>1.14;gl.uniform1f(gl.getUniformLocation(program,'panels'),dual?2:1);
   const pulse=(x,left,right)=>x<left||x>right?0:Math.pow(Math.sin(Math.PI*(x-left)/(right-left)),2);
-  return {draw(seconds,gazeX,gazeY,cameraTurn){
+  return {draw(seconds,gazeX,gazeY,cameraTurn,headX=0,headY=0){
     gl.viewport(0,0,canvas.width,canvas.height);
     const t=seconds%5.4;
     const blink=Math.max(pulse(t,1.54,1.82),pulse(t,3.84,4.13));
     const nod=pulse(t,2.0,3.2)-.29*pulse(t,3.19,3.88);
     gl.uniform4f(pose,gazeX,gazeY,blink,nod);
+    gl.uniform2f(neck,headX,headY);
     gl.uniform1f(breath,Math.sin(2*Math.PI*t/5.4));
     const side=Math.min(1,Math.max(0,-gazeX*1.34));
     gl.uniform1f(turn,dual?(cameraTurn ?? side*side*(3-2*side)):0);
