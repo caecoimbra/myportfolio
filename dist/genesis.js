@@ -13,6 +13,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const shortScreen = matchMedia('(max-width: 849px) and (max-height: 620px)');
 const useStaticLayout = () => reduced.matches || shortScreen.matches;
 let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
+let visualProgress = 0, previousFrame;
 
 function phase(value, start, end) {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -65,7 +66,7 @@ function localize() {
 
 }
 
-function draw() {
+function draw(time) {
   frame = 0;
   const english = document.documentElement.lang === 'en';
   if (useStaticLayout()) {
@@ -75,13 +76,24 @@ function draw() {
     return;
   }
   progress = Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
-  const flip = phase(progress, 0, .14);
-  const emerge = phase(progress, .13, .27);
-  const turn = phase(progress, .29, .52);
-  const introduce = phase(progress, .26, .37);
-  const clear = phase(progress, .62, .77);
-  const pullback = phase(progress, .75, 1);
-  const shift = phase(progress, .67, .98);
+  // Interpolate wheel notches on the display clock while keeping anchors,
+  // large seeks and the browser's native scroll position immediate.
+  const delta = progress - visualProgress;
+  if (time > previousFrame && Math.abs(delta) < .15 && Math.abs(delta) > .0002) {
+    const millis = time - previousFrame;
+    visualProgress += delta * (1 - Math.exp(-(millis > 100 ? 16.7 : millis) / 50));
+    queueDraw();
+  } else {
+    visualProgress = progress;
+  }
+  previousFrame = time;
+  const flip = phase(visualProgress, 0, .14);
+  const emerge = phase(visualProgress, .13, .27);
+  const turn = phase(visualProgress, .29, .52);
+  const introduce = phase(visualProgress, .26, .37);
+  const clear = phase(visualProgress, .62, .77);
+  const pullback = phase(visualProgress, .75, 1);
+  const shift = phase(visualProgress, .67, .98);
 
   coin.style.setProperty('--coin-angle', (180 * flip) + 'deg');
   coin.style.setProperty('--coin-lift', (-10 * Math.sin(Math.PI * flip)) + 'px');
@@ -90,7 +102,7 @@ function draw() {
   hero.style.setProperty('--introduce', introduce);
   hero.style.setProperty('--clear', clear);
   hero.style.setProperty('--shift', shift);
-  hero.style.setProperty('--descent', phase(progress, .60, .76) * (1 - pullback));
+  hero.style.setProperty('--descent', phase(visualProgress, .60, .76) * (1 - pullback));
   window.setStudioAvatarPose?.(avatar, turn, pullback, emerge > 0);
 
   // Faded controls leave the tab order. The biography stays available to readers.

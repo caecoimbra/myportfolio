@@ -20,29 +20,41 @@
   transform-origin: 0 0;
 }
 
-.cae-render__near-viewport {
-  mask-image: radial-gradient(circle farthest-corner at var(--cae-focus, 60% 35%), black calc(var(--cae-iris, 110%) - 6%), transparent calc(var(--cae-iris, 110%) + 6%));
+.cae-render[data-shot='close'] .cae-render__wide-viewport,
+.cae-render[data-shot='desk'] .cae-render__near-viewport { display: none; }
+.cae-render[data-shot='transition'] .cae-render__near-viewport {
+  mask-image: linear-gradient(to bottom, black calc(var(--cae-split) - var(--cae-soft)), transparent calc(var(--cae-split) + var(--cae-soft)));
 }
-.cae-render__wide-viewport {
+.cae-render[data-shot='transition'] .cae-render__wide-viewport {
+  opacity: var(--cae-room);
   mask-image:
-    radial-gradient(circle farthest-corner at var(--cae-focus, 60% 35%), transparent calc(var(--cae-underlay, 110%) - 6%), black calc(var(--cae-underlay, 110%) + 6%)),
-    linear-gradient(to right, transparent, black var(--cae-edge, 0%), black calc(100% - var(--cae-edge, 0%)), transparent),
-    linear-gradient(to top, transparent, black var(--cae-edge, 0%));
+    linear-gradient(to bottom, transparent calc(var(--cae-split) - var(--cae-soft) - 2px), black calc(var(--cae-split) - var(--cae-soft))),
+    linear-gradient(to right, black calc(var(--cae-focus-x) - 49%), transparent calc(var(--cae-focus-x) - 34%), transparent calc(var(--cae-focus-x) + 24%), black calc(var(--cae-focus-x) + 41%));
+}
+.cae-render:not([data-shot='close']) {
+  mask-image:
+    linear-gradient(to right, transparent, black var(--cae-edge), black calc(100% - var(--cae-edge)), transparent),
+    linear-gradient(to top, transparent, black var(--cae-edge));
   mask-composite: intersect;
 }
 .cae-render__desk { isolation: isolate; }
-.cae-render__desk img { display: block; width: 100%; height: 100%; }
-.cae-render__desk > img {
-  clip-path: polygon(0 30%, 43% 30%, 43% 0, 100% 0, 100% 100%, 0 100%);
+.cae-render__desk > img { display: block; width: 100%; height: 100%; }
+.cae-render__desk--articulated > img {
+  --cut-left: calc(var(--face-left) + 1px);
+  --cut-right: calc(var(--face-right) - 1px);
+  --cut-bottom: calc(var(--face-height) - 1px);
+  clip-path: polygon(0 0, var(--cut-left) 0, var(--cut-left) var(--cut-bottom),
+    var(--cut-right) var(--cut-bottom), var(--cut-right) 0, 100% 0, 100% 100%, 0 100%);
 }
 .cae-render__head-crop {
-  position: absolute; inset: 0 auto auto 0; width: 43%; height: 30%; overflow: clip;
+  display: none;
+  position: absolute;
+  left: var(--face-left);
+  top: 0;
+  width: calc(var(--face-right) - var(--face-left));
+  height: var(--face-height);
 }
-.cae-render__head-source {
-  position: absolute; inset: 0 auto auto 0;
-  width: calc(100% / .43); height: calc(100% / .30);
-}
-.cae-render__desk-eyes { position: absolute; inset: 0; }
+.cae-render__desk--articulated > .cae-render__head-crop { display: block; }
 .cae-render__eye {
   position: absolute;
   display: block;
@@ -63,10 +75,10 @@
   height: 100%;
 }
 
-.cae-render__front, .cae-render__side {
-  background: url('/assets/studio/retrato.webp') left center / 200% 100% no-repeat;
+.cae-render__side {
+  background: url('/assets/studio/retrato.webp') right center / 200% 100% no-repeat;
+  transform-origin: 50% 76%;
 }
-.cae-render__side { background-position: right center; opacity: 0; }
 .cae-render__bust > canvas { visibility: hidden; }
 .cae-render--live .cae-render__bust > canvas { visibility: visible; }
 .cae-render--live .cae-render__bust > i { visibility: hidden; }
@@ -101,7 +113,7 @@
   --led-key: #b75bff;
   --led-fill: #34eccb;
 }
-.cae-render__lids {
+.cae-render__desk > .cae-render__lids {
   position: absolute;
   inset: 11.3238% auto auto 30.4625%;
   width: 6.9378%;
@@ -112,10 +124,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .cae-render--visible.cae-render--wide .cae-render__lights { animation: studio-rgb 3s linear infinite alternate; }
-  .cae-render--visible.cae-render--wide .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
+  .cae-render--visible[data-shot='desk'] .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cae-render__head-crop, .cae-render__bust { filter: none !important; }
+  .cae-render__bust { filter: none !important; }
+  .cae-render__desk--articulated > img { clip-path: none; }
+  .cae-render__desk--articulated > .cae-render__head-crop { display: none; }
 }
 @keyframes studio-rgb {
   from { filter: brightness(.9); }

@@ -294,6 +294,19 @@ test('scroll turns the close portrait, holds the diagonal for reading, then reve
   page.scroll(.57);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
 });
+test('a wheel step advances the portrait across frames and settles after reversing', () => {
+  const page = openGenesis();
+  page.scroll(.32, 100);
+  const start = page.poses.at(-1).turn;
+  page.scroll(.42, 116);
+  const first = page.poses.at(-1).turn;
+  page.tick(132);
+  assert.ok(start < first && first < page.poses.at(-1).turn);
+  page.scroll(.32, 148);
+  for (let time = 164; time < 600; time += 16) page.tick(time);
+  assert.equal(page.poses.at(-1).turn, start);
+});
+
 test('reduced motion defaults to a static portrait and preserves manual activation', () => {
   const page = openGenesis({ reducedMotion: true });
   assert.equal(page.hero.dataset.play, 'static');

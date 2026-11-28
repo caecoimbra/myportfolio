@@ -30,7 +30,12 @@ function portraitMesh(cutout=false){
   // These contour points become occluded by the rim or jaw in the second
   // view. Keeping them on the cutout would fold triangles across its outline.
   const occluded=new Set([186,164,182,607,245]);
-  const pairs=cutout ? portraitPairs.filter(([x])=>!occluded.has(x)) : portraitPairs;
+  // Register the hair outline independently of the arm of the glasses.
+  // The diagonal view reveals a much wider strip of hair behind that arm.
+  const cutoutContours=[
+    [594,265,599,265],[623,379,611,379],[611,457,592,458],[519,642,514,642]
+  ];
+  const pairs=cutout ? portraitPairs.filter(([x])=>!occluded.has(x)).concat(cutoutContours) : portraitPairs;
   const pts=pairs.map(([x,y,u,v])=>[(x+u)/2,(y+v)/2]);
   const n=pts.length;pts.push([-6000,-5000],[6000,-5000],[0,7000]);
   let tris=[[n,n+1,n+2]];
@@ -53,12 +58,25 @@ function portraitMesh(cutout=false){
 }
 
 function mountPortrait(canvas,source,{cutout=false}={}) {
-  const gl=canvas.getContext('webgl',{alpha:cutout,antialias:false,preserveDrawingBuffer:!cutout,premultipliedAlpha:false});
+  const options={alpha:cutout,antialias:false,preserveDrawingBuffer:!cutout,premultipliedAlpha:false};
+  const gl2=cutout && canvas.getContext('webgl2',options);
+  const gl=gl2 || canvas.getContext('webgl',options);
   if(!gl) throw Error('WebGL unavailable');
   const vertex=`
     attribute vec2 front,side; varying vec2 uvFront,uvSide;
-    uniform float turn;
-    void main(){uvFront=front;uvSide=side;vec2 p=mix(front,side,turn)/vec2(768.,1024.);gl_Position=vec4(2.*p.x-1.,1.-2.*p.y,0.,1.);}`;
+    uniform float turn,deskMatch;
+    void main(){
+      uvFront=front; uvSide=side;
+      vec2 p=mix(front,side,turn);
+      ${cutout ? `
+        // In eye-registered texture coordinates the seated pose reveals more
+        // crown and temple. Ease those landmarks into place before the reveal.
+        float crown=1.-smoothstep(75.,345.,side.y);
+        float temple=smoothstep(410.,590.,side.x)*(1.-smoothstep(460.,730.,side.y));
+        p+=deskMatch*vec2(66.*temple+20.*crown, -57.*crown-25.*temple*(1.-crown));` : ''}
+      p/=vec2(768.,1024.);
+      gl_Position=vec4(2.*p.x-1.,1.-2.*p.y,0.,1.);
+    }`;
   const fragment=`
     precision highp float;
     varying vec2 uvFront,uvSide;
@@ -116,14 +134,47 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
       vec3 col=eye(p,eyeA,vec2(mix(17.5,13.,panel),25.8),sourceColor.rgb);
       return vec4(eye(p,eyeB,vec2(17.7,26.),col),sourceColor.a);
     }
+    ${cutout ? `
+    // Measured silhouettes of the far forehead at matching heights. During
+    // a turn this edge slides across the surface and cannot follow a single
+    // skin landmark. Sampling relative to the edge keeps its curve intact.
+    vec2 foreheadEdges(float y){
+      vec2 edge=mix(vec2(252.,234.),vec2(210.,197.),clamp((y-115.)/50.,0.,1.));
+      edge=mix(edge,vec2(201.,196.),clamp((y-165.)/20.,0.,1.));
+      edge=mix(edge,vec2(184.,175.),clamp((y-185.)/40.,0.,1.));
+      edge=mix(edge,vec2(181.,165.),clamp((y-225.)/40.,0.,1.));
+      return mix(edge,vec2(184.,158.),clamp((y-265.)/50.,0.,1.));
+    }` : ''}
     void main(){
-      panel=0.;vec4 a=paint(uvFront,vec2(311.,364.),vec2(476.,359.));
-      if(turn>.001){panel=1.;vec4 b=paint(uvSide,vec2(211.,368.),vec2(353.,349.));
-        // The studio cutout has a transparent silhouette. Replace its surface
-        // progressively across the moving mesh to avoid translucent ears.
-        float blend=${cutout ? 'smoothstep(-.055,.055,turn*1.24-.12-uvFront.x/768.)' : 'smoothstep(.10,.90,turn)'};
-        a=mix(a,b,blend);}
-      gl_FragColor=a;
+      if(turn<=0.){
+        panel=0.;gl_FragColor=paint(uvFront,vec2(311.,364.),vec2(476.,359.));return;
+      }
+      if(turn>=1.){
+        panel=1.;gl_FragColor=paint(uvSide,vec2(211.,368.),vec2(353.,349.));return;
+      }
+      vec2 front=uvFront,side=uvSide;
+      ${cutout ? `
+        vec2 pos=mix(front,side,turn);
+        if(pos.x<310. && pos.y>115. && pos.y<330.){
+          vec2 edges=foreheadEdges(pos.y);
+          float distanceToEdge=pos.x-mix(edges.x,edges.y,turn);
+          float weight=(1.-smoothstep(8.,40.,distanceToEdge))
+            *smoothstep(115.,145.,pos.y)*(1.-smoothstep(301.,330.,pos.y));
+          float offset=edges.x-edges.y;
+          front=mix(front,vec2(pos.x+turn*offset,pos.y),weight);
+          side=mix(side,vec2(pos.x-(1.-turn)*offset,pos.y),weight);
+        }` : ''}
+      panel=0.;vec4 a=paint(front,vec2(311.,364.),vec2(476.,359.));
+      panel=1.;vec4 b=paint(side,vec2(211.,368.),vec2(353.,349.));
+      ${cutout ? `
+        // Reveal the newly visible temple from the diagonal texture early.
+        // Keep the far lens and nose on their own, later transition.
+        float temple=smoothstep(425.,575.,uvFront.x)*(1.-smoothstep(415.,575.,uvFront.y));
+        float center=mix(.10+.77*uvFront.x/size.x,.13,temple);
+        float blend=smoothstep(center-.10,center+.10,turn);
+        float alpha=mix(a.a,b.a,blend);
+        gl_FragColor=vec4(mix(a.rgb*a.a,b.rgb*b.a,blend)/max(alpha,.0001),alpha);
+      ` : 'gl_FragColor=mix(a,b,smoothstep(.10,.90,turn));'}
     }`;
   const compile=(type,source)=>{
     const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
@@ -142,17 +193,28 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
   for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.LINEAR);
   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+  if(gl2){
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    const anisotropy=gl.getExtension('EXT_texture_filter_anisotropic');
+    if(anisotropy){
+      const max=gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+      gl.texParameterf(gl.TEXTURE_2D,anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,max));
+    }
+  }
   const pose=gl.getUniformLocation(program,'pose'),breath=gl.getUniformLocation(program,'breath'),turn=gl.getUniformLocation(program,'turn');
   const neck=gl.getUniformLocation(program,'neck');
+  const deskMatch=gl.getUniformLocation(program,'deskMatch');
   const dual=source.width/source.height>1.14;gl.uniform1f(gl.getUniformLocation(program,'panels'),dual?2:1);
   const pulse=(x,left,right)=>x<left||x>right?0:Math.pow(Math.sin(Math.PI*(x-left)/(right-left)),2);
-  return {draw(seconds,gazeX,gazeY,cameraTurn,headX=0,headY=0){
+  return {draw(seconds,gazeX,gazeY,cameraTurn,headX=0,headY=0,registration=0){
     gl.viewport(0,0,canvas.width,canvas.height);
     const t=seconds%5.4;
     const blink=Math.max(pulse(t,1.54,1.82),pulse(t,3.84,4.13));
     const nod=pulse(t,2.0,3.2)-.29*pulse(t,3.19,3.88);
-    gl.uniform4f(pose,gazeX,gazeY,blink,nod);
+    gl.uniform4f(pose,gazeX,gazeY,blink*(1-registration),nod*(1-registration));
     gl.uniform2f(neck,headX,headY);
+    gl.uniform1f(deskMatch,registration);
     gl.uniform1f(breath,Math.sin(2*Math.PI*t/5.4));
     const side=Math.min(1,Math.max(0,-gazeX*1.34));
     gl.uniform1f(turn,dual?(cameraTurn ?? side*side*(3-2*side)):0);

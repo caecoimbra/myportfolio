@@ -4,69 +4,7 @@
   const controllers = new WeakMap();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const unit = value => Math.max(0, Math.min(1, value));
-  let nextFilter = 0;
 
-  // This low-resolution field describes the reach of the neck in the flat
-  // drawing. It is created once. Only the three pose coefficients change.
-  function neckField(layer, width, height, pivot, weightAt) {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const make = name => document.createElementNS(svgNS, name);
-    const svg = make('svg'), filter = make('filter'), map = make('feImage');
-    const gain = make('feColorMatrix'), displace = make('feDisplacementMap');
-    const id = 'cae-neck-' + ++nextFilter;
-    svg.setAttribute('width', '0');
-    svg.setAttribute('height', '0');
-    svg.style.position = 'absolute';
-    filter.id = id;
-    filter.setAttribute('primitiveUnits', 'objectBoundingBox');
-    filter.setAttribute('color-interpolation-filters', 'sRGB');
-    for (const [name, value] of Object.entries({ x:'0', y:'0', width:'100%', height:'100%' })) {
-      filter.setAttribute(name, value);
-      map.setAttribute(name, value);
-    }
-    const field = document.createElement('canvas');
-    field.width = 96;
-    field.height = Math.round(field.width * height / width);
-    const ctx = field.getContext('2d');
-    if (!ctx) return () => {};
-    const pixels = ctx.createImageData(field.width, field.height);
-    const scale = .1;
-    for (let j = 0; j < field.height; j++) {
-      const y = (j + .5) * height / field.height;
-      for (let i = 0; i < field.width; i++) {
-        const x = (i + .5) * width / field.width;
-        const k = 4 * (j * field.width + i);
-        const w = weightAt(x, y);
-        // Yaw adds a slight lean around the collar; pitch moves the face
-        // vertically and tapers into the neck before reaching the shirt.
-        pixels.data[k] = 255 * w * (.039 * Math.max(0, pivot.y - y) + pivot.y * .012) / (width * scale);
-        pixels.data[k+1] = 255 * w * .034 * Math.max(0, pivot.y - y) / (height * scale);
-        pixels.data[k+2] = 128 + 255 * w * .029 * (x - pivot.x) / (height * scale);
-        pixels.data[k+3] = 255;
-      }
-    }
-    ctx.putImageData(pixels, 0, 0);
-    map.setAttribute('href', field.toDataURL());
-    map.setAttribute('preserveAspectRatio', 'none');
-    gain.setAttribute('result', 'pose');
-    displace.setAttribute('in', 'SourceGraphic');
-    displace.setAttribute('in2', 'pose');
-    displace.setAttribute('scale', String(scale));
-    displace.setAttribute('xChannelSelector', 'R');
-    displace.setAttribute('yChannelSelector', 'G');
-    filter.append(map, gain, displace);
-    svg.append(filter);
-    layer.parentElement.prepend(svg);
-    return (x, y) => {
-      if (Math.abs(x) + Math.abs(y) < .001) {
-        layer.style.removeProperty('filter');
-        return;
-      }
-      gain.setAttribute('values',
-        `${-x} 0 0 0 .5   0 ${-y} ${-x} 0 ${.5 + x * 128/255}   0 0 0 0 0   0 0 0 0 1`);
-      layer.style.filter = `url(#${id})`;
-    };
-  }
   function smooth(start, end, value) {
     const t = unit((value - start) / (end - start));
     return t * t * (3 - 2 * t);
@@ -96,6 +34,89 @@
     };
   }
 
+  // In the desk shot, sample skin, glasses and pupils from the same surface.
+  // The brush falls to zero at the collar and before either lens rim.
+  function deskFace(desk, image) {
+    const cropX = 210, width = 330, height = 350;
+    const canvas = desk.querySelector('.cae-render__head-crop');
+    const lids = desk.querySelector('.cae-render__lids');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    canvas.width = width;
+    canvas.height = height;
+    desk.style.setProperty('--face-left', cropX / image.naturalWidth * 100 + '%');
+    desk.style.setProperty('--face-right', (cropX + width) / image.naturalWidth * 100 + '%');
+    desk.style.setProperty('--face-height', height / image.naturalHeight * 100 + '%');
+    ctx.drawImage(image, cropX, 0, width, height, 0, 0, width, height);
+    const source = ctx.getImageData(0, 0, width, height);
+    const frame = ctx.createImageData(width, height);
+    frame.data.set(source.data);
+    const src = source.data, dst = frame.data;
+    const indices = [];
+    const count = width * height;
+    const sway = new Float32Array(count), nod = new Float32Array(count), tilt = new Float32Array(count);
+    const irisX = new Float32Array(count), irisY = new Float32Array(count);
+    for (let row = 1; row < height - 1; row++) {
+      const elevation = Math.max(0, 340 - row);
+      const leftEdge = 219 + 64 * smooth(165, 245, row);
+      for (let col = 1; col < width - 1; col++) {
+        const x = col + cropX, index = row * width + col;
+        const w = smooth(leftEdge, leftEdge + 32, x) * (1 - smooth(505, 530, x)) * (1 - smooth(251, 342, row));
+        if (!w) continue;
+        indices.push(index);
+        sway[index] = w * (.039 * elevation + 4);
+        nod[index] = w * .034 * elevation;
+        tilt[index] = w * .029 * (x - 350);
+        if (row < 137 || row > 183 || x < 375 || x > 470) continue;
+        const farEye = x > 436;
+        const radius = Math.hypot((x - (farEye ? 456 : 397)) / (farEye ? 13 : 22),
+          (row - (farEye ? 164 : 159)) / (farEye ? 19 : 22));
+        const iris = 1 - smooth(.58, 1, radius);
+        irisX[index] = iris * (farEye ? 2.8 : 4.6);
+        irisY[index] = iris * (farEye ? 2 : 3);
+      }
+    }
+    const moving = Int32Array.from(indices);
+    let gazeX = 0, gazeY = 0;
+    const last = [NaN, NaN, NaN, NaN];
+    function draw(hx, hy) {
+      if (last[0] === hx && last[1] === hy && last[2] === gazeX && last[3] === gazeY) return;
+      last[0] = hx; last[1] = hy; last[2] = gazeX; last[3] = gazeY;
+      const active = Math.abs(hx) + Math.abs(hy) + Math.abs(gazeX) + Math.abs(gazeY) > .001;
+      desk.classList.toggle('cae-render__desk--articulated', active);
+      if (!active) { lids.style.transform = ''; return; }
+      for (let i = 0; i < moving.length; i++) {
+        const index = moving[i], y = Math.floor(index / width);
+        let u = index - y * width - hx * sway[index];
+        let v = Math.max(0, Math.min(height - 1.001, y - hy * nod[index] - hx * tilt[index]));
+        const field = Math.round(v) * width + Math.round(u);
+        u -= gazeX * irisX[field];
+        v -= gazeY * irisY[field];
+        const left = Math.floor(u), top = Math.floor(v);
+        const a = (top * width + left) * 4, b = a + width * 4;
+        const fx = u - left, fy = v - top;
+        let wa = (1 - fx) * (1 - fy), wb = fx * (1 - fy), wc = (1 - fx) * fy, wd = fx * fy;
+        const alpha = wa * src[a + 3] + wb * src[a + 7] + wc * src[b + 3] + wd * src[b + 7];
+        const pixel = index * 4;
+        dst[pixel + 3] = alpha;
+        if (alpha < .5) continue;
+        if (alpha < 254.5) {
+          // Use coverage-weighted color where the hair and glasses meet transparency.
+          wa *= src[a + 3] / alpha; wb *= src[a + 7] / alpha;
+          wc *= src[b + 3] / alpha; wd *= src[b + 7] / alpha;
+        }
+        for (let channel = 0; channel < 3; channel++) {
+          dst[pixel + channel] = wa * src[a + channel] + wb * src[a + 4 + channel]
+            + wc * src[b + channel] + wd * src[b + 4 + channel];
+        }
+      }
+      ctx.putImageData(frame, 0, 0);
+      lids.style.transform = 'translate(' + hx * 11 / 87 * 100 + '%,' +
+        (hy * 6 + hx * 2) / 39 * 100 + '%) rotate(' + hx * 1.6 + 'deg)';
+    }
+    return { look(x, y) { gazeX = x; gazeY = y; }, draw };
+  }
+
   function mount(element) {
     const stage = document.createElement('div');
     stage.className = 'cae-render';
@@ -106,57 +127,73 @@
         <i class="cae-render__top"></i>
         <i class="cae-render__legs"></i>
         <i class="cae-render__lights"></i>
-        <div class="cae-render__head-crop"><div class="cae-render__head-source">
-          <img src="/assets/studio/cae-no-estudio.webp" width="1254" height="1254" alt="" decoding="async">
-          <div class="cae-render__desk-eyes"></div><i class="cae-render__lids"></i>
-        </div></div>
+        <canvas class="cae-render__head-crop"></canvas><i class="cae-render__lids"></i>
       </div></div>
       <div class="cae-render__near-viewport"><div class="cae-render__close">
         <div class="cae-render__bust">
-          <i class="cae-render__front"></i>
           <i class="cae-render__side"></i>
-          <canvas width="540" height="720"></canvas>
+          <canvas width="3" height="4"></canvas>
         </div>
       </div></div>`;
     element.append(stage);
     const close = stage.querySelector('.cae-render__close');
     const desk = stage.querySelector('.cae-render__desk');
-    const canvas = stage.querySelector('canvas');
+    const canvas = stage.querySelector('.cae-render__bust > canvas');
     const side = stage.querySelector('.cae-render__side');
-    const front = stage.querySelector('.cae-render__front');
     const deskImage = desk.querySelector('img');
     const source = new Image();
-    const wideHead = neckField(stage.querySelector('.cae-render__head-crop'),
-      1254 * .43, 1254 * .30, { x: 350, y: 340 }, (x, y) => {
-        const leftEdge = 219 + 64 * smooth(165, 245, y);
-        return smooth(leftEdge, leftEdge + 32, x) * (1 - smooth(505, 530, x))
-          * (1 - smooth(251, 342, y));
-      });
-    let fallbackHead;
+    let wideHead = () => {};
     let renderer, frame, turn = 0, pullback = 0, inView = false, visible = false;
     let sourceReady = false, initialized = false;
     let lastDraw = -Infinity, phase = 0, deskReady = false;
     let pointer = null, targetDirty = true, targetX = 0, targetY = 0, gazeX = 0, gazeY = 0;
-    let wideGaze, frontGaze, sideGaze;
+    let wideGaze, sideGaze;
     let headX = 0, headY = 0;
+    let sizeDirty = true, touchRelease, idleTimer;
+
+    function sizePortrait() {
+      // Each authored pose occupies one half of the texture. Match the display
+      // density up to that limit and keep the buffer stable during the zoom.
+      const displayWidth = canvas.clientWidth * (window.devicePixelRatio || 1);
+      if (!displayWidth || !source.naturalWidth) return;
+      const width = Math.min(source.naturalWidth / 2, Math.ceil(displayWidth / 16) * 16);
+      if (canvas.width !== width) {
+        canvas.width = width;
+        canvas.height = Math.round(width * source.naturalHeight / (source.naturalWidth / 2));
+      }
+      sizeDirty = false;
+    }
+    window.addEventListener('resize', () => { sizeDirty = true; targetDirty = true; schedule(); });
 
     function rememberPointer(event) {
-      if (motion.matches || (event.type === 'pointermove' && event.pointerType === 'touch')) return;
+      if (!visible || !inView || motion.matches) return;
+      if (event.pointerType === 'touch') {
+        if (event.type !== 'pointerdown') return;
+        const rect = stage.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) return;
+      }
+      clearTimeout(touchRelease);
       pointer = { x: event.clientX, y: event.clientY };
       targetDirty = true;
       schedule();
     }
     function releasePointer() {
+      clearTimeout(touchRelease);
       pointer = null;
       targetDirty = true;
       schedule();
     }
     window.addEventListener('pointermove', rememberPointer, { passive: true });
     window.addEventListener('pointerdown', rememberPointer, { passive: true });
-    window.addEventListener('pointerup', event => { if (event.pointerType === 'touch') releasePointer(); });
+    window.addEventListener('pointerup', event => {
+      if (event.pointerType === 'touch' && pointer) touchRelease = setTimeout(releasePointer, 360);
+    });
     window.addEventListener('pointercancel', releasePointer);
     window.addEventListener('blur', releasePointer);
-    document.addEventListener('pointerout', event => { if (!event.relatedTarget) releasePointer(); });
+    document.addEventListener('pointerout', event => {
+      if (!event.relatedTarget && event.pointerType !== 'touch') releasePointer();
+    });
 
     function updateTarget() {
       targetDirty = false;
@@ -169,12 +206,13 @@
       const reach = Math.max(60, rect.width * (.36 - .13 * pullback));
       const dx = (pointer.x - originX) / reach;
       const dy = (pointer.y - originY) / reach;
-      const distance = Math.max(1, Math.hypot(dx, dy));
+      const distance = Math.hypot(1, dx, dy);
       targetX = dx / distance;
       targetY = dy / distance;
     }
 
     function schedule() {
+      clearTimeout(idleTimer);
       if (!visible || !inView || document.hidden || motion.matches) return;
       if (pullback < .42 && sourceReady && !initialized && !navigator.connection?.saveData) enablePortrait();
       if (!frame) frame = requestAnimationFrame(draw);
@@ -183,9 +221,10 @@
     function draw(time) {
       frame = 0;
       if (!visible || !inView || document.hidden || motion.matches) return;
-      if (time - lastDraw < 1000 / 30) { schedule(); return; }
+      if (sizeDirty && pullback < .42 && renderer) sizePortrait();
       if (targetDirty) updateTarget();
-      const delta = Math.min(time - lastDraw, 65) / 1000;
+      const elapsed = time - lastDraw;
+      const delta = elapsed > 100 ? 1 / 60 : Math.min(elapsed, 48) / 1000;
       lastDraw = time;
       phase += delta;
       const follow = 1 - Math.exp(-delta * 16);
@@ -200,16 +239,12 @@
       }
       // The close-up artwork faces the opposite way and is mirrored in CSS.
       if (pullback < .42 && renderer) {
-        fallbackHead?.(0, 0);
-        renderer.draw(phase, -gazeX, gazeY, turn, -headX, headY);
+        renderer.draw(phase, -gazeX, gazeY, turn, -headX, headY, smooth(.035, .25, pullback));
         stage.classList.add('cae-render--live');
       } else if (pullback < .42) {
-        (turn < .5 ? frontGaze : sideGaze)?.(-gazeX, gazeY);
-        fallbackHead ??= neckField(stage.querySelector('.cae-render__bust'),
-          768, 1024, { x: 380, y: 735 }, (_, y) => 1 - smooth(576, 744, y));
-        // The bitmap fallback displaces the whole mask, including the hair.
-        // Match its silhouette travel to the landmark-based close-up shader.
-        fallbackHead(-headX * .64, headY * .74);
+        sideGaze?.(-gazeX, gazeY);
+        // Keep the lightweight illustration anchored near its collar.
+        side.style.transform = `translateY(${headY * 1.4}px) rotate(${-headX * 1.4}deg)`;
       }
       if (pullback > .06) {
         wideGaze?.(gazeX, gazeY);
@@ -217,37 +252,48 @@
       }
       const approaching = Math.abs(gazeX - targetX) + Math.abs(gazeY - targetY)
         + Math.abs(headX - targetX) + Math.abs(headY - targetY) > .001;
-      if (approaching || (renderer && pullback < .42)) schedule();
+      if (approaching) schedule();
+      // Scrolling and pointer input wake the next display frame immediately.
+      // A resting close portrait only needs to breathe and blink.
+      else if (renderer && pullback < .42) idleTimer = setTimeout(schedule, 24);
+    }
+
+    function placeCamera() {
+      // Both shots are registered at the midpoint of the eyes. The angle is
+      // already settled when the lens starts to pull away from the face.
+      const closeX = .59961, closeY = .35010, deskX = .34011, deskY = .12879;
+      const eyeX = closeX + (deskX - closeX) * pullback;
+      const eyeY = closeY + (deskY - closeY) * pullback;
+      // The measured pupils differ in spacing and tilt between the drawings.
+      // Rotate and zoom around that same pair throughout the hand-off.
+      const headScaleRatio = 2.963, tilt = 2.78;
+      const wideScale = headScaleRatio ** (1 - pullback);
+      const camera = (x, y, scale, angle) =>
+        `translate(${eyeX * 100}%,${eyeY * 100}%) rotate(${angle}deg) scale(${scale}) translate(${-x * 100}%,${-y * 100}%)`;
+      close.style.transform = pullback === 0 ? 'none' : camera(closeX, closeY, wideScale / headScaleRatio, -tilt * pullback);
+      desk.style.transform = pullback === 1 ? 'none' : camera(deskX, deskY, wideScale, tilt * (1 - pullback));
+      const sweep = unit((pullback - 0.06) / 0.35);
+      // Bring in the room around the shoulders, then cross both lens rims at
+      // the same height. A narrow feather at eye level keeps the pupils crisp.
+      const split = 104 - 113 * sweep;
+      const softness = 1.1 + 8 * smooth(8, 28, Math.abs(split - eyeY * 100));
+      stage.style.setProperty('--cae-split', `${split}%`);
+      stage.style.setProperty('--cae-soft', `${softness}%`);
+      stage.style.setProperty('--cae-room', smooth(.06, .26, pullback));
+      stage.style.setProperty('--cae-focus-x', `${eyeX * 100}%`);
+      const edge = (1 - smooth(.55, .95, pullback)) * 9;
+      stage.style.setProperty('--cae-edge', `${edge}%`);
+      stage.dataset.shot = sweep === 0 ? 'close' : sweep === 1 ? 'desk' : 'transition';
     }
 
     function setPose(nextTurn, nextPullback, show = true) {
+      const previousPullback = pullback;
       turn = unit(nextTurn);
       visible = show;
       pullback = deskReady ? unit(nextPullback) : 0;
       targetDirty = true;
       element.dataset.studioPullback = String(nextPullback);
-      // Both shots are registered at the midpoint of the eyes. The angle is
-      // already settled when the lens starts to pull away from the face.
-      const eyeX = 0.60 + (0.340 - 0.60) * pullback;
-      const eyeY = 0.35 + (0.129 - 0.35) * pullback;
-      const wideScale = Math.pow(2.65, 1 - pullback);
-      const closeScale = wideScale / 2.65;
-      const camera = (x, y, scale) => `translate(${x * 100}%,${y * 100}%) scale(${scale})`;
-      close.style.transform = camera(eyeX - 0.60 * closeScale, eyeY - 0.35 * closeScale, closeScale);
-      desk.style.transform = camera(eyeX - 0.340 * wideScale, eyeY - 0.129 * wideScale, wideScale);
-      // The matched face anchors an iris. The desk appears at the sides
-      // first and each drawing keeps a single silhouette throughout the shot.
-      const sweep = unit((pullback - 0.06) / 0.35);
-      const irisRadius = 110 - sweep * 118;
-      stage.style.setProperty('--cae-iris', `${irisRadius}%`);
-      // Fill the area behind the cropped T-shirt before its edge is revealed.
-      stage.style.setProperty('--cae-underlay', `${irisRadius - 22 * Math.sin(Math.PI * sweep)}%`);
-      stage.style.setProperty('--cae-focus', `${eyeX * 100}% ${eyeY * 100}%`);
-      const edge = unit((0.92 - pullback) / 0.36) * 10;
-      stage.style.setProperty('--cae-edge', `${edge}%`);
-      // A device without WebGL gets the two distinct authored poses.
-      side.style.opacity = turn >= 0.5 ? '1' : '0';
-      front.style.opacity = turn >= 0.5 ? '0' : '1';
+      if (pullback !== previousPullback || !stage.dataset.shot) placeCamera();
       stage.classList.toggle('cae-render--wide', visible && pullback > 0.06);
       if (motion.matches) lastDraw = -Infinity;
       schedule();
@@ -255,8 +301,15 @@
 
     const markDeskReady = () => {
       deskReady = true;
-      wideGaze = gazePatches(stage.querySelector('.cae-render__desk-eyes'), deskImage, 1254, 0,
-        [[397,159,22,21,6,4], [456,164,12,18,3.8,3]]);
+      wideGaze = (x, y) => {
+        if ((!x && !y) || motion.matches) return;
+        const face = deskFace(desk, deskImage);
+        wideGaze = face?.look;
+        if (face) {
+          wideHead = face.draw;
+          face.look(x, y);
+        }
+      };
       setPose(turn, Number(element.dataset.studioPullback || 0), visible);
     };
     if (deskImage.complete && deskImage.naturalWidth) markDeskReady();
@@ -273,10 +326,11 @@
       lastDraw = -Infinity;
       pointer = null;
       gazeX = gazeY = headX = headY = 0;
+      wideGaze?.(0, 0);
       wideHead(0, 0);
-      fallbackHead?.(0, 0);
+      side.style.removeProperty('transform');
       stage.classList.remove('cae-render--live');
-      for (const paint of [frontGaze, sideGaze, wideGaze]) paint?.(0, 0);
+      sideGaze?.(0, 0);
       targetDirty = true;
       schedule();
     });
@@ -286,6 +340,7 @@
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       stage.classList.remove('cae-render--live');
+      schedule();
     });
     function enablePortrait() {
       initialized = true;
@@ -293,14 +348,12 @@
       try {
         renderer = mountPortrait(canvas, source, { cutout: true });
       } catch {
-        // Both authored views remain available when WebGL cannot start.
+        // The diagonal portrait shares the desk's resting angle.
       }
     }
     canvas.addEventListener('webglcontextrestored', () => { initialized = false; schedule(); });
     source.onload = () => {
       sourceReady = true;
-      frontGaze = gazePatches(front, source, 768, 0,
-        [[311,364,37,43,11,6.5], [476,359,37,43,11,6.5]]);
       sideGaze = gazePatches(side, source, 768, 768,
         [[211,368,27,40,8,6], [353,349,35,42,10,6]]);
       schedule();
