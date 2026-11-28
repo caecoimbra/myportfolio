@@ -76,19 +76,21 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
       float upper=1.-smoothstep(577.,790.,p.y);
       float shoulders=smoothstep(570.,800.,p.y)*(1.-smoothstep(930.,1024.,p.y));
       p.y+=breath*(1.8*upper+4.*shoulders);
-      float turn=pose.x*.028+pose.w*.016;
+      vec2 headGaze=${cutout ? 'vec2(0.)' : 'pose.xy'};
+      float turn=headGaze.x*.028+pose.w*.016;
       vec2 local=p-vec2(383.,676.);
       p-=upper*vec2(-turn*local.y,turn*local.x);
       float cheek=exp(-oval((p-vec2(383.,405.))/vec2(188.,266.)));
       float nose=exp(-oval((p-vec2(393.,439.))/vec2(63.,88.)));
-      p-=upper*vec2(pose.x*(4.*cheek+3.*nose),pose.w*(5.*cheek+2.*nose)+pose.y*2.*cheek);
+      p-=upper*vec2(headGaze.x*(4.*cheek+3.*nose),pose.w*(5.*cheek+2.*nose)+headGaze.y*2.*cheek);
       return p;
     }
     vec3 eye(vec2 p, vec2 c, vec2 radius, vec3 base){
       vec2 d=p-c;
       if(abs(d.x)>43.||abs(d.y)>47.) return base;
-      float zone=1.-smoothstep(.62,1.15,length(d/vec2(39.,43.)));
-      vec2 q=p-zone*vec2(6.*pose.x,3.3*pose.y);
+      vec2 eyeZone=${cutout ? 'radius*vec2(1.95,1.50)' : 'vec2(39.,43.)'};
+      float zone=1.-smoothstep(.62,1.15,length(d/eyeZone));
+      vec2 q=p-zone*${cutout ? 'vec2(11.,6.5)' : 'vec2(6.,3.3)'}*pose.xy;
       vec3 openEye=at(q);
       float blink=pose.z;
       if(blink<.001)return openEye;

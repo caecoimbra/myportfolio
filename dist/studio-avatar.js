@@ -5,6 +5,30 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const unit = value => Math.max(0, Math.min(1, value));
 
+  // Sample small patches of the original drawing inside the lens rims. The
+  // feathered edges blend into the exact same pixels at the resting position.
+  function gazePatches(layer, image, panelWidth, panelOffset, landmarks) {
+    const patches = landmarks.map(([cx, cy, rx, ry, travelX, travelY]) => {
+      const patch = document.createElement('canvas');
+      const left = cx - rx, top = cy - ry;
+      patch.width = rx * 2;
+      patch.height = ry * 2;
+      patch.className = 'cae-render__eye';
+      patch.style.left = left / panelWidth * 100 + '%';
+      patch.style.top = top / image.naturalHeight * 100 + '%';
+      patch.style.width = patch.width / panelWidth * 100 + '%';
+      patch.style.height = patch.height / image.naturalHeight * 100 + '%';
+      layer.prepend(patch);
+      return { patch, context: patch.getContext('2d'), left: left + panelOffset, top, travelX, travelY };
+    });
+    return (x, y) => {
+      for (const { patch, context, left, top, travelX, travelY } of patches) {
+        context?.drawImage(image, left - x * travelX, top - y * travelY,
+          patch.width, patch.height, 0, 0, patch.width, patch.height);
+      }
+    };
+  }
+
   function mount(element) {
     const stage = document.createElement('div');
     stage.className = 'cae-render';
@@ -15,7 +39,7 @@
         <i class="cae-render__top"></i>
         <i class="cae-render__legs"></i>
         <i class="cae-render__lights"></i>
-        <i class="cae-render__lids"></i>
+        <div class="cae-render__desk-eyes"></div><i class="cae-render__lids"></i>
       </div></div>
       <div class="cae-render__near-viewport"><div class="cae-render__close">
         <div class="cae-render__bust">
@@ -35,32 +59,77 @@
     let renderer, frame, turn = 0, pullback = 0, inView = false, visible = false;
     let sourceReady = false, initialized = false;
     let lastDraw = -Infinity, phase = 0, deskReady = false;
+    let pointer = null, targetDirty = true, targetX = 0, targetY = 0, gazeX = 0, gazeY = 0;
+    let wideGaze, frontGaze, sideGaze;
+
+    function rememberPointer(event) {
+      if (motion.matches || (event.type === 'pointermove' && event.pointerType === 'touch')) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      targetDirty = true;
+      schedule();
+    }
+    function releasePointer() {
+      pointer = null;
+      targetDirty = true;
+      schedule();
+    }
+    window.addEventListener('pointermove', rememberPointer, { passive: true });
+    window.addEventListener('pointerdown', rememberPointer, { passive: true });
+    window.addEventListener('pointerup', event => { if (event.pointerType === 'touch') releasePointer(); });
+    window.addEventListener('pointercancel', releasePointer);
+    window.addEventListener('blur', releasePointer);
+    document.addEventListener('pointerout', event => { if (!event.relatedTarget) releasePointer(); });
+
+    function updateTarget() {
+      targetDirty = false;
+      if (!pointer || motion.matches) { targetX = targetY = 0; return; }
+      const rect = stage.getBoundingClientRect();
+      const closeEyeX = .49 + .11 * turn;
+      const originX = rect.left + rect.width * (closeEyeX + (.34 - closeEyeX) * pullback);
+      const originY = rect.top + rect.height * (.35 + (.129 - .35) * pullback);
+      // The eyes reach their comfortable travel at roughly one face-width.
+      const reach = Math.max(60, rect.width * (.36 - .13 * pullback));
+      const dx = (pointer.x - originX) / reach;
+      const dy = (pointer.y - originY) / reach;
+      const distance = Math.max(1, Math.hypot(dx, dy));
+      targetX = dx / distance;
+      targetY = dy / distance;
+    }
 
     function schedule() {
-      if (!visible || !inView || document.hidden || pullback >= 0.42) return;
-      if (sourceReady && !initialized && !navigator.connection?.saveData && !motion.matches) enablePortrait();
-      if (renderer && !frame) {
-        frame = requestAnimationFrame(draw);
-      }
+      if (!visible || !inView || document.hidden || motion.matches) return;
+      if (pullback < .42 && sourceReady && !initialized && !navigator.connection?.saveData) enablePortrait();
+      if (!frame) frame = requestAnimationFrame(draw);
     }
 
     function draw(time) {
       frame = 0;
-      if (!visible || !inView || document.hidden || pullback >= 0.42) return;
-      if (time - lastDraw >= 1000 / 30 || motion.matches) {
-        phase += isFinite(lastDraw) ? Math.min(time - lastDraw, 65) / 1000 : 0;
-        lastDraw = time;
-        const gaze = motion.matches ? 0 : Math.sin(phase * 0.95) * 0.25;
-        renderer.draw(motion.matches ? 0 : phase, gaze, 0, turn);
+      if (!visible || !inView || document.hidden || motion.matches) return;
+      if (time - lastDraw < 1000 / 30) { schedule(); return; }
+      if (targetDirty) updateTarget();
+      const delta = Math.min(time - lastDraw, 65) / 1000;
+      lastDraw = time;
+      phase += delta;
+      const follow = 1 - Math.exp(-delta * 16);
+      gazeX += (targetX - gazeX) * follow;
+      gazeY += (targetY - gazeY) * follow;
+      // The close-up artwork faces the opposite way and is mirrored in CSS.
+      if (pullback < .42 && renderer) {
+        renderer.draw(phase, -gazeX, gazeY, turn);
         stage.classList.add('cae-render--live');
+      } else if (pullback < .42) {
+        (turn < .5 ? frontGaze : sideGaze)?.(-gazeX, gazeY);
       }
-      if (!motion.matches) schedule();
+      if (pullback > .06) wideGaze?.(gazeX, gazeY);
+      const approaching = Math.abs(gazeX - targetX) + Math.abs(gazeY - targetY) > .003;
+      if (approaching || (renderer && pullback < .42)) schedule();
     }
 
     function setPose(nextTurn, nextPullback, show = true) {
       turn = unit(nextTurn);
       visible = show;
       pullback = deskReady ? unit(nextPullback) : 0;
+      targetDirty = true;
       element.dataset.studioPullback = String(nextPullback);
       // Both shots are registered at the midpoint of the eyes. The angle is
       // already settled when the lens starts to pull away from the face.
@@ -91,6 +160,8 @@
 
     const markDeskReady = () => {
       deskReady = true;
+      wideGaze = gazePatches(stage.querySelector('.cae-render__desk-eyes'), deskImage, 1254, 0,
+        [[397,159,22,21,6,4], [456,164,12,18,3.8,3]]);
       setPose(turn, Number(element.dataset.studioPullback || 0), visible);
     };
     if (deskImage.complete && deskImage.naturalWidth) markDeskReady();
@@ -103,7 +174,15 @@
       schedule();
     }).observe(element);
     document.addEventListener('visibilitychange', schedule);
-    motion.addEventListener('change', () => { lastDraw = -Infinity; schedule(); });
+    motion.addEventListener('change', () => {
+      lastDraw = -Infinity;
+      pointer = null;
+      gazeX = gazeY = 0;
+      stage.classList.remove('cae-render--live');
+      for (const paint of [frontGaze, sideGaze, wideGaze]) paint?.(0, 0);
+      targetDirty = true;
+      schedule();
+    });
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
       renderer = null;
@@ -121,7 +200,14 @@
       }
     }
     canvas.addEventListener('webglcontextrestored', () => { initialized = false; schedule(); });
-    source.onload = () => { sourceReady = true; schedule(); };
+    source.onload = () => {
+      sourceReady = true;
+      frontGaze = gazePatches(front, source, 768, 0,
+        [[311,364,37,43,11,6.5], [476,359,37,43,11,6.5]]);
+      sideGaze = gazePatches(side, source, 768, 768,
+        [[211,368,27,40,8,6], [353,349,35,42,10,6]]);
+      schedule();
+    };
     source.src = '/assets/studio/retrato.webp';
     return setPose;
   }
