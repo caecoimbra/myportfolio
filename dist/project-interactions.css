@@ -1,200 +1,43 @@
-.projects__grid:not(:has(details[open])) {
-  grid-auto-rows: 1fr;
-}
+/* Each card owns its height, including its disclosure. */
+.projects__grid { align-items: start; grid-auto-rows: auto; }
 
-/* A shared track for each part lets the longest translation or technology
-   list set the height without clipping the other projects. */
-@media (min-width: 1100px) {
-  @supports (grid-template-rows: subgrid) {
-    .projects:not([data-view='wheel']) .projects__grid {
-      grid-auto-rows: auto;
-      row-gap: 0;
-    }
-    .projects:not([data-view='wheel']) .project-card,
-    .projects:not([data-view='wheel']) .project-card__content {
-      display: grid;
-      grid-template-rows: subgrid;
-    }
-    .projects:not([data-view='wheel']) .project-card { grid-row: span 7; }
-    .projects:not([data-view='wheel']) .project-card__content { grid-row: span 6; }
-    .projects:not([data-view='wheel']) .project-card__tech { margin-top: 0; }
-  }
-}
-
-/* Let all three cards size the wheel's slot, while only its selection is
-   visible and available to keyboard and pointer input. */
+/* Hidden wheel choices must never set the visible card's height. */
 .projects[data-view='wheel'] .project-card { grid-area: 1 / 1; }
-.projects[data-view='wheel'] .project-card[hidden] {
-  display: flex !important;
-  visibility: hidden;
-}
+.projects[data-view='wheel'] .project-card[hidden] { display: none !important; }
 
-.project-card--interactive {
-  --project-opening: 610ms;
-  --project-closing: 460ms;
-  --project-ease: cubic-bezier(.25, .1, .25, 1);
+.project-card__type { min-height: 3.3em; }
+.project-card__details { margin-top: 0; border-top: 0; }
+.project-card__details summary { min-height: 58px; }
+.project-card__details summary h3 { margin: 0; }
+.project-card__details summary::after { transition: transform 200ms ease; }
+.project-card__tech { margin-top: 0; min-height: 168px; }
+.project-card__content > .project-card__links {
+  min-height: 100px;
+  align-content: start;
 }
 
 .project-card--interactive:has(.project-card__details[open]) {
   border-color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
 }
-
-.project-card__reveal {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.project-card__notes {
-  --project-outline: color-mix(in srgb, var(--accent) 58%, var(--line));
-  position: relative;
-  margin-block: 4px 1px;
-  padding: 14px;
-  border-radius: 5px;
-  background: var(--surface-raised);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 76%), var(--surface-raised);
-}
-
-.project-card__notes::before,
-.project-card__notes::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-.project-card__notes::before {
-  border-block: 1px solid var(--project-outline);
-}
-
-.project-card__notes::after {
-  border-inline: 1px solid var(--project-outline);
-}
-
-.project-card__notes > p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* On desktop the mouse opens the panel. Its summary stays in the tab order. */
-@media (hover: hover) and (pointer: fine) {
-  @media not (any-pointer: coarse) {
-    .project-card--interactive .project-card__details {
-      margin: 0;
-      border: 0;
-    }
-
-    .project-card--interactive .project-card__details summary {
-      display: grid;
-      min-height: 0;
-      grid-template-rows: 0fr;
-      align-items: stretch;
-      gap: 0;
-      font-size: .85rem;
-      line-height: 2.45;
-      letter-spacing: .035em;
-    }
-
-    .project-card--interactive .project-card__details summary > span {
-      min-height: 0;
-      overflow: hidden;
-    }
-
-    .project-card--interactive .project-card__details[open] summary,
-    .project-card--interactive .project-card__details summary:focus-visible {
-      grid-template-rows: 1fr;
-    }
-
-    .project-card--interactive .project-card__details summary::after {
-      display: none;
-    }
-  }
-}
+.project-card__reveal { min-height: 0; overflow: hidden; }
+.project-card__notes { padding-top: 12px; }
+.project-card__notes > p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .project-card--interactive {
-    transition: border-color 320ms ease;
-  }
-
-  .project-card--interactive .project-card__visual img {
-    transition: transform var(--project-opening) var(--project-ease);
-  }
-
+  .project-card--interactive { transition: border-color 240ms ease; }
+  .project-card--interactive .project-card__visual img { transition: transform 420ms ease; }
   .project-card--interactive:has(.project-card__details[open]) .project-card__visual img {
-    transform: scale(1.028);
+    transform: scale(1.025);
   }
-
-  .project-card--interactive .project-card__details summary {
-    transition: grid-template-rows var(--project-closing) var(--project-ease);
-  }
-
-  .project-card--interactive .project-card__details[open] summary {
-    transition-duration: var(--project-opening);
-  }
-
-  .project-card--interactive .project-card__details summary:focus-visible {
-    transition: none;
-  }
-
-  /* Keep the native disclosure laid out while its grid track closes. */
   @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
     .project-card--interactive .project-card__details::details-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition:
-        grid-template-rows var(--project-closing) var(--project-ease),
-        content-visibility var(--project-closing) allow-discrete;
+      transition: grid-template-rows 320ms ease, content-visibility 320ms allow-discrete;
     }
-
     .project-card--interactive .project-card__details[open]::details-content {
       grid-template-rows: 1fr;
-      transition-duration: var(--project-opening);
     }
-
-    .project-card__notes::before {
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 250ms ease-in-out 70ms;
-    }
-
-    .project-card__notes::after {
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 240ms ease-in-out;
-    }
-
-    .project-card__notes > * {
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 160ms ease, transform 220ms ease;
-    }
-
-    .project-card__details[open] .project-card__notes::before {
-      transform: scaleX(1);
-      transition-duration: 370ms;
-      transition-delay: 0ms;
-    }
-
-    .project-card__details[open] .project-card__notes::after {
-      transform: scaleY(1);
-      transition-duration: 340ms;
-      transition-delay: 105ms;
-    }
-
-    .project-card__details[open] .project-card__notes > * {
-      opacity: 1;
-      transform: translateY(0);
-      transition-duration: 310ms;
-      transition-delay: 150ms;
-    }
-
-    .project-card--interactive .project-card__details[open]:has(.project-card__notes :focus-visible)::details-content,
-    .project-card__notes:has(:focus-visible) > * {
-      transition: none;
-    }
+    .project-card__details:has(:focus-visible)::details-content { transition: none; }
   }
 }
-
