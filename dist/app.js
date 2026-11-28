@@ -2,13 +2,11 @@
 const translations = {
   pt: {
     skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
-    themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Grafite, marfim e calor', themeMist: 'Neblina', themeMistNote: 'Papel, azul e terracota', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
-    heroEyebrow: 'DESENVOLVIMENTO DE SOFTWARE · BRASIL', heroPosition: 'Desenvolvimento de software.<br>Atenção às pessoas e aos problemas que precisam ser resolvidos.',
-    heroDescription: 'Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje, levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito.',
-    heroProjects: 'Ver projetos', heroJourney: 'Conheça minha trajetória', heroNote: 'Da ideia às pessoas que vão usá-la.',
-    coinHint: 'Passe o mouse, clique, toque ou arraste para girar.', coinPhotoEyebrow: 'OUTRO LADO', coinPhotoTitle: 'Foto em breve', coinPhotoNote: 'ESPAÇO RESERVADO',
+    themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Carvão, cobre e marfim', themeMist: 'Neblina', themeMistNote: 'Azul-petróleo e prata', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
+    heroDescription: 'Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito, além de automações sob a ótica de um <strong>Software Engineer</strong> com atuação <strong>Full Stack</strong>.',
+    focusSoftware: 'Sites e aplicações', focusSeo: 'SEO e presença digital', focusChat: 'Automação com chatbots', focusAds: 'Campanhas em tráfego pago', scrollCue: 'Role para explorar',
+    heroProjects: 'Ver projetos', heroJourney: 'Conheça minha trajetória',
     coinRimLabel: 'DESENVOLVIMENTO DE SOFTWARE',
-    coinShowPhoto: 'Virar moeda para ver o espaço da foto', coinShowArt: 'Virar moeda para ver a arte', coinStatusArt: 'Frente da moeda: arte do portfólio.', coinStatusPhoto: 'Verso da moeda: espaço reservado para foto.', coinPause: 'Pausar flutuação', coinResume: 'Retomar flutuação',
     perspectiveEyebrow: 'A MINHA BAGAGEM?', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
     perspectiveDescription: 'Quando uma informação é difícil de encontrar ou uma tarefa tem etapas confusas, quem usa e quem presta o serviço sentem a diferença. Minha experiência com atendimento e equipes me ajuda a olhar para esses obstáculos e buscar caminhos mais claros.',
     downloadCv: 'Baixar currículo',
@@ -41,13 +39,11 @@ const translations = {
   },
   en: {
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
-    themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Graphite, ivory and warmth', themeMist: 'Mist', themeMistNote: 'Paper, blue and terracotta', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
-    heroEyebrow: 'SOFTWARE DEVELOPMENT · BRAZIL', heroPosition: 'Software development.<br>Attention to people and the problems that need solving.',
-    heroDescription: 'My background includes interfaces, customer service, training and operational leadership. Together, these experiences taught me to consider the needs of people using a service and the context of those providing it. Today, I bring that perspective to thinking through and developing digital solutions with clarity and purpose.',
-    heroProjects: 'View projects', heroJourney: 'Explore my background', heroNote: 'From an idea to the people who will use it.',
-    coinHint: 'Hover, click, tap or drag to turn.', coinPhotoEyebrow: 'OTHER SIDE', coinPhotoTitle: 'Photo coming soon', coinPhotoNote: 'SPACE RESERVED',
+    themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Charcoal, copper and ivory', themeMist: 'Mist', themeMistNote: 'Deep teal and silver', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
+    heroDescription: 'My path has taken me through interfaces, customer service, training and operations leadership. That mix taught me to look at what people need from a service and what it takes to provide it. Today I bring that perspective to the digital solutions and automations I build as a <strong>Software Engineer</strong> working across the <strong>Full Stack</strong>.',
+    focusSoftware: 'Websites and applications', focusSeo: 'SEO and digital presence', focusChat: 'Chatbot automation', focusAds: 'Paid traffic campaigns', scrollCue: 'Scroll to explore',
+    heroProjects: 'View projects', heroJourney: 'Explore my background',
     coinRimLabel: 'SOFTWARE DEVELOPMENT',
-    coinShowPhoto: 'Turn the coin to see the photo space', coinShowArt: 'Turn the coin to see the artwork', coinStatusArt: 'Front of the coin: portfolio artwork.', coinStatusPhoto: 'Back of the coin: space reserved for a photo.', coinPause: 'Pause floating', coinResume: 'Resume floating',
     perspectiveEyebrow: 'MY BACKGROUND?', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
     perspectiveDescription: 'When information is hard to find or a task has confusing steps, both the people using a service and those providing it feel the difference. My experience in customer service and with teams helps me look at these obstacles and find clearer paths.',
     downloadCv: 'Download résumé (PT)',
@@ -85,12 +81,7 @@ const appearanceButton = document.querySelector('#appearance-toggle');
 const appearancePanel = document.querySelector('#appearance-panel');
 const menuButton = document.querySelector('#menu-toggle');
 const navigation = document.querySelector('#navegacao');
-const heroCoin = document.querySelector('#hero-coin');
-const coinStatus = document.querySelector('#coin-status');
-const coinMotion = document.querySelector('#coin-motion');
 const emailAddress = document.querySelector('.contact__email > a').textContent.trim();
-const coinTurnDuration = 1600;
-heroCoin.style.setProperty('--coin-turn-duration', `${coinTurnDuration}ms`);
 let language = readPreference('cc-language', 'pt');
 if (!Object.hasOwn(translations, language)) language = 'pt';
 
@@ -131,9 +122,6 @@ function setLanguage(nextLanguage) {
   document.querySelector('#copy-email').setAttribute('aria-label', copy.copyLabel);
   document.querySelector('#copy-email').title = copy.copyLabel;
   document.querySelector('.contact__arrow').setAttribute('aria-label', copy.emailLabel);
-  heroCoin.setAttribute('aria-label', heroCoin.dataset.face === 'art' ? copy.coinShowPhoto : copy.coinShowArt);
-  updateCoinMotionControl();
-  if (coinStatus.textContent) coinStatus.textContent = heroCoin.dataset.face === 'art' ? copy.coinStatusArt : copy.coinStatusPhoto;
   document.querySelector('#copy-feedback').textContent = '';
   savePreference('cc-language', language);
   document.dispatchEvent(new Event('portfolio:languagechange'));
@@ -143,7 +131,7 @@ function setTheme(theme) {
   if (!['cobre', 'neblina', 'iris'].includes(theme)) return;
   root.dataset.theme = theme;
   document.querySelector(`input[name="theme"][value="${theme}"]`).checked = true;
-  document.querySelector('meta[name="theme-color"]').content = { cobre: '#171b1b', neblina: '#f5f2e9', iris: '#141725' }[theme];
+  document.querySelector('meta[name="theme-color"]').content = { cobre: '#100f11', neblina: '#0b1419', iris: '#100e1b' }[theme];
   savePreference('cc-theme', theme);
 }
 
@@ -158,193 +146,6 @@ function closeNavigation() {
   menuButton.setAttribute('aria-expanded', 'false');
   menuButton.setAttribute('aria-label', translations[language].menuOpen);
 }
-
-let coinVisited = false;
-let coinPointer = null;
-let suppressCoinClick = false;
-let coinRotation = 0;
-let coinSpinning = false;
-let coinScrollReady = false;
-let coinWheelBlocked = false;
-let coinWheelTimer;
-let coinTouchStart = null;
-let coinTouchBlocked = false;
-let coinScrollKey = null;
-let coinKeyTimer;
-
-function coinIsVisible() {
-  const rect = heroCoin.getBoundingClientRect();
-  return rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
-}
-
-function turnCoin() {
-  if (coinSpinning) return;
-  coinVisited = true;
-  releaseCoinScrollListeners();
-  const showingPhoto = heroCoin.dataset.face === 'art';
-  heroCoin.dataset.face = showingPhoto ? 'photo' : 'art';
-  coinRotation += 900;
-  heroCoin.style.setProperty('--coin-rotation', `${coinRotation}deg`);
-  const copy = translations[language];
-  heroCoin.setAttribute('aria-label', showingPhoto ? copy.coinShowArt : copy.coinShowPhoto);
-  coinStatus.textContent = showingPhoto ? copy.coinStatusPhoto : copy.coinStatusArt;
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    coinSpinning = true;
-    setTimeout(() => { coinSpinning = false; }, coinTurnDuration);
-  }
-}
-
-function canTriggerCoinFromScroll(event) {
-  if (coinVisited || event.defaultPrevented || !event.cancelable || !coinIsVisible()) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-  return !event.target.closest?.('input, select, textarea, [contenteditable="true"]');
-}
-
-function releaseCoinScrollListeners() {
-  if (!coinVisited || coinWheelBlocked || coinTouchBlocked || coinScrollKey) return;
-  window.removeEventListener('wheel', handleCoinWheel);
-  window.removeEventListener('touchstart', handleCoinTouchStart);
-  window.removeEventListener('touchmove', handleCoinTouchMove);
-  window.removeEventListener('touchend', handleCoinTouchEnd);
-  window.removeEventListener('touchcancel', handleCoinTouchEnd);
-  window.removeEventListener('keydown', handleCoinScrollKeyDown);
-  window.removeEventListener('keyup', handleCoinScrollKeyUp);
-}
-
-function finishCoinWheelGesture() {
-  coinWheelBlocked = false;
-  releaseCoinScrollListeners();
-}
-
-function handleCoinWheel(event) {
-  if (event.ctrlKey || event.deltaY <= 0 || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
-  if (!coinWheelBlocked) {
-    if (!canTriggerCoinFromScroll(event)) return;
-    coinWheelBlocked = true;
-    event.preventDefault();
-    turnCoin();
-  } else if (event.cancelable) {
-    event.preventDefault();
-  }
-  clearTimeout(coinWheelTimer);
-  coinWheelTimer = setTimeout(finishCoinWheelGesture, 180);
-}
-
-function handleCoinTouchStart(event) {
-  coinTouchStart = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null;
-}
-
-function handleCoinTouchMove(event) {
-  if (event.touches.length !== 1) {
-    coinTouchStart = null;
-    coinTouchBlocked = false;
-    releaseCoinScrollListeners();
-    return;
-  }
-  if (coinTouchBlocked) {
-    if (event.cancelable) event.preventDefault();
-    return;
-  }
-  if (!coinTouchStart) return;
-  const dx = event.touches[0].clientX - coinTouchStart.x;
-  const dy = coinTouchStart.y - event.touches[0].clientY;
-  if (dy <= 0 || dy <= Math.abs(dx) || !canTriggerCoinFromScroll(event)) return;
-  coinTouchBlocked = true;
-  event.preventDefault();
-  turnCoin();
-}
-
-function handleCoinTouchEnd(event) {
-  if (event.touches.length) return;
-  coinTouchStart = null;
-  coinTouchBlocked = false;
-  releaseCoinScrollListeners();
-}
-
-function handleCoinScrollKeyDown(event) {
-  if (coinScrollKey === event.key) {
-    if (event.cancelable) event.preventDefault();
-    return;
-  }
-  const isScrollKey = ['ArrowDown', 'PageDown', 'End', ' '].includes(event.key);
-  if (!isScrollKey || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target !== document.body && event.target !== document.documentElement) return;
-  if (!canTriggerCoinFromScroll(event)) return;
-  coinScrollKey = event.key;
-  event.preventDefault();
-  turnCoin();
-  coinKeyTimer = setTimeout(() => {
-    coinScrollKey = null;
-    releaseCoinScrollListeners();
-  }, coinTurnDuration);
-}
-
-function handleCoinScrollKeyUp(event) {
-  if (event.key !== coinScrollKey) return;
-  clearTimeout(coinKeyTimer);
-  coinScrollKey = null;
-  releaseCoinScrollListeners();
-}
-
-window.addEventListener('wheel', handleCoinWheel, { passive: false });
-window.addEventListener('touchstart', handleCoinTouchStart, { passive: true });
-window.addEventListener('touchmove', handleCoinTouchMove, { passive: false });
-window.addEventListener('touchend', handleCoinTouchEnd);
-window.addEventListener('touchcancel', handleCoinTouchEnd);
-window.addEventListener('keydown', handleCoinScrollKeyDown);
-window.addEventListener('keyup', handleCoinScrollKeyUp);
-
-heroCoin.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  turnCoin();
-});
-
-heroCoin.addEventListener('click', event => {
-  if (suppressCoinClick) { event.preventDefault(); return; }
-  turnCoin();
-});
-
-heroCoin.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  coinPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  heroCoin.setPointerCapture(event.pointerId);
-});
-
-heroCoin.addEventListener('pointerup', event => {
-  if (!coinPointer || coinPointer.id !== event.pointerId) return;
-  const dx = event.clientX - coinPointer.x;
-  const dy = event.clientY - coinPointer.y;
-  coinPointer = null;
-  if (Math.abs(dx) < 35 || Math.abs(dx) <= Math.abs(dy)) return;
-  turnCoin();
-  suppressCoinClick = true;
-  setTimeout(() => { suppressCoinClick = false; }, 0);
-});
-heroCoin.addEventListener('pointercancel', () => { coinPointer = null; });
-
-function updateCoinMotionControl() {
-  const paused = heroCoin.dataset.motion === 'paused';
-  const label = paused ? translations[language].coinResume : translations[language].coinPause;
-  coinMotion.textContent = paused ? '▶' : 'Ⅱ';
-  coinMotion.setAttribute('aria-label', label);
-  coinMotion.title = label;
-}
-
-coinMotion.addEventListener('click', () => {
-  coinVisited = true;
-  releaseCoinScrollListeners();
-  const paused = heroCoin.dataset.motion !== 'paused';
-  heroCoin.dataset.motion = paused ? 'paused' : 'running';
-  updateCoinMotionControl();
-});
-
-if (document.readyState === 'complete') coinScrollReady = true;
-else window.addEventListener('load', () => { coinScrollReady = true; }, { once: true });
-window.addEventListener('scroll', () => {
-  if (!coinScrollReady || coinVisited || !coinIsVisible()) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  turnCoin();
-}, { passive: true });
 
 document.querySelectorAll('[data-language]').forEach(button => {
   button.addEventListener('click', () => setLanguage(button.dataset.language));

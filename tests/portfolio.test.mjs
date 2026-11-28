@@ -55,9 +55,6 @@ class Element {
 }
 
 function createPage({ reduced = false, storage = {}, clipboard } = {}) {
-  let now = 0;
-  let timerId = 0;
-  const timers = new Map();
   const root = new Element({ theme: 'cobre' });
   const appearance = new Element();
   const appearancePanel = new Element();
@@ -65,10 +62,6 @@ function createPage({ reduced = false, storage = {}, clipboard } = {}) {
   const menu = new Element();
   const navigation = new Element();
   const brand = new Element();
-  const coin = new Element({ face: 'art' });
-  coin.getBoundingClientRect = () => ({ top: 10, bottom: 310, left: 10, right: 310 });
-  const coinStatus = new Element();
-  const coinMotion = new Element();
   const switcher = new Element();
   const feedback = new Element();
   const copy = new Element();
@@ -100,8 +93,8 @@ function createPage({ reduced = false, storage = {}, clipboard } = {}) {
   const translated = [...html.matchAll(/data-i18n="([\w]+)"/g)].map(match => new Element({ i18n: match[1] }));
   const selectors = {
     '#appearance-toggle': appearance, '#appearance-panel': appearancePanel,
-    '#menu-toggle': menu, '#navegacao': navigation, '#hero-coin': coin,
-    '#coin-status': coinStatus, '#coin-motion': coinMotion, '.brand': brand,
+    '#menu-toggle': menu, '#navegacao': navigation,
+    '.brand': brand,
     '#copy-email': copy, '.contact__email > a': email, '.contact__arrow': contactArrow, '#copy-feedback': feedback,
     '.language-switch': switcher, '#year': year,
     'meta[name="description"]': new Element(), 'meta[name="theme-color"]': themeColor,
@@ -128,22 +121,10 @@ function createPage({ reduced = false, storage = {}, clipboard } = {}) {
   };
   const context = {
     document, window, localStorage, navigator: { clipboard }, Event: class { constructor(type) { this.type = type; } },
-    setTimeout(callback, duration) { const id = ++timerId; timers.set(id, { callback, at: now + duration }); return id; },
-    clearTimeout(id) { timers.delete(id); },
+    setTimeout, clearTimeout,
   };
   vm.runInNewContext(app, context, { filename: 'app.js' });
-  function advance(duration) {
-    const target = now + duration;
-    while (true) {
-      const next = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
-      if (!next || next[1].at > target) break;
-      now = next[1].at;
-      timers.delete(next[0]);
-      next[1].callback();
-    }
-    now = target;
-  }
-  return { document, window, root, coin, coinStatus, coinMotion, appearance, appearancePanel, menu, navigation, navigationLinks, timeline, buttons, switcher, themeInputs, themeColor, translated, copy, feedback, storage, advance };
+  return { document, window, root, appearance, appearancePanel, menu, navigation, navigationLinks, timeline, buttons, switcher, themeInputs, themeColor, translated, copy, feedback, storage };
 }
 
 test('all visible translations exist in both languages', () => {
@@ -182,7 +163,7 @@ test('theme selection updates the page and is restored on the next visit', () =>
   const page = createPage();
   page.themeInputs[1].dispatch('change');
   assert.equal(page.root.dataset.theme, 'neblina');
-  assert.equal(page.themeColor.content, '#f5f2e9');
+  assert.equal(page.themeColor.content, '#0b1419');
   assert.equal(page.storage['cc-theme'], 'neblina');
   assert.equal(createPage({ storage: page.storage }).root.dataset.theme, 'neblina');
 });
@@ -197,48 +178,6 @@ test('mobile menu and appearance panel open, close, and respond to Escape', () =
   page.document.dispatch('keydown', { key: 'Escape' });
   assert.equal(page.appearancePanel.hidden, true);
   assert.equal(page.appearance.focused, true);
-});
-
-test('coin responds to the first wheel gesture, then allows normal scrolling', () => {
-  const page = createPage();
-  const wheel = () => page.window.dispatch('wheel', { target: page.document.body, deltaY: 80, deltaX: 0 });
-  assert.equal(wheel().defaultPrevented, true);
-  assert.equal(page.coin.dataset.face, 'photo');
-  assert.equal(wheel().defaultPrevented, true);
-  page.advance(180);
-  assert.equal(wheel().defaultPrevented, false);
-});
-
-test('reduced motion leaves scroll alone and permits a manual coin turn', () => {
-  const page = createPage({ reduced: true });
-  assert.equal(page.window.dispatch('wheel', { target: page.document.body, deltaY: 80, deltaX: 0 }).defaultPrevented, false);
-  page.coin.dispatch('click');
-  assert.equal(page.coin.dataset.face, 'photo');
-  page.coin.dispatch('click');
-  assert.equal(page.coin.dataset.face, 'art');
-});
-
-test('coin touch gesture turns once and the following swipe can scroll', () => {
-  const page = createPage();
-  const touch = (x, y) => [{ clientX: x, clientY: y }];
-  page.window.dispatch('touchstart', { touches: touch(10, 100) });
-  assert.equal(page.window.dispatch('touchmove', { touches: touch(10, 60) }).defaultPrevented, true);
-  assert.equal(page.coin.dataset.face, 'photo');
-  page.window.dispatch('touchend', { touches: [] });
-  page.window.dispatch('touchstart', { touches: touch(10, 100) });
-  assert.equal(page.window.dispatch('touchmove', { touches: touch(10, 60) }).defaultPrevented, false);
-});
-
-test('coin respects keyboard scrolling and prior pointer interaction', () => {
-  const page = createPage();
-  const key = () => page.window.dispatch('keydown', { target: page.document.body, key: 'PageDown' });
-  assert.equal(key().defaultPrevented, true);
-  assert.equal(key().defaultPrevented, true);
-  page.window.dispatch('keyup', { key: 'PageDown' });
-  assert.equal(key().defaultPrevented, false);
-  const hovered = createPage();
-  hovered.coin.dispatch('pointerenter', { pointerType: 'mouse' });
-  assert.equal(hovered.window.dispatch('wheel', { target: hovered.document.body, deltaY: 80, deltaX: 0 }).defaultPrevented, false);
 });
 
 test('language switch can change language by dragging in either direction', () => {
@@ -271,4 +210,100 @@ test('copy feedback handles both clipboard success and fallback', async () => {
   const fallback = createPage();
   fallback.copy.dispatch('click');
   assert.equal(fallback.feedback.textContent, 'Copie: contato@example.com');
+});
+
+
+function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
+  const document = new Element(), window = new Element();
+  const hero = new Element(), header = new Element(), preference = new Element();
+  const selectors = ['.genesis__viewport', '.genesis__narrative', '.genesis__guide', '.coin', 'canvas', 'time', '[data-greeting]', 'h1'];
+  const elements = Object.fromEntries(selectors.map(key => [key, new Element()]));
+  const heading = elements.h1;
+  heading.firstElementChild = new Element();
+  heading.lastElementChild = new Element();
+  for (const node of [heading.firstElementChild, heading.lastElementChild, elements['[data-greeting]']]) {
+    node.replaceChildren = (...children) => { node.children = children; };
+  }
+  for (const node of [elements['.coin'], elements.canvas]) {
+    node.style.removeProperty = key => { delete node.style[key]; };
+  }
+  document.createElement = () => Object.assign(new Element(), { append() {} });
+  document.documentElement = { lang: 'pt-BR' };
+  document.querySelector = key => key === '.header' ? header : hero;
+  hero.querySelector = key => elements[key];
+  hero.getBoundingClientRect = () => ({ top: 80 - window.scrollY });
+  header.getBoundingClientRect = () => ({ height: 80 });
+  elements['.genesis__viewport'].offsetHeight = 620;
+  preference.matches = reducedMotion;
+  window.scrollY = 0;
+  let animation;
+  const fixed = new Date(2026, 10, 28, hour, 0);
+  const context = {
+    document, window, innerHeight: 800, innerWidth: 1280, scrollY: 0,
+    navigator: { connection: { saveData: true } },
+    matchMedia: query => query.includes('reduced-motion') ? preference : { matches: true },
+    Date: class extends Date { constructor() { super(fixed.getTime()); } },
+    requestAnimationFrame(callback) { animation = callback; return 1; },
+    IntersectionObserver: class {
+      constructor(callback) { this.callback = callback; }
+      observe() { this.callback([{ isIntersecting: true }]); }
+    },
+    ResizeObserver: class { observe() {} },
+  };
+  const source = fs.readFileSync(path.join(project, 'dist/genesis.js'), 'utf8');
+  vm.runInNewContext(source, context, { filename: 'genesis.js' });
+  function scroll(fraction) {
+    context.scrollY = window.scrollY = parseFloat(hero.style['--travel']) * fraction;
+    window.dispatch('scroll');
+    animation();
+  }
+  return { document, window, hero, preference, elements, scroll };
+}
+
+test('scroll moves the coin proportionally, reverses and preserves native input', () => {
+  const page = openGenesis();
+  const coin = page.elements['.coin'];
+  page.scroll(.08);
+  const first = parseFloat(coin.style['--coin-angle']);
+  page.scroll(.19);
+  assert.ok(parseFloat(coin.style['--coin-angle']) > first && parseFloat(coin.style['--coin-angle']) < 180);
+  page.scroll(.08);
+  assert.equal(parseFloat(coin.style['--coin-angle']), first);
+  assert.equal(page.window.dispatch('wheel', { deltaY: 80 }).defaultPrevented, false);
+  assert.equal(page.window.dispatch('touchmove').defaultPrevented, false);
+  assert.equal(page.window.dispatch('keydown', { key: 'PageDown' }).defaultPrevented, false);
+});
+
+test('a data-saving visitor sees the original portrait and introduction through the last step', () => {
+  const page = openGenesis();
+  page.scroll(1);
+  assert.equal(page.elements['.coin'].style['--coin-angle'], '180deg');
+  assert.equal(Number(page.elements['.coin'].style['--portrait-opacity']), 1);
+  assert.equal(Number(page.elements.canvas.style['--avatar-opacity']), 0);
+  assert.equal(Number(page.elements['.genesis__narrative'].style['--intro-opacity']), 1);
+  assert.match(html, /class="coin-photo" src="\/assets\/caetano-portrait.webp"/);
+  assert.ok(fs.statSync(path.join(project, 'dist/assets/caetano-portrait.webp')).size > 0);
+});
+
+test('reduced motion defaults to a static portrait and preserves manual activation', () => {
+  const page = openGenesis({ reducedMotion: true });
+  assert.equal(page.hero.dataset.play, 'static');
+  assert.equal(page.elements['.genesis__guide'].hidden, true);
+  const coin = page.elements['.coin'];
+  assert.equal(coin.style['--coin-angle'], '180deg');
+  coin.dispatch('click');
+  assert.equal(coin.style['--coin-angle'], '0deg');
+  coin.dispatch('click');
+  assert.equal(coin.style['--coin-angle'], '180deg');
+});
+
+test('the greeting follows the visitor’s local hour and selected language', () => {
+  for (const [hour, pt, en] of [[3,'Boa noite','Good evening'],[9,'Bom dia','Good morning'],[14,'Boa tarde','Good afternoon'],[20,'Boa noite','Good evening']]) {
+    const page = openGenesis({ reducedMotion: true, hour });
+    const greeting = page.elements['[data-greeting]'];
+    assert.ok(greeting.textContent.startsWith(pt));
+    page.document.documentElement.lang = 'en';
+    page.document.dispatch('portfolio:languagechange');
+    assert.ok(greeting.textContent.startsWith(en));
+  }
 });
