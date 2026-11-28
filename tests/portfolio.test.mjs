@@ -146,7 +146,7 @@ test('language controls update both switches, content, metadata and stored prefe
   assert.equal(page.switcher.dataset.active, 'en');
   assert.match(page.document.title, /Software development/);
   assert.match(page.translated.find(element => element.dataset.i18n === 'projectsTitle').innerHTML, /Projects/);
-  assert.equal(page.translated.find(element => element.dataset.i18n === 'aboutArtCaption').innerHTML, 'OUTSIDE THE EDITOR');
+  assert.equal(page.translated.find(element => element.dataset.i18n === 'studioMore').innerHTML, 'About me');
   assert.equal(page.storage['cc-language'], 'en');
   page.buttons[2].dispatch('click');
   assert.equal(page.root.lang, 'pt-BR');
@@ -213,11 +213,16 @@ test('copy feedback handles both clipboard success and fallback', async () => {
 });
 
 
-function openGenesis({ reducedMotion = false, hour = 9, avatar } = {}) {
+function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
   const document = new Element(), window = new Element();
   const hero = new Element(), header = new Element(), preference = new Element();
-  const selectors = ['.genesis__viewport', '.genesis__narrative', '.genesis__guide', '.coin', 'canvas', 'time', '[data-greeting]', 'h1'];
+  const selectors = ['.genesis__viewport', '.studio-shot', '.genesis__shell', '.studio-chapter__shell', '.studio-bio', '.genesis__services', '.genesis__actions', '.genesis__stage', '.genesis__guide', '.coin', 'canvas', 'time', '[data-greeting]', 'h1'];
   const elements = Object.fromEntries(selectors.map(key => [key, new Element()]));
+  const poses = [];
+  elements['.studio-shot'].querySelector = () => new Element();
+  elements['.genesis__shell'].append = () => {};
+  elements['.studio-chapter__shell'].prepend = () => {};
+  window.setStudioAvatarPose = (_, turn, pullback) => poses.push({ turn, pullback });
   const heading = elements.h1;
   heading.firstElementChild = new Element();
   heading.lastElementChild = new Element();
@@ -240,8 +245,8 @@ function openGenesis({ reducedMotion = false, hour = 9, avatar } = {}) {
   const fixed = new Date(2026, 10, 28, hour, 0);
   const context = {
     document, window, innerHeight: 800, innerWidth: 1280, scrollY: 0,
-    navigator: { connection: { saveData: !avatar } },
-    matchMedia: query => query.includes('reduced-motion') ? preference : { matches: true },
+    navigator: {},
+    matchMedia: query => query.includes('reduced-motion') ? preference : { matches: false, addEventListener() {} },
     Date: class extends Date { constructor() { super(fixed.getTime()); } },
     requestAnimationFrame(callback) { animation = callback; return 1; },
     IntersectionObserver: class {
@@ -252,17 +257,13 @@ function openGenesis({ reducedMotion = false, hour = 9, avatar } = {}) {
   };
   const source = fs.readFileSync(path.join(project, 'dist/genesis.js'), 'utf8');
   vm.runInNewContext(source, context, { filename: 'genesis.js' });
-  if (avatar) {
-    context.testAvatar = avatar;
-    vm.runInNewContext("scene = testAvatar; canvas.dataset.avatarState = 'ready';", context);
-  }
   window.scrollTo = ({ top }) => { context.scrollY = window.scrollY = top; };
   function scroll(fraction, now = 0) {
     context.scrollY = window.scrollY = parseFloat(hero.style['--travel']) * fraction;
     window.dispatch('scroll');
     animation(now);
   }
-  return { document, window, hero, preference, elements, scroll, tick: now => animation(now) };
+  return { document, window, hero, preference, elements, poses, scroll, tick: now => animation(now) };
 }
 
 test('scroll moves the coin proportionally, reverses and preserves native input', () => {
@@ -270,7 +271,7 @@ test('scroll moves the coin proportionally, reverses and preserves native input'
   const coin = page.elements['.coin'];
   page.scroll(.08);
   const first = parseFloat(coin.style['--coin-angle']);
-  page.scroll(.19);
+  page.scroll(.12);
   assert.ok(parseFloat(coin.style['--coin-angle']) > first && parseFloat(coin.style['--coin-angle']) < 180);
   page.scroll(.08);
   assert.equal(parseFloat(coin.style['--coin-angle']), first);
@@ -279,39 +280,20 @@ test('scroll moves the coin proportionally, reverses and preserves native input'
   assert.equal(page.window.dispatch('keydown', { key: 'PageDown' }).defaultPrevented, false);
 });
 
-test('a data-saving visitor sees the original portrait and introduction through the last step', () => {
+test('scroll turns the close portrait, holds the diagonal for reading, then reveals the desk', () => {
   const page = openGenesis();
+  page.scroll(.4);
+  assert.ok(page.poses.at(-1).turn > 0 && page.poses.at(-1).turn < 1);
+  assert.equal(page.poses.at(-1).pullback, 0);
+  page.scroll(.57);
+  assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
+  assert.equal(page.elements['.genesis__actions'].inert, false);
   page.scroll(1);
-  assert.equal(page.elements['.coin'].style['--coin-angle'], '180deg');
-  assert.equal(Number(page.elements['.coin'].style['--portrait-opacity']), 1);
-  assert.equal(Number(page.elements.canvas.style['--avatar-opacity']), 0);
-  assert.equal(Number(page.elements['.genesis__narrative'].style['--intro-opacity']), 1);
-  assert.match(html, /class="coin-photo" src="\/assets\/caetano-portrait.webp"/);
-  assert.ok(fs.statSync(path.join(project, 'dist/assets/caetano-portrait.webp')).size > 0);
+  assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 1 });
+  assert.equal(page.elements['.genesis__actions'].inert, true);
+  page.scroll(.57);
+  assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
 });
-
-test('the face is fully visible before the clip moves, and a visitor can interrupt and reverse the greeting', () => {
-  let pose;
-  const avatar = { duration: 6, update(time) { pose = time; } };
-  const page = openGenesis({ avatar });
-  page.scroll(.611, 100);
-  assert.equal(Number(page.elements.canvas.style['--avatar-opacity']), 1);
-  assert.equal(pose, 0);
-
-  const coin = page.elements['.coin'];
-  coin.dispatch('click');
-  page.tick(120);
-  page.tick(3143);
-  assert.ok(pose > .49 && pose < .51);
-  assert.equal(coin.getAttribute('aria-label'), 'Pausar a animação');
-  const middle = page.window.scrollY;
-  assert.equal(page.window.dispatch('wheel', { deltaY: -20 }).defaultPrevented, false);
-  page.tick(4200);
-  assert.equal(page.window.scrollY, middle);
-  page.scroll(.611, 4250);
-  assert.equal(pose, 0);
-});
-
 test('reduced motion defaults to a static portrait and preserves manual activation', () => {
   const page = openGenesis({ reducedMotion: true });
   assert.equal(page.hero.dataset.play, 'static');

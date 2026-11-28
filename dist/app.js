@@ -1,7 +1,7 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
-    skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', navAbout: 'Sobre', navContact: 'Contato',
+    skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', studioNav: 'Estúdio', studioMore: 'Saiba mais', studioDescription: 'Caê surge da moeda, vira o rosto e aparece sentado ao computador.', navContact: 'Contato',
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Carvão, cobre e marfim', themeMist: 'Neblina', themeMistNote: 'Azul-petróleo e prata', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
     heroDescription: 'Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito, além de automações sob a ótica de um <strong>Software Engineer</strong> com atuação <strong>Full Stack</strong>.',
     focusSoftware: 'Sites e aplicações', focusSeo: 'SEO e presença digital', focusChat: 'Automação com chatbots', focusAds: 'Campanhas em tráfego pago', scrollCue: 'Role para explorar',
@@ -32,13 +32,11 @@ const translations = {
     cxTitle: 'Pessoas e operações', cxDescription: 'Na Concilig, comecei atendendo clientes, depois passei a criar e conduzir treinamentos e cheguei à supervisão de equipes. Entre escutas, feedbacks e acompanhamento de indicadores, aprendi a observar onde as pessoas encontravam dificuldades e a pensar em maneiras de ajudá-las.',
     timelineInstruction: 'Deslize para viajar no tempo ou escolha uma data.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Decidi fazer do desenvolvimento de software minha carreira e comecei a graduação em Engenharia de Software. Nessa retomada, venho me aprofundando em back-end, bancos de dados SQL e integração de APIs, além de concluir cursos de automação com n8n. Uso IA como apoio para pesquisar, desenvolver e revisar o que construo.',
-    aboutEyebrow: '03 / UM POUCO ALÉM', aboutArtCaption: 'FORA DO EDITOR', aboutTitle: 'Histórias, caminhos<br><em>e diferentes repertórios.</em>',
-    aboutDescription: 'Gosto de artes e literatura, filosófica e romântica em especial. Ocasionalmente, escrevo histórias, narro ou jogo RPG. Linguagem, harmonia e imaginação estão bastante presentes no meu repertório e influenciam a forma como observo e crio.', aboutDescriptionTwo: 'Meu objetivo é que meu trabalho em desenvolvimento sempre traga consigo essa curiosidade, aliada a uma base técnica pensada com praticidade e cuidado.', languagesNote: 'Português e inglês para conversar e construir.',
     contactEyebrow: '04 / CONTATO', contactTitle: 'Uma boa conversa<br><em>pode ser o começo.</em>', backTop: 'Voltar ao início ↑',
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Desenvolvimento de software', description: 'Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
   },
   en: {
-    skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', navAbout: 'About', navContact: 'Contact',
+    skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', studioNav: 'Studio', studioMore: 'About me', studioDescription: 'Caê emerges from the coin, turns his head and is revealed sitting at his computer.', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Charcoal, copper and ivory', themeMist: 'Mist', themeMistNote: 'Deep teal and silver', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
     heroDescription: 'My path has taken me through interfaces, customer service, training and operations leadership. That mix taught me to look at what people need from a service and what it takes to provide it. Today I bring that perspective to the digital solutions and automations I build as a <strong>Software Engineer</strong> working across the <strong>Full Stack</strong>.',
     focusSoftware: 'Websites and applications', focusSeo: 'SEO and digital presence', focusChat: 'Chatbot automation', focusAds: 'Paid traffic campaigns', scrollCue: 'Scroll to explore',
@@ -69,8 +67,6 @@ const translations = {
     cxTitle: 'People and operations', cxDescription: 'At Concilig, I started in customer service, then began creating and delivering training, and later supervised teams. Listening to calls, giving feedback and tracking performance taught me to notice where people were having trouble and think about ways to help.',
     timelineInstruction: 'Slide to travel through time or choose a date.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I decided to make software development my career and started a degree in Software Engineering. As I return to development, I am deepening my knowledge of back-end development, SQL databases and API integration. I have also completed courses in automation with n8n. I use AI to support my research, development and review.',
-    aboutEyebrow: '03 / BEYOND THE EDITOR', aboutArtCaption: 'OUTSIDE THE EDITOR', aboutTitle: 'Stories, paths<br><em>and different perspectives.</em>',
-    aboutDescription: 'I enjoy the arts and literature, especially philosophy and romance. I occasionally write stories, run or play tabletop RPGs. Language, harmony and imagination are central to my interests and influence how I observe and create.', aboutDescriptionTwo: 'I want my development work to carry that curiosity, supported by technical foundations built with practicality and care.', languagesNote: 'Portuguese and English to talk and build.',
     contactEyebrow: '04 / CONTACT', contactTitle: 'A good conversation<br><em>can be the beginning.</em>', backTop: 'Back to top ↑',
     appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software development', description: 'Caetano Coimbra. Software development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
   },
@@ -113,6 +109,7 @@ function setLanguage(nextLanguage) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
   document.querySelectorAll('.language-switch').forEach(control => control.dataset.active = language);
+  if (typeof mountStudioScreens === 'function') mountStudioScreens(document.querySelector('#studio-screens'), language, copy);
   root.lang = language === 'pt' ? 'pt-BR' : 'en';
   document.title = copy.pageTitle;
   document.querySelector('meta[name="description"]').content = copy.description;
@@ -247,7 +244,7 @@ if ('IntersectionObserver' in window) {
       });
     }
   }, { rootMargin: '-15% 0px -65% 0px' });
-  document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
+  document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato').forEach(section => sectionObserver.observe(section));
 }
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

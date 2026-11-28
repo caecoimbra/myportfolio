@@ -1,0 +1,107 @@
+[data-studio-avatar] {
+  position: relative;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.cae-render {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.cae-render__close,
+.cae-render__wide-viewport,
+.cae-render__near-viewport,
+.cae-render__desk {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.cae-render__near-viewport {
+  mask-image: radial-gradient(circle farthest-corner at var(--cae-focus, 60% 35%), black calc(var(--cae-iris, 110%) - 6%), transparent calc(var(--cae-iris, 110%) + 6%));
+}
+.cae-render__wide-viewport {
+  mask-image:
+    radial-gradient(circle farthest-corner at var(--cae-focus, 60% 35%), transparent calc(var(--cae-underlay, 110%) - 6%), black calc(var(--cae-underlay, 110%) + 6%)),
+    linear-gradient(to right, transparent, black var(--cae-edge, 0%), black calc(100% - var(--cae-edge, 0%)), transparent),
+    linear-gradient(to top, transparent, black var(--cae-edge, 0%));
+  mask-composite: intersect;
+}
+.cae-render__desk { isolation: isolate; }
+.cae-render__desk > img { display: block; width: 100%; height: 100%; }
+.cae-render__bust {
+  position: absolute;
+  inset: 0 12.5%;
+  transform: scaleX(-1);
+}
+
+.cae-render__bust > *,
+.cae-render__desk > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cae-render__front, .cae-render__side {
+  background: url('/assets/studio/retrato.webp') left center / 200% 100% no-repeat;
+}
+.cae-render__side { background-position: right center; opacity: 0; }
+.cae-render__bust > canvas { visibility: hidden; }
+.cae-render--live .cae-render__bust > canvas { visibility: visible; }
+.cae-render--live .cae-render__bust > i { visibility: hidden; }
+
+.cae-render__desk > i {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.cae-render__top {
+  background-color: var(--accent);
+  mask-image: url('/assets/studio/tampo.webp');
+  mix-blend-mode: color;
+  opacity: .84;
+}
+.cae-render__legs {
+  mask-image: url('/assets/studio/pes.webp');
+  background-color: var(--secondary);
+  mix-blend-mode: screen;
+}
+.cae-render__lights {
+  --led-key: #ff783b;
+  --led-fill: #ffc950;
+  mask-image: url('/assets/studio/luzes.webp');
+  background-image: linear-gradient(to bottom, var(--led-key) 23%, var(--led-key) 27%,
+    var(--led-fill) 33%, var(--led-fill) 38%, var(--led-key) 44%);
+}
+:root[data-theme='neblina'] .cae-render__lights {
+  --led-key: #39d7ff;
+  --led-fill: #7c95ff;
+}
+:root[data-theme='iris'] .cae-render__lights {
+  --led-key: #b75bff;
+  --led-fill: #34eccb;
+}
+.cae-render__desk > .cae-render__lids {
+  inset: 11.3238% auto auto 30.4625%;
+  width: 6.9378%;
+  height: 3.1101%;
+  background: url('/assets/studio/piscada.webp') center / 100% 100% no-repeat;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cae-render--visible.cae-render--wide .cae-render__lights { animation: studio-rgb 3s linear infinite alternate; }
+  .cae-render--visible.cae-render--wide .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
+}
+@keyframes studio-rgb {
+  from { filter: brightness(.9); }
+  to { filter: brightness(1.16); }
+}
+@keyframes studio-blink {
+  0%, 49%, 53%, 100% { opacity: 0; }
+  50.5%, 51.4% { opacity: 1; }
+}

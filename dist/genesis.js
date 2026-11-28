@@ -1,21 +1,23 @@
 const hero = document.querySelector('.genesis');
 const viewport = hero.querySelector('.genesis__viewport');
 const header = document.querySelector('.header');
-const canvas = hero.querySelector('canvas');
 const coin = hero.querySelector('.coin');
 const guide = hero.querySelector('.genesis__guide');
-const narrative = hero.querySelector('.genesis__narrative');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-const clamp = value => Math.max(0, Math.min(1, value));
-const phase = (progress, start, end) => clamp((progress - start) / (end - start));
-const performanceStart = .615;
-const performanceEnd = .985;
-let scene, loading, travel, startY, frame, progress = 0;
-let visible = false, showStaticPhoto = true;
-let gazeX = 0, gazeY = 0, targetX = 0, targetY = 0, lastDraw = 0;
-let playback;
+const art = hero.querySelector('.studio-shot');
+const avatar = art.querySelector('[data-studio-avatar]');
+const shell = hero.querySelector('.genesis__shell');
+const chapter = hero.querySelector('.studio-chapter__shell');
 
+const introActions = hero.querySelector('.genesis__actions');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const shortScreen = matchMedia('(max-width: 849px) and (max-height: 620px)');
+const useStaticLayout = () => reduced.matches || shortScreen.matches;
+let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
+
+function phase(value, start, end) {
+  const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+  return t * t * (3 - 2 * t);
+}
 function localGreeting(date, english) {
   const hour = date.getHours();
   const period = hour < 5 || hour >= 18 ? 2 : hour < 12 ? 0 : 1;
@@ -51,7 +53,7 @@ function localize() {
   clock.hidden = reduced.matches;
   const heading = hero.querySelector('h1');
   const first = heading.firstElementChild, last = heading.lastElementChild;
-  if (reduced.matches) {
+  if (useStaticLayout()) {
     greeting.textContent = localGreeting(date, english);
     first.textContent = 'Caetano';
     last.textContent = 'Coimbra.';
@@ -60,196 +62,94 @@ function localize() {
     typeText(first, 'Caetano', 800);
     typeText(last, 'Coimbra.', 960);
   }
-  measure();
+
 }
 
-function requestFrame() {
-  if (visible && !document.hidden && !frame) frame = requestAnimationFrame(draw);
-}
-
-function prepareAvatar() {
-  if (scene || loading || reduced.matches || navigator.connection?.saveData || canvas.dataset.avatarState === 'unavailable') return;
-  const controller = new AbortController();
-  loading = controller;
-  canvas.dataset.avatarState = 'loading';
-  import('./avatar-scene.js')
-    .then(({ mountAvatar }) => controller.signal.aborted ? null : mountAvatar(canvas, controller.signal, requestFrame))
-    .then(view => {
-      if (controller.signal.aborted) { view?.destroy(); return; }
-      scene = view;
-      if (!scene) canvas.dataset.avatarState = 'unavailable';
-      else if (canvas.dataset.avatarState !== 'context-lost') canvas.dataset.avatarState = 'ready';
-    })
-    .catch(() => {
-      if (!controller.signal.aborted) canvas.dataset.avatarState = 'unavailable';
-    })
-    .finally(() => {
-      if (loading === controller) loading = null;
-      requestFrame();
-    });
-}
-
-function describeButton() {
-  const english = document.documentElement.lang === 'en';
-  const labels = english ? ['Show my portrait','Meet my avatar','Return to the coin','Show the engraving'] :
-    ['Ver meu retrato','Conhecer meu avatar','Voltar à moeda','Ver a gravura'];
-  const index = reduced.matches ? (showStaticPhoto ? 3 : 0) : progress < .36 ? 0 : progress < performanceEnd ? 1 : 2;
-  let label = labels[index];
-  if (playback) label = english ? 'Pause the animation' : 'Pausar a animação';
-  else if (index === 1 && portraitOnly()) label = english ? 'Read my introduction' : 'Ler minha apresentação';
-  if (coin.getAttribute('aria-label') !== label) coin.setAttribute('aria-label', label);
-}
-
-function portraitOnly() {
-  return navigator.connection?.saveData || ['unavailable', 'context-lost'].includes(canvas.dataset.avatarState);
-}
-
-function stopPlayback() {
-  if (playback) { playback = null; requestFrame(); }
-}
-
-function advancePlayback(now) {
-  if (!playback) return;
-  if (portraitOnly()) {
-    stopPlayback();
-    window.scrollTo({ top: startY + travel, behavior: 'smooth' });
-    return;
-  }
-  if (!scene) return;
-  playback.started ??= now;
-  const elapsed = now - playback.started;
-  const preludeMs = Math.max(0, performanceStart - playback.from) * 5600;
-  const next = elapsed < preludeMs ? playback.from + elapsed / 5600 :
-    Math.max(performanceStart, playback.from) + (elapsed - preludeMs) / (scene.duration * 1000) * (1 - performanceStart);
-  window.scrollTo({ top: startY + clamp(next) * travel, behavior: 'instant' });
-  if (next >= 1) playback = null;
-  else requestFrame();
-}
-
-function draw(now = 0) {
+function draw() {
   frame = 0;
-  if (reduced.matches) {
-    coin.style.setProperty('--coin-angle', showStaticPhoto ? '180deg' : '0deg');
-    describeButton();
+  const english = document.documentElement.lang === 'en';
+  if (useStaticLayout()) {
+    coin.style.setProperty('--coin-angle', showPhoto ? '180deg' : '0deg');
+    coin.setAttribute('aria-label', english ? (showPhoto ? 'Show engraving' : 'Show portrait') : (showPhoto ? 'Ver gravura' : 'Ver retrato'));
+    window.setStudioAvatarPose?.(avatar, 1, 1);
     return;
   }
-  advancePlayback(now);
-  progress = clamp((window.scrollY - startY) / travel);
-  if (visible && progress > .13) prepareAvatar();
-  const turn = phase(progress, 0, .38);
-  const intro = phase(progress, .385, .61);
-  const morph = phase(progress, .50, .61);
-  let avatarOpacity = scene && canvas.dataset.avatarState === 'ready' ? morph * morph * (3 - 2 * morph) : 0;
-  if (avatarOpacity > 0) {
-    const deferred = Math.abs(targetX - gazeX) + Math.abs(targetY - gazeY) > .002;
-    const ease = 1 - Math.exp(-Math.min(64, Math.max(1, now - lastDraw)) / 65);
-    gazeX = deferred ? gazeX + (targetX - gazeX) * ease : targetX;
-    gazeY = deferred ? gazeY + (targetY - gazeY) * ease : targetY;
-    try {
-      scene.update(phase(progress, performanceStart, 1), gazeX, gazeY);
-    } catch {
-      scene.destroy();
-      scene = null;
-      canvas.dataset.avatarState = 'unavailable';
-      avatarOpacity = 0;
-    }
-    if (deferred && scene) requestFrame();
-  }
-  lastDraw = now;
-  coin.style.setProperty('--coin-angle', (turn * 180) + 'deg');
-  coin.style.setProperty('--coin-lift', (-Math.sin(Math.PI * turn) * 12) + 'px');
-  coin.style.setProperty('--portrait-opacity', 1 - avatarOpacity);
-  canvas.style.setProperty('--avatar-opacity', avatarOpacity);
-  canvas.style.setProperty('--avatar-mask', (64 + 89 * phase(progress, .59, .73)) + '%');
-  hero.style.setProperty('--halo-opacity', Math.sin(Math.PI * avatarOpacity).toFixed(3));
-  narrative.style.setProperty('--intro-opacity', intro);
-  narrative.style.setProperty('--intro-rise', ((1 - intro) * 8) + 'px');
-  narrative.style.setProperty('--services-opacity', 1 - phase(progress,.31,.385));
-  describeButton();
+  progress = Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
+  const flip = phase(progress, 0, .14);
+  const emerge = phase(progress, .13, .27);
+  const turn = phase(progress, .29, .52);
+  const introduce = phase(progress, .26, .37);
+  const clear = phase(progress, .62, .77);
+  const pullback = phase(progress, .75, 1);
+  const shift = phase(progress, .67, .98);
+
+  coin.style.setProperty('--coin-angle', (180 * flip) + 'deg');
+  coin.style.setProperty('--coin-lift', (-10 * Math.sin(Math.PI * flip)) + 'px');
+  coin.style.setProperty('--portrait-opacity', 1 - emerge);
+  hero.style.setProperty('--emerge', emerge);
+  hero.style.setProperty('--introduce', introduce);
+  hero.style.setProperty('--clear', clear);
+  hero.style.setProperty('--shift', shift);
+  hero.style.setProperty('--descent', phase(progress, .60, .76) * (1 - pullback));
+  window.setStudioAvatarPose?.(avatar, turn, pullback, emerge > 0);
+
+  // Faded controls leave the tab order. The biography stays available to readers.
+
+  introActions.inert = clear > .96;
+  coin.inert = clear > .96;
+  coin.setAttribute('aria-label', english ? 'Advance the portrait scene' : 'Avançar a cena do retrato');
+}
+
+function queueDraw() {
+  if (!frame) frame = requestAnimationFrame(draw);
 }
 
 function measure() {
-  const headerHeight = header.getBoundingClientRect().height;
-  const pinTop = Math.min(headerHeight, innerHeight - viewport.offsetHeight);
-  travel = Math.round(Math.max(720, Math.min(innerHeight * 1.95, 1600)));
-  startY = hero.getBoundingClientRect().top + scrollY - pinTop;
-  hero.style.setProperty('--pin-top', pinTop + 'px');
+  const stage = hero.querySelector('.genesis__stage');
+  shell.style.setProperty('--stage-center', (stage.offsetTop + stage.offsetHeight / 2) + 'px');
+  const top = Math.min(header.getBoundingClientRect().height, Math.max(0, innerHeight - viewport.offsetHeight));
+  travel = Math.max(850, innerHeight * 2.55);
+  startY = hero.getBoundingClientRect().top + window.scrollY - top;
+  hero.style.setProperty('--shot-height', viewport.offsetHeight + 'px');
+  hero.style.setProperty('--pin-top', top + 'px');
   hero.style.setProperty('--travel', travel + 'px');
-  requestFrame();
+  queueDraw();
 }
 
 function configureMotion() {
-  hero.dataset.play = reduced.matches ? 'static' : 'scroll';
-  guide.hidden = reduced.matches;
-  if (reduced.matches) {
-    stopPlayback();
-    loading?.abort();
-    scene?.destroy();
-    scene = loading = null;
-    delete canvas.dataset.avatarState;
-    gazeX = gazeY = targetX = targetY = 0;
+  hero.dataset.play = useStaticLayout() ? 'static' : 'scroll';
+  guide.hidden = useStaticLayout();
+  if (useStaticLayout()) {
+    chapter.prepend(art);
+    [introActions, coin].forEach(el => { el.inert = false; });
     coin.style.removeProperty('--portrait-opacity');
-    coin.style.removeProperty('--coin-lift');
-    canvas.style.removeProperty('--avatar-opacity');
-    hero.style.setProperty('--halo-opacity', 0);
+  } else {
+    shell.append(art);
   }
   localize();
+  measure();
   draw();
 }
 
 coin.disabled = false;
 coin.addEventListener('click', () => {
-  if (reduced.matches) {
-    showStaticPhoto = !showStaticPhoto;
+  if (useStaticLayout()) {
+    showPhoto = !showPhoto;
     draw();
-  } else if (playback) {
-    stopPlayback();
-  } else if (progress >= .36 && progress < performanceEnd && !portraitOnly()) {
-    playback = { from: progress };
-    prepareAvatar();
-    requestFrame();
-  } else {
-    const next = progress < .36 ? .50 : progress < performanceEnd ? 1 : 0;
-    window.scrollTo({ top: startY + next * travel, behavior: 'smooth' });
+    return;
   }
+  const stop = [.26, .55, 1].find(value => value > progress + .02) ?? 1;
+  window.scrollTo({ top: startY + stop * travel, behavior: 'smooth' });
 });
-window.addEventListener('scroll', requestFrame, { passive: true });
-window.addEventListener('wheel', stopPlayback, { passive: true });
-window.addEventListener('touchmove', stopPlayback, { passive: true });
-window.addEventListener('pointerdown', event => { if (!coin.contains(event.target)) stopPlayback(); }, { passive: true });
-window.addEventListener('keydown', event => {
-  if (event.target !== coin || ![' ', 'Enter'].includes(event.key)) stopPlayback();
-});
-window.addEventListener('resize', measure, { passive: true });
-document.addEventListener('pointermove', event => {
-  if (!visible || !scene || progress < .5 || !finePointer.matches || reduced.matches || event.pointerType !== 'mouse') return;
-  targetX = 2 * event.clientX / innerWidth - 1;
-  targetY = 2 * event.clientY / innerHeight - 1;
-  requestFrame();
+window.addEventListener('scroll', () => {
+  if (useStaticLayout()) return;
+  if (progress === 1 && window.scrollY >= startY + travel) return;
+  if (progress === 0 && window.scrollY <= startY) return;
+  queueDraw();
 }, { passive: true });
-document.addEventListener('pointerout', event => {
-  if (!event.relatedTarget) { targetX = targetY = 0; requestFrame(); }
-}, { passive: true });
-canvas.addEventListener('webglcontextlost', event => {
-  event.preventDefault();
-  if (scene || loading) canvas.dataset.avatarState = 'context-lost';
-  requestFrame();
-});
-canvas.addEventListener('webglcontextrestored', () => {
-  if (scene) canvas.dataset.avatarState = 'ready';
-  else if (loading) canvas.dataset.avatarState = 'loading';
-  requestFrame();
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) stopPlayback();
-  else requestFrame();
-});
-document.addEventListener('portfolio:languagechange', localize);
+window.addEventListener('resize', measure);
 reduced.addEventListener('change', configureMotion);
-const visibility = new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  requestFrame();
-});
-visibility.observe(hero);
+shortScreen.addEventListener('change', configureMotion);
+document.addEventListener('portfolio:languagechange', () => { localize(); measure(); });
 new ResizeObserver(measure).observe(viewport);
 configureMotion();

@@ -11,7 +11,15 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/genesis.css">
   <link rel="stylesheet" href="/project-interactions.css">
-  <script type="module" src="/genesis.js"></script>
+  <link rel="stylesheet" href="/screens.css">
+  <link rel="stylesheet" href="/studio-avatar.css">
+  <link rel="stylesheet" href="/studio-scroll.css">
+  <link rel="stylesheet" href="/contact.css">
+  <script defer src="/estudo-retrato/portrait.js"></script>
+  <script defer src="/studio-avatar.js"></script>
+  <script defer src="/screens.js"></script>
+  <script defer src="/genesis.js"></script>
+  <script defer src="/contact.js"></script>
   <script type="module" src="/project-interactions.js"></script>
   <script src="/app.js" defer></script>
   <script src="/timeline.js" defer></script>
@@ -23,9 +31,10 @@
     <div class="shell header__inner">
       <a class="brand" href="#inicio" aria-label="Caetano Coimbra, início"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">CAETANO<br>COIMBRA</span></a>
       <nav class="nav" id="navegacao" aria-label="Navegação principal">
-        <a href="#trajetoria" data-i18n="navStory">Trajetória</a>
+        <a href="#servicos" data-i18n="studioNav">Estúdio</a>
         <a href="#projetos" data-i18n="navProjects">Projetos</a>
-        <a href="#sobre" data-i18n="navAbout">Sobre</a>
+
+        <a href="#trajetoria" data-i18n="navStory">Trajetória</a>
         <a href="#contato" data-i18n="navContact">Contato</a>
       </nav>
       <div class="header__actions">
@@ -85,9 +94,11 @@
                   <span class="coin__face coin__back"><img class="coin-photo" src="/assets/caetano-portrait.webp" alt="" width="640" height="640" decoding="async"></span>
                 </span>
               </button>
-              <canvas class="genesis__avatar" aria-hidden="true"></canvas>
+
             </div>
           </div>
+          <p class="visually-hidden" data-i18n="studioDescription">Caê surge da moeda, vira o rosto e aparece sentado ao computador.</p>
+          <div class="studio-shot" aria-hidden="true"><div data-studio-avatar></div></div>
           <div class="genesis__narrative">
             <ul class="genesis__services">
               <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20m-13 3-3 3 3 3m5-6 3 3-3 3"/></svg><span data-i18n="focusSoftware">Sites e aplicações</span></li>
@@ -95,7 +106,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 5h18v12h-9l-6 4v-4H3zM7 9v3m5-3v3m5-3v3"/></svg><span data-i18n="focusChat">Automação com chatbots</span></li>
               <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 9 11-2 6-4v15l-6-4-11-1zM6 14l2 6h3l-2-6m5-7v7"/></svg><span data-i18n="focusAds">Campanhas em tráfego pago</span></li>
             </ul>
-            <p class="genesis__intro" data-i18n="heroDescription">Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito, além de automações sob a ótica de um <strong>Software Engineer</strong> com atuação <strong>Full Stack</strong>.</p>
+            <div class="studio-bio"><h2 data-i18n="studioMore">Saiba mais</h2><p class="genesis__intro" data-i18n="heroDescription">Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito, além de automações sob a ótica de um <strong>Software Engineer</strong> com atuação <strong>Full Stack</strong>.</p></div>
           </div>
           <div class="genesis__actions">
             <a class="button button--accent" href="#projetos" data-i18n="heroProjects">Ver projetos</a>
@@ -104,28 +115,16 @@
           <p class="genesis__guide" hidden><span aria-hidden="true"></span><span data-i18n="scrollCue">Role para explorar</span></p>
         </div>
       </div>
-    </section>
-
-    <section class="perspective" aria-labelledby="perspective-title">
-      <div class="shell">
-        <p class="eyebrow" data-i18n="perspectiveEyebrow">A MINHA BAGAGEM?</p>
-        <div class="perspective__grid"><h2 id="perspective-title" data-i18n="perspectiveTitle">Quem usa uma interface<br><em>tem um contexto.</em></h2><div class="perspective__copy"><p data-i18n="perspectiveDescription">Quando uma informação é difícil de encontrar ou uma tarefa tem etapas confusas, quem usa e quem presta o serviço sentem a diferença. Minha experiência com atendimento e equipes me ajuda a olhar para esses obstáculos e buscar caminhos mais claros.</p><a href="/assets/Caetano-Coimbra-Curriculo.pdf" class="text-link" download="Caetano-Coimbra-Curriculo.pdf"><span data-i18n="downloadCv">Baixar currículo</span><span aria-hidden="true">↓</span></a></div></div>
+      <div class="studio-chapter" id="servicos">
+        <div class="studio-chapter__shell shell">
+          <noscript><img src="/assets/studio/cae-no-estudio.webp" width="480" height="480" style="max-width:100%;height:auto" loading="lazy" alt="Caê sentado ao computador"></noscript>
+          <div class="studio-chapter__screens studio-screens" id="studio-screens">
+            <details class="studio-screen"><summary>Minha bagagem</summary><p>Minha experiência com atendimento, treinamento e supervisão de equipes me ajuda a entender quem usa um serviço. <a href="/assets/Caetano-Coimbra-Curriculo.pdf" download>Baixar currículo</a></p></details>
+            <details class="studio-screen"><summary>Como posso ajudar</summary><p>Desenvolvo sites e aplicações, trabalho a presença nas buscas, preparo campanhas de tráfego pago e crio fluxos de conversa para automatizar o primeiro contato.</p></details>
+          </div>
+        </div>
       </div>
     </section>
-
-    <section class="services section shell" id="servicos" aria-labelledby="services-title">
-      <p class="eyebrow" data-i18n="servicesEyebrow">COMO POSSO AJUDAR</p>
-      <h2 id="services-title" data-i18n="servicesTitle">Da ideia ao encontro<br><em>com as pessoas certas.</em></h2>
-      <p class="services__intro" data-i18n="servicesIntro">Cada negócio tem desafios próprios. Podemos encontrar o caminho que faz sentido para o seu momento, da presença digital ao atendimento.</p>
-      <ul class="services__grid">
-        <li class="service"><h3 data-i18n="serviceSoftwareTitle">Sites e aplicações</h3><p data-i18n="serviceSoftwareDescription">Experiências digitais para apresentar seu trabalho, facilitar tarefas e aproximar seu negócio das pessoas.</p></li>
-        <li class="service"><h3 data-i18n="serviceSeoTitle">SEO e presença nas buscas</h3><p data-i18n="serviceSeoDescription">Estrutura e conteúdo pensados para ajudar seu negócio a ser encontrado nos mecanismos de busca.</p></li>
-        <li class="service"><h3 data-i18n="serviceAdsTitle">Campanhas de tráfego pago</h3><p data-i18n="serviceAdsDescription">Campanhas para conectar seus serviços a pessoas que possam se interessar pelo que você oferece.</p></li>
-        <li class="service"><h3 data-i18n="serviceChatTitle">Automação com chatbots</h3><p data-i18n="serviceChatDescription">Fluxos de conversa para responder dúvidas frequentes e tornar o primeiro contato mais ágil.</p></li>
-      </ul>
-      <a class="text-link services__contact" href="#contato"><span data-i18n="servicesContact">Converse sobre seu projeto</span><span aria-hidden="true">↗</span></a>
-    </section>
-
     <section class="projects section shell" id="projetos" aria-labelledby="projects-title">
       <p class="eyebrow" data-i18n="projectsEyebrow">01 / PROJETOS</p>
       <h2 id="projects-title" data-i18n="projectsTitle">Projetos</h2>
@@ -257,9 +256,43 @@
       </div>
     </section>
 
-    <section class="about section shell" id="sobre" aria-labelledby="about-title"><div class="about__art" aria-hidden="true"><span class="brand__mark about__mark"></span><svg viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="75"/><path d="M25 100h150M100 25v150m-54-21L154 46M46 46l108 108"/><path class="about__diamond" d="m100 59 10 31 31 10-31 10-10 31-10-31-31-10 31-10z"/></svg><span class="about__art-caption" data-i18n="aboutArtCaption">FORA DO EDITOR</span></div><div class="about__copy"><p class="eyebrow" data-i18n="aboutEyebrow">03 / UM POUCO ALÉM</p><h2 id="about-title" data-i18n="aboutTitle">Histórias, caminhos<br><em>e diferentes repertórios.</em></h2><p data-i18n="aboutDescription">Gosto de artes e literatura, filosófica e romântica em especial. Ocasionalmente, escrevo histórias, narro ou jogo RPG. Linguagem, harmonia e imaginação estão bastante presentes no meu repertório e influenciam a forma como observo e crio.</p><p data-i18n="aboutDescriptionTwo">Meu objetivo é que meu trabalho em desenvolvimento sempre traga consigo essa curiosidade, aliada a uma base técnica pensada com praticidade e cuidado.</p><div class="about__languages"><span aria-hidden="true">↗</span><span data-i18n="languagesNote">Português e inglês para conversar e construir.</span><div class="language-switch" role="group" aria-label="Idioma / Language"><button type="button" data-language="pt" aria-pressed="true" lang="pt-BR">PT</button><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button></div></div></div></section>
+    <section class="studio-contact section" id="contato" aria-labelledby="contact-title">
+      <div class="shell">
+        <h2 id="contact-title" data-contact-copy="title">Contato</h2>
+        <div class="studio-contact__grid">
+          <div class="studio-contact__addresses">
+            <h3 data-contact-copy="direct">E-mail</h3>
+            <div class="contact__email">
+              <a class="contact__arrow" href="mailto:devcaecoimbra@gmail.com">devcaecoimbra@gmail.com</a>
+              <button class="icon-button" type="button" id="copy-email" aria-label="Copiar endereço de e-mail" title="Copiar e-mail"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button>
+              <span class="copy-feedback" role="status" id="copy-feedback"></span>
+            </div>
+            <h3 data-contact-copy="site">Site</h3>
+            <p>caecoimbra.com.br</p>
+            <small data-contact-copy="soon">Domínio próprio em breve</small>
+          </div>
+          <form class="studio-contact__form" id="contact-form" action="mailto:devcaecoimbra@gmail.com" method="post" enctype="text/plain">
+            <h3 data-contact-copy="write">Escreva para mim</h3>
+            <div class="studio-contact__fields">
+              <label><span data-contact-copy="name">Seu nome</span><input name="name" autocomplete="name" required maxlength="100"></label>
+              <label><span data-contact-copy="email">Seu e-mail</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+            </div>
+            <label><span data-contact-copy="message">Mensagem</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+            <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Website"></div>
+            <button class="studio-contact__submit" type="submit"><span data-submit-label>Abrir no meu e-mail</span><span aria-hidden="true">↗</span></button>
+            <p role="status" aria-live="polite" class="studio-contact__status"></p>
+          </form>
+          <div class="studio-contact__social">
+            <h3 data-contact-copy="social">Redes</h3>
+            <a href="https://www.linkedin.com/in/caetano-coimbra-826b34192/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/caetcoimbra" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <h3 data-contact-copy="language">Idioma</h3>
+            <div class="language-switch" role="group" aria-label="Idioma / Language"><button type="button" data-language="pt" aria-pressed="true" lang="pt-BR">PT</button><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section class="contact section" id="contato" aria-labelledby="contact-title"><div class="shell"><div class="contact__top"><div><p class="eyebrow" data-i18n="contactEyebrow">04 / CONTATO</p><h2 id="contact-title" data-i18n="contactTitle">Uma boa conversa<br><em>pode ser o começo.</em></h2></div><a class="contact__arrow" href="mailto:caetanocoimbra@gmail.com" aria-label="Enviar e-mail para Caetano"><span aria-hidden="true">↗</span></a></div><div class="contact__bottom"><div class="contact__email"><a href="mailto:caetanocoimbra@gmail.com">caetanocoimbra@gmail.com</a><button class="icon-button" type="button" id="copy-email" aria-label="Copiar endereço de e-mail" title="Copiar e-mail"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg></button><span class="copy-feedback" role="status" id="copy-feedback"></span></div><div class="socials"><a href="https://github.com/caetcoimbra" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/caetano-coimbra-826b34192/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div></div></section>
   </main>
 
   <footer class="footer shell"><a class="footer__brand" href="#inicio" aria-label="Caetano Coimbra"><span class="brand__mark" aria-hidden="true"></span></a><p>© <span id="year">2026</span> Caetano Coimbra</p><a href="#inicio" data-i18n="backTop">Voltar ao início ↑</a></footer>

@@ -1,0 +1,113 @@
+/* A single sticky shot runs into a normal-flow chapter. Expanding either screen
+   makes the chapter taller, so every line remains reachable at any zoom. */
+.genesis { --emerge: 0; --introduce: 0; --clear: 0; --shift: 0; }
+.genesis[data-play='scroll']::after { content: none; }
+.genesis__viewport { z-index: 1; overflow-x: clip; }
+.genesis__shell { isolation: isolate; }
+.studio-shot { pointer-events: none; }
+.studio-shot > [data-studio-avatar] { width: 100%; height: 100%; }
+.genesis[data-play='scroll'] .studio-shot {
+  position: absolute; z-index: 2; aspect-ratio: 1; opacity: var(--emerge);
+  width: calc(var(--close-size) + (var(--wide-size) - var(--close-size)) * var(--shift));
+  left: calc(50% - 24% * var(--shift)); top: calc(49% + 3% * var(--shift) + 5svh * var(--descent, 0));
+  transform: translate(-50%, -50%);
+}
+.genesis[data-play='scroll'] .genesis__stage { opacity: calc(1 - var(--emerge)); }
+.genesis[data-play='scroll'] .genesis__identity,
+.genesis[data-play='scroll'] .genesis__actions {
+  opacity: calc(1 - var(--clear)); transform: translateX(calc(-5vw * var(--clear)));
+}
+.genesis[data-play='scroll'] .genesis__narrative {
+  opacity: calc(1 - var(--clear));
+  transform: translate(calc(5vw * var(--clear)), calc(-4vh * var(--clear)));
+}
+.genesis[data-play='scroll'] .genesis__services { opacity: calc(1 - var(--introduce)); }
+.genesis[data-play='scroll'] .studio-bio { opacity: var(--introduce); }
+.genesis[data-play='scroll'] .genesis__intro { opacity: 1; transform: none; }
+.genesis__guide { opacity: calc(1 - var(--clear)); }
+.studio-bio h2 {
+  font: italic 400 clamp(1.9rem,3.2vw,3.4rem)/1.12 var(--serif);
+  letter-spacing: -.045em; margin: 0 0 .65rem; color: var(--accent);
+}
+.genesis__intro strong { color: var(--text); }
+.studio-chapter { position: relative; z-index: 2; pointer-events: none; }
+.studio-chapter__screens { pointer-events: auto; }
+.studio-chapter__shell {
+  display: grid; grid-template-columns: 1.14fr 1fr; align-items: center;
+  min-height: var(--shot-height, 82svh); padding-block: 2rem;
+}
+.studio-chapter__screens { grid-column: 2; }
+.genesis[data-play='scroll'] .studio-chapter { margin-top: calc(var(--travel) - var(--shot-height)); }
+.genesis[data-play='static'] .studio-shot { width: 100%; aspect-ratio: 1; }
+.genesis[data-play='static'] .studio-bio { margin-top: 1.45rem; }
+.genesis__stage { z-index: 3; }
+.genesis[data-play='scroll'] .genesis__stage:has(.coin:focus-visible) { opacity: 1; }
+.genesis[data-play='scroll'] .genesis__stage:has(.coin:focus-visible) .coin {
+  opacity: 1; outline: 2px solid var(--accent); outline-offset: 4px;
+}
+@media (min-width: 850px) {
+  .genesis { --close-size: min(34vw, 60svh); --wide-size: min(48vw, 83svh); }
+  .genesis__shell { min-height: calc(100svh - var(--header-height)); }
+  .genesis__stage { width: min(100%, 56svh); }
+  .genesis__shell { grid-template-columns: minmax(0,.94fr) minmax(0,1.23fr) minmax(0,1fr); }
+}
+@media (max-width: 849px) {
+  .genesis { --close-size: min(70vw,36svh); --wide-size: min(94vw,55svh); }
+  .genesis[data-play='scroll'] .genesis__shell {
+    min-height: calc(100svh - 70px); max-width: 38rem; padding-block: .8rem 2rem;
+    grid-template-areas: 'identity' 'stage' 'story' 'actions' 'guide';
+    grid-template-rows: auto auto auto auto auto; gap: .45rem;
+  }
+  .genesis__shell .genesis__stage { width: min(58vw, 27svh); }
+  .genesis__shell .genesis__services { grid-template-columns: 1fr 1fr; }
+  .genesis__shell .genesis__services li { min-height: 37px; }
+  .genesis__shell .genesis__intro { font-size: .93rem; line-height: 1.45; }
+  .genesis__shell .studio-bio h2 { font-size: 1.75rem; margin-bottom: .35rem; }
+  .genesis[data-play='scroll'] .studio-shot {
+    left: 50%;
+    top: calc(var(--stage-center, 34%) + (23% - var(--stage-center, 34%)) * var(--shift));
+  }
+  .genesis__shell .genesis__guide { position: static; transform: none; }
+  .studio-chapter__shell { display: flex; flex-direction: column; justify-content: flex-end; }
+  .studio-chapter__screens { width: 100%; }
+  .genesis[data-play='scroll'] .studio-chapter__shell { min-height: var(--shot-height); justify-content: flex-start; padding-block: max(48svh, min(98vw,59svh)) 2rem; }
+  .genesis[data-play='static'] .studio-shot { max-width: min(90vw,54svh); }
+  .studio-chapter { scroll-margin-top: 1rem; }
+}
+@media (max-width: 849px) and (max-height: 620px) {
+  .genesis__shell .genesis__stage { width: min(52vw, 23svh); }
+}
+.projects, .journey, .studio-contact { position: relative; }
+.projects::before, .journey::before, .studio-contact::before {
+  content: ''; display: block; position: absolute; top: 0; left: 0; width: 100%; height: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--line) 46%, transparent);
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .projects::before, .journey::before, .studio-contact::before {
+      animation: studio-trace linear both; animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes studio-trace { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
+  }
+}
+
+.project-card:focus-within,
+.studio-contact__form:focus-within {
+  border-color: var(--accent);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .projects:not([data-view='wheel']) .project-card,
+    .journey-slider, .studio-contact__grid {
+      animation: studio-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    @keyframes studio-arrival {
+      from { translate: 0 1.35rem; }
+      to { translate: 0 0; }
+    }
+  }
+}

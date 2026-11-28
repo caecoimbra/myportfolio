@@ -26,8 +26,12 @@ const portraitPairs=[
 ];
 
 // Delaunay triangulation on the midpoint avoids choosing either pose as a grid.
-function portraitMesh(){
-  const pts=portraitPairs.map(([x,y,u,v])=>[(x+u)/2,(y+v)/2]);
+function portraitMesh(cutout=false){
+  // These contour points become occluded by the rim or jaw in the second
+  // view. Keeping them on the cutout would fold triangles across its outline.
+  const occluded=new Set([186,164,182,607,245]);
+  const pairs=cutout ? portraitPairs.filter(([x])=>!occluded.has(x)) : portraitPairs;
+  const pts=pairs.map(([x,y,u,v])=>[(x+u)/2,(y+v)/2]);
   const n=pts.length;pts.push([-6000,-5000],[6000,-5000],[0,7000]);
   let tris=[[n,n+1,n+2]];
   const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
@@ -45,11 +49,11 @@ function portraitMesh(){
     });
     for(const e of edges.values())tris.push([...e,i]);
   }
-  return new Float32Array(tris.filter(t=>t.every(i=>i<n)).flatMap(t=>t.flatMap(i=>portraitPairs[i])));
+  return new Float32Array(tris.filter(t=>t.every(i=>i<n)).flatMap(t=>t.flatMap(i=>pairs[i])));
 }
 
-function mountPortrait(canvas,source) {
-  const gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
+function mountPortrait(canvas,source,{cutout=false}={}) {
+  const gl=canvas.getContext('webgl',{alpha:cutout,antialias:false,preserveDrawingBuffer:!cutout,premultipliedAlpha:false});
   if(!gl) throw Error('WebGL unavailable');
   const vertex=`
     attribute vec2 front,side; varying vec2 uvFront,uvSide;
@@ -63,7 +67,8 @@ function mountPortrait(canvas,source) {
     uniform float breath,turn,panels;
     float panel;
     const vec2 size=vec2(768.,1024.);
-    vec3 at(vec2 p){vec2 uv=clamp(p/size,0.,1.);uv.x=(uv.x+panel)/panels;return texture2D(art,uv).rgb;}
+    vec4 sampleArt(vec2 p){vec2 uv=clamp(p/size,0.,1.);uv.x=(uv.x+panel)/panels;return texture2D(art,uv);}
+    vec3 at(vec2 p){return sampleArt(p).rgb;}
     float oval(vec2 p){return dot(p,p);}
     vec2 faceWarp(vec2 p){
       // The lower neck anchors the head. A separate shallow deformation in
@@ -101,17 +106,20 @@ function mountPortrait(canvas,source) {
       vec3 shut=mix(lid,at(c+inside),show);
       return mix(openEye,shut,mask*smoothstep(.0,.24,blink));
     }
-    vec3 paint(vec2 pos,vec2 eyeA,vec2 eyeB){
+    vec4 paint(vec2 pos,vec2 eyeA,vec2 eyeB){
       vec2 p=faceWarp(pos);
-      vec3 col=at(p);
-      col=eye(p,eyeA,vec2(mix(17.5,13.,panel),25.8),col);
-      return eye(p,eyeB,vec2(17.7,26.),col);
+      vec4 sourceColor=sampleArt(p);
+      vec3 col=eye(p,eyeA,vec2(mix(17.5,13.,panel),25.8),sourceColor.rgb);
+      return vec4(eye(p,eyeB,vec2(17.7,26.),col),sourceColor.a);
     }
     void main(){
-      panel=0.;vec3 a=paint(uvFront,vec2(311.,364.),vec2(476.,359.));
-      if(turn>.001){panel=1.;vec3 b=paint(uvSide,vec2(211.,368.),vec2(353.,349.));
-        a=mix(a,b,smoothstep(.10,.90,turn));}
-      gl_FragColor=vec4(a,1.);
+      panel=0.;vec4 a=paint(uvFront,vec2(311.,364.),vec2(476.,359.));
+      if(turn>.001){panel=1.;vec4 b=paint(uvSide,vec2(211.,368.),vec2(353.,349.));
+        // The studio cutout has a transparent silhouette. Replace its surface
+        // progressively across the moving mesh to avoid translucent ears.
+        float blend=${cutout ? 'smoothstep(-.055,.055,turn*1.24-.12-uvFront.x/768.)' : 'smoothstep(.10,.90,turn)'};
+        a=mix(a,b,blend);}
+      gl_FragColor=a;
     }`;
   const compile=(type,source)=>{
     const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
@@ -124,7 +132,7 @@ function mountPortrait(canvas,source) {
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
-  const mesh=portraitMesh();gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
+  const mesh=portraitMesh(cutout);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
   for(const [name,offset] of [['front',0],['side',8]]){const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,16,offset);}
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.LINEAR);
@@ -133,7 +141,7 @@ function mountPortrait(canvas,source) {
   const pose=gl.getUniformLocation(program,'pose'),breath=gl.getUniformLocation(program,'breath'),turn=gl.getUniformLocation(program,'turn');
   const dual=source.width/source.height>1.14;gl.uniform1f(gl.getUniformLocation(program,'panels'),dual?2:1);
   const pulse=(x,left,right)=>x<left||x>right?0:Math.pow(Math.sin(Math.PI*(x-left)/(right-left)),2);
-  return {draw(seconds,gazeX,gazeY){
+  return {draw(seconds,gazeX,gazeY,cameraTurn){
     gl.viewport(0,0,canvas.width,canvas.height);
     const t=seconds%5.4;
     const blink=Math.max(pulse(t,1.54,1.82),pulse(t,3.84,4.13));
@@ -141,7 +149,7 @@ function mountPortrait(canvas,source) {
     gl.uniform4f(pose,gazeX,gazeY,blink,nod);
     gl.uniform1f(breath,Math.sin(2*Math.PI*t/5.4));
     const side=Math.min(1,Math.max(0,-gazeX*1.34));
-    gl.uniform1f(turn,dual?side*side*(3-2*side):0);
+    gl.uniform1f(turn,dual?(cameraTurn ?? side*side*(3-2*side)):0);
     gl.drawArrays(gl.TRIANGLES,0,mesh.length/4);
   },destroy(){gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);for(const s of shaders)gl.deleteShader(s);}};
 }
