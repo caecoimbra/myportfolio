@@ -2,22 +2,30 @@
 function enhanceProjectCard(card) {
   const details = card.querySelector('.project-card__details');
   const summary = details.querySelector('summary');
+  const reveal = document.createElement('div');
+  reveal.className = 'project-card__reveal';
+  const notes = document.createElement('div');
+  notes.className = 'project-card__notes';
+  notes.append(...Array.from(details.children).filter(child => child !== summary));
+  reveal.append(notes);
+  details.append(reveal);
+
   let hovered = false;
   let keyboardFocus = false;
   let pinned = details.open;
   let dismissed = false;
 
   function update() {
-    details.open = pinned || (!dismissed && (hovered || keyboardFocus));
+    const open = pinned || (!dismissed && (hovered || keyboardFocus));
+    if (!open && reveal.contains(document.activeElement)) summary.focus({ preventScroll: true });
+    reveal.inert = !open;
+    details.open = open;
   }
 
   function dismiss() {
     if (!details.open || card.hidden) return;
     pinned = false;
     dismissed = true;
-    if (details.contains(document.activeElement) && document.activeElement !== summary) {
-      summary.focus({ preventScroll: true });
-    }
     update();
   }
 
@@ -27,7 +35,8 @@ function enhanceProjectCard(card) {
     dismissed = false;
     update();
   });
-  card.addEventListener('pointerleave', () => {
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
     hovered = false;
     update();
   });
@@ -49,6 +58,7 @@ function enhanceProjectCard(card) {
     update();
   });
   card.classList.add('project-card--interactive');
+  update();
   return dismiss;
 }
 
