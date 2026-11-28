@@ -58,7 +58,11 @@
 .genesis .coin__face::after { inset: 3%; border-color: var(--hairline); }
 .genesis .coin__back { display: block; padding: 4%; }
 .coin-photo { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
-.genesis__avatar { position: absolute; width: 138%; height: 138%; inset: -19%; pointer-events: none; opacity: var(--avatar-opacity, 0); }
+.genesis__avatar {
+  position: absolute; width: 152%; height: 152%; inset: -26%; pointer-events: none;
+  opacity: var(--avatar-opacity, 0);
+  mask-image: radial-gradient(circle closest-side, #000 var(--avatar-mask, 153%), transparent calc(var(--avatar-mask, 153%) + 9%));
+}
 .genesis__medallion:has(.coin:focus-visible) { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 50%; }
 .genesis__narrative { grid-area: story; min-width: 0; }
 .genesis__services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }

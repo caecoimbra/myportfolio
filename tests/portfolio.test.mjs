@@ -213,7 +213,7 @@ test('copy feedback handles both clipboard success and fallback', async () => {
 });
 
 
-function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
+function openGenesis({ reducedMotion = false, hour = 9, avatar } = {}) {
   const document = new Element(), window = new Element();
   const hero = new Element(), header = new Element(), preference = new Element();
   const selectors = ['.genesis__viewport', '.genesis__narrative', '.genesis__guide', '.coin', 'canvas', 'time', '[data-greeting]', 'h1'];
@@ -240,7 +240,7 @@ function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
   const fixed = new Date(2026, 10, 28, hour, 0);
   const context = {
     document, window, innerHeight: 800, innerWidth: 1280, scrollY: 0,
-    navigator: { connection: { saveData: true } },
+    navigator: { connection: { saveData: !avatar } },
     matchMedia: query => query.includes('reduced-motion') ? preference : { matches: true },
     Date: class extends Date { constructor() { super(fixed.getTime()); } },
     requestAnimationFrame(callback) { animation = callback; return 1; },
@@ -252,12 +252,17 @@ function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
   };
   const source = fs.readFileSync(path.join(project, 'dist/genesis.js'), 'utf8');
   vm.runInNewContext(source, context, { filename: 'genesis.js' });
-  function scroll(fraction) {
+  if (avatar) {
+    context.testAvatar = avatar;
+    vm.runInNewContext("scene = testAvatar; canvas.dataset.avatarState = 'ready';", context);
+  }
+  window.scrollTo = ({ top }) => { context.scrollY = window.scrollY = top; };
+  function scroll(fraction, now = 0) {
     context.scrollY = window.scrollY = parseFloat(hero.style['--travel']) * fraction;
     window.dispatch('scroll');
-    animation();
+    animation(now);
   }
-  return { document, window, hero, preference, elements, scroll };
+  return { document, window, hero, preference, elements, scroll, tick: now => animation(now) };
 }
 
 test('scroll moves the coin proportionally, reverses and preserves native input', () => {
@@ -283,6 +288,28 @@ test('a data-saving visitor sees the original portrait and introduction through 
   assert.equal(Number(page.elements['.genesis__narrative'].style['--intro-opacity']), 1);
   assert.match(html, /class="coin-photo" src="\/assets\/caetano-portrait.webp"/);
   assert.ok(fs.statSync(path.join(project, 'dist/assets/caetano-portrait.webp')).size > 0);
+});
+
+test('the face is fully visible before the clip moves, and a visitor can interrupt and reverse the greeting', () => {
+  let pose;
+  const avatar = { duration: 6, update(time) { pose = time; } };
+  const page = openGenesis({ avatar });
+  page.scroll(.611, 100);
+  assert.equal(Number(page.elements.canvas.style['--avatar-opacity']), 1);
+  assert.equal(pose, 0);
+
+  const coin = page.elements['.coin'];
+  coin.dispatch('click');
+  page.tick(120);
+  page.tick(3143);
+  assert.ok(pose > .49 && pose < .51);
+  assert.equal(coin.getAttribute('aria-label'), 'Pausar a animação');
+  const middle = page.window.scrollY;
+  assert.equal(page.window.dispatch('wheel', { deltaY: -20 }).defaultPrevented, false);
+  page.tick(4200);
+  assert.equal(page.window.scrollY, middle);
+  page.scroll(.611, 4250);
+  assert.equal(pose, 0);
 });
 
 test('reduced motion defaults to a static portrait and preserves manual activation', () => {

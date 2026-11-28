@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist
 const timelineStudy = path.resolve(root, '../prototypes/estudos-trajetoria.html');
 const port = Number(process.env.PORT || 4177);
 const clients = new Set();
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary' };
 const liveReload = `<script>const events=new EventSource('/__events');events.onmessage=()=>location.reload();</script>`;
 
 const server = http.createServer((request, response) => {
