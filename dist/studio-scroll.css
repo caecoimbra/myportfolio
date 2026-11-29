@@ -26,7 +26,7 @@
 .genesis[data-play='scroll'] .genesis__intro { opacity: 1; transform: none; }
 .genesis__guide { opacity: calc(1 - var(--clear)); }
 .studio-bio h2 {
-  font: italic 400 clamp(1.9rem,3.2vw,3.4rem)/1.12 var(--serif);
+  font: 500 clamp(1.9rem,3.2vw,3.4rem)/1.12 var(--sans);
   letter-spacing: -.045em; margin: 0 0 .65rem; color: var(--accent);
 }
 .genesis__intro strong { color: var(--text); }

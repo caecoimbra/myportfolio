@@ -12,7 +12,7 @@
   padding-top: 2rem;
 }
 .studio-contact h3 {
-  font: 600 .78rem/1.4 ui-monospace, Consolas, monospace;
+  font: 600 .78rem/1.4 var(--mono);
   letter-spacing: .06em;
   color: var(--accent);
   margin: 0 0 .85rem;
