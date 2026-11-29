@@ -1,6 +1,50 @@
-.studio-contact {
+.studio-contact__surface {
   border-top: 1px solid var(--line);
-  background: radial-gradient(ellipse at 48% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 65%);
+  background:
+    linear-gradient(90deg, var(--accent), var(--line) 48%, transparent) top / 100% 1px no-repeat,
+    radial-gradient(ellipse at 48% 100%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 65%),
+    var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-scroll-scene] > .shell {
+    transition: opacity 180ms ease;
+  }
+  .journey[data-scroll-scene]:has(+ .studio-contact[data-contact-revealed]):not(:focus-within) > .shell {
+    opacity: 0;
+    transition-delay: 250ms;
+  }
+  /* Reserve the final panel position while the last episode is still pinned. */
+  .journey[data-scroll-scene] + .studio-contact {
+    --contact-rise: calc(100svh - 2.5rem);
+    position: relative;
+    z-index: 2;
+    margin-block-start: calc(-1 * var(--contact-rise));
+    overflow: clip;
+    pointer-events: none;
+  }
+  .journey[data-scroll-scene] + .studio-contact .studio-contact__surface {
+    padding-block: clamp(2rem, 6svh, 4rem);
+    translate: 0 var(--contact-rise);
+    transition: translate 560ms cubic-bezier(.2, .75, .25, 1);
+    pointer-events: auto;
+  }
+  .journey[data-scroll-scene] + .studio-contact[data-contact-revealed] .studio-contact__surface,
+  .journey[data-scroll-scene] + .studio-contact:focus-within .studio-contact__surface {
+    translate: 0 0;
+  }
+  .journey[data-scroll-scene] + .studio-contact:focus-within .studio-contact__surface {
+    transition: none;
+  }
+  main:has(.journey[data-scroll-scene] + .studio-contact) + .footer {
+    transition: opacity 180ms ease;
+  }
+  main:has(.journey[data-scroll-scene] + .studio-contact:not([data-contact-revealed])) + .footer:not(:focus-within) {
+    opacity: 0;
+  }
+  main:has(.journey[data-scroll-scene] + .studio-contact[data-contact-revealed]) + .footer {
+    transition-delay: 380ms;
+  }
 }
 .studio-contact h2 { font-size: clamp(3rem, 7vw, 6rem); margin: 0 0 .65em; }
 .studio-contact__grid {

@@ -193,6 +193,7 @@
   root.hidden = false;
   if (section && window.createScrollScene) {
     const shell = section.querySelector('.shell');
+    const contact = document.querySelector('#contato');
     const compact = window.matchMedia('(max-width: 849px) and (max-height: 779px), (max-height: 659px)');
     const scene = window.createScrollScene({
       element: section,
@@ -202,6 +203,12 @@
       steps: periods.length,
       length: 1.65,
       render: showScrollPeriod,
+      renderProgress(progress) {
+        if (!contact) return;
+        const revealContact = progress >= .93;
+        if (revealContact && !contact.hasAttribute('data-contact-revealed')) showScrollPeriod(periods.length - 1);
+        contact.toggleAttribute('data-contact-revealed', revealContact);
+      },
     });
     function configureLayout() {
       root.hidden = compact.matches;

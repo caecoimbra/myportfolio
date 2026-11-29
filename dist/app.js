@@ -229,7 +229,7 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
 });
 
 if ('IntersectionObserver' in window) {
-  const sections = document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato');
+  const sections = document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato .studio-contact__surface');
   let sectionObserver;
   function observeSections() {
     sectionObserver?.disconnect();
@@ -240,7 +240,7 @@ if ('IntersectionObserver' in window) {
         if (isIntersecting) visible.add(target);
         else visible.delete(target);
       });
-      const section = [...visible].at(-1);
+      const section = [...visible].at(-1)?.closest('section, #servicos');
       navigation.querySelectorAll('a').forEach(link => {
         if (section && link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
