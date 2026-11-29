@@ -14,6 +14,26 @@ const shortScreen = matchMedia('(max-width: 849px) and (max-height: 620px)');
 const useStaticLayout = () => reduced.matches || shortScreen.matches;
 let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
 let visualProgress = 0, previousFrame;
+const turnShot = { value: 0, target: 0, from: 0, start: 0, duration: 560 };
+const deskShot = { value: 0, target: 0, from: 0, start: 0, duration: 780 };
+let shotsReady = false;
+
+function advanceShot(shot, target, time, snap) {
+  if (snap) {
+    shot.value = shot.target = shot.from = target;
+  } else {
+    if (target !== shot.target) {
+      shot.from = shot.value;
+      shot.target = target;
+      shot.start = time;
+    }
+    const duration = shot.duration * Math.abs(shot.target - shot.from);
+    const amount = duration ? phase(time - shot.start, 0, duration) : 1;
+    shot.value = shot.from + (shot.target - shot.from) * amount;
+    if (amount < 1) queueDraw();
+  }
+  return shot.value;
+}
 
 function phase(value, start, end) {
   const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
@@ -66,7 +86,7 @@ function localize() {
 
 }
 
-function draw(time) {
+function draw(time = performance.now()) {
   frame = 0;
   const english = document.documentElement.lang === 'en';
   if (useStaticLayout()) {
@@ -76,6 +96,14 @@ function draw(time) {
     return;
   }
   progress = Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
+  // Scroll selects a shot. Its clock completes the motion even after input
+  // stops, while the separate return threshold prevents boundary flicker.
+  const turnTarget = progress >= .30 ? 1 : progress <= .25 ? 0 : turnShot.target;
+  const snap = !shotsReady || progress === 0;
+  const turn = advanceShot(turnShot, turnTarget, time, snap);
+  const deskTarget = progress >= .77 && (snap || turn === 1) ? 1 : progress <= .69 ? 0 : deskShot.target;
+  const pullback = advanceShot(deskShot, deskTarget, time, snap);
+  shotsReady = true;
   // Interpolate wheel notches on the display clock while keeping anchors,
   // large seeks and the browser's native scroll position immediate.
   const delta = progress - visualProgress;
@@ -89,11 +117,9 @@ function draw(time) {
   previousFrame = time;
   const flip = phase(visualProgress, 0, .14);
   const emerge = phase(visualProgress, .13, .27);
-  const turn = phase(visualProgress, .29, .52);
-  const introduce = phase(visualProgress, .26, .37);
+  const introduce = turn;
   const clear = phase(visualProgress, .62, .77);
-  const pullback = phase(visualProgress, .75, 1);
-  const shift = phase(visualProgress, .67, .98);
+  const shift = pullback;
 
   coin.style.setProperty('--coin-angle', (180 * flip) + 'deg');
   coin.style.setProperty('--coin-lift', (-10 * Math.sin(Math.PI * flip)) + 'px');
@@ -129,6 +155,7 @@ function measure() {
 }
 
 function configureMotion() {
+  shotsReady = false;
   hero.dataset.play = useStaticLayout() ? 'static' : 'scroll';
   guide.hidden = useStaticLayout();
   if (useStaticLayout()) {

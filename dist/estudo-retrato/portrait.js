@@ -177,6 +177,10 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
         float temple=smoothstep(425.,575.,uvFront.x)*(1.-smoothstep(415.,575.,uvFront.y));
         float center=mix(.10+.77*uvFront.x/size.x,.13,temple);
         float blend=smoothstep(center-.10,center+.10,turn);
+        // Where only one view covers a pixel, hand over its contour quickly
+        // instead of leaving a translucent second ear or hairline behind.
+        float contour=smoothstep(.08,.5,abs(a.a-b.a));
+        blend=mix(blend,smoothstep(.38,.62,blend),contour);
         float alpha=mix(a.a,b.a,blend);
         gl_FragColor=vec4(mix(a.rgb*a.a,b.rgb*b.a,blend)/max(alpha,.0001),alpha);
       ` : 'gl_FragColor=mix(a,b,smoothstep(.10,.90,turn));'}
