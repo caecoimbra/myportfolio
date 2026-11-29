@@ -113,7 +113,7 @@ test('the drawer closes before the light travels and opens at the chosen period'
   page.advance(400);
   assert.equal(page.handle.style.left, '25%');
   page.advance(800);
-  assert.equal(page.fields.strong.textContent, 'Da interface ao banco de dados, na Trybe');
+  assert.equal(page.fields.strong.textContent, 'Minha base técnica na Trybe');
   assert.equal(page.line.classList.contains('is-open'), true);
   assert.equal(page.panel.classList.contains('is-open'), false);
   page.advance(200);
