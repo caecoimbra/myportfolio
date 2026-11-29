@@ -5,7 +5,7 @@
   const periods = [
     { date: '2013 — 2015', title: 'earlyTitle', description: 'earlyDescription' },
     { date: '2021 — 2022', title: 'educationTitle', description: 'educationDescription' },
-    { date: '2022 — 2025', title: 'cxTitle', description: 'cxDescription' },
+    { date: '2022 — 2026', title: 'cxTitle', description: 'cxDescription' },
     { date: '2023', title: 'developmentTitle', description: 'developmentDescription' },
     { date: null, title: 'nowTitle', description: 'nowDescription' },
   ];

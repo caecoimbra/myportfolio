@@ -101,7 +101,7 @@ test('the slider replaces a readable fallback only after initialization', () => 
   const page = createTimeline();
   assert.equal(page.root.hidden, false);
   assert.equal(page.fallback.hidden, true);
-  assert.equal(page.fields.strong.textContent, 'Primeiras descobertas');
+  assert.equal(page.fields.strong.textContent, 'Do Tumblr às primeiras encomendas');
 });
 
 test('the drawer closes before the light travels and opens at the chosen period', () => {
@@ -113,7 +113,7 @@ test('the drawer closes before the light travels and opens at the chosen period'
   page.advance(400);
   assert.equal(page.handle.style.left, '25%');
   page.advance(800);
-  assert.equal(page.fields.strong.textContent, 'Formação e fundamentos');
+  assert.equal(page.fields.strong.textContent, 'Da interface ao banco de dados, na Trybe');
   assert.equal(page.line.classList.contains('is-open'), true);
   assert.equal(page.panel.classList.contains('is-open'), false);
   page.advance(200);
@@ -126,7 +126,7 @@ test('a compact phone pins the controls after the introduction only when the epi
   assert.equal(phone.scene.top(), 64 + 8 - 272);
   assert.equal(phone.scene.enabled(), true);
   phone.buttons[4].click();
-  assert.equal(phone.fields.strong.textContent, 'Novos caminhos');
+  assert.equal(phone.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
   assert.equal(phone.handle.style.left, '100%');
   assert.deepEqual(phone.scrolls, [850]);
   const short = createTimeline({ layout: { ...layout, height: 350 } });
@@ -144,7 +144,7 @@ test('range input and rapid changes settle on the most recent selection', () => 
   page.advance(250);
   assert.equal(page.handle.style.left, '100%');
   page.advance(1000);
-  assert.equal(page.fields.strong.textContent, 'Novos caminhos');
+  assert.equal(page.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
   assert.match(page.fields.p.textContent, /Engenharia de Software/);
   assert.equal(page.buttons[4].attributes['aria-pressed'], 'true');
 });
@@ -154,14 +154,14 @@ test('changing language updates the current content, labels and pause control', 
   page.buttons[2].click();
   page.halo.click();
   page.setLanguage('en');
-  assert.equal(page.fields.strong.textContent, 'People and operations');
-  assert.match(page.range.attributes['aria-valuetext'], /People and operations/);
+  assert.equal(page.fields.strong.textContent, 'From customer support to team supervision at Concilig');
+  assert.match(page.range.attributes['aria-valuetext'], /From customer support to team supervision at Concilig/);
   assert.equal(page.group.attributes['aria-label'], 'Periods of the journey');
   assert.equal(page.halo.textContent, 'Resume glow');
   page.halo.click();
   assert.equal(page.halo.textContent, 'Pause glow');
   page.setLanguage('pt');
-  assert.equal(page.fields.strong.textContent, 'Pessoas e operações');
+  assert.equal(page.fields.strong.textContent, 'Do atendimento à supervisão na Concilig');
 });
 
 test('reduced motion immediately selects content and can settle an ongoing transition', () => {
@@ -170,10 +170,10 @@ test('reduced motion immediately selects content and can settle an ongoing trans
   page.motion.matches = true;
   page.motion.onChange({ matches: true });
   assert.equal(page.handle.style.left, '100%');
-  assert.equal(page.fields.strong.textContent, 'Novos caminhos');
+  assert.equal(page.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
   page.advance(2000);
   assert.equal(page.panel.classList.contains('is-open'), true);
   page.buttons[3].click();
   assert.equal(page.handle.style.left, '75%');
-  assert.equal(page.fields.strong.textContent, 'Interfaces em prática');
+  assert.equal(page.fields.strong.textContent, 'Front-end na Wexark e na Penumbra Digital');
 });
