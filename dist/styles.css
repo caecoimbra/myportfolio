@@ -31,6 +31,8 @@
   --header: #100f11f0;
   --sans: 'Geist', 'Segoe UI', Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+  --section-scroll-offset: 110px;
+  --footer-min-height: 100px;
 }
 
 :root[data-theme='neblina'] {
@@ -64,7 +66,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--section-scroll-offset); }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -265,7 +267,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .socials { display: flex; gap: 27px; font-size: 12px; }
 .socials a { display: flex; align-items: center; gap: 9px; }
 .socials a:hover { color: var(--accent); }
-.footer { display: flex; align-items: center; gap: 28px; min-height: 100px; color: var(--muted); font-size: 10px; }
+.footer { display: flex; align-items: center; gap: 28px; min-height: var(--footer-min-height); color: var(--muted); font-size: 10px; }
 .footer__brand { display: inline-flex; align-items: center; }
 .footer__brand .brand__mark { width: 70px; height: 34px; }
 .footer > a:last-child { margin-left: auto; }
@@ -288,7 +290,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .section { padding-block: 75px; }
 }
 @media (max-width: 700px) {
-  html { scroll-padding-top: 95px; }
+  html { --section-scroll-offset: 95px; }
   .shell { width: calc(100% - 40px); }
   .header__inner { min-height: 77px; }
   .brand__name { display: none; }

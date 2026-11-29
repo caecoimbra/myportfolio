@@ -218,5 +218,11 @@
     }
     compact.addEventListener('change', configureLayout);
     configureLayout();
+    // The initial fragment can resolve before the scroll scenes reserve their space.
+    if (contact && window.location.hash === '#contato') {
+      requestAnimationFrame(() => {
+        if (window.location.hash === '#contato') contact.scrollIntoView({ behavior: 'instant' });
+      });
+    }
   }
 })();

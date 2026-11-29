@@ -7,6 +7,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The pinned timeline can extend behind the contact panel and past the footer. */
+  main:has(> .journey[data-scroll-scene] + .studio-contact) {
+    overflow-y: clip;
+  }
   .journey[data-scroll-scene] > .shell {
     transition: opacity 180ms ease;
   }
@@ -46,7 +50,25 @@
     transition-delay: 380ms;
   }
 }
+
+@media (width > 840px) and (prefers-reduced-motion: no-preference) {
+  .journey[data-scroll-scene] + .studio-contact .studio-contact__surface {
+    display: grid;
+    align-items: center;
+    min-block-size: calc(100svh - var(--section-scroll-offset) - var(--footer-min-height));
+  }
+}
+
 .studio-contact h2 { font-size: clamp(3rem, 7vw, 6rem); margin: 0 0 .65em; }
+@media (width > 840px) and (height <= 820px) and (prefers-reduced-motion: no-preference) {
+  .journey[data-scroll-scene] + .studio-contact .studio-contact__surface {
+    padding-block: 1.5rem;
+  }
+  .journey[data-scroll-scene] + .studio-contact h2 {
+    font-size: clamp(3rem, 10svh, 6rem);
+    margin-block-end: .42em;
+  }
+}
 .studio-contact__grid {
   display: grid;
   grid-template-columns: minmax(225px, 1fr) minmax(0, 1.8fr) minmax(95px, .56fr);
