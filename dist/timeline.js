@@ -154,8 +154,10 @@
     clearTimeout(revealTimer);
     if (trailFrame !== null) cancelAnimationFrame(trailFrame);
     root.classList.add('is-following-scroll');
+    const moved = index !== handlePeriod;
     selectedPeriod = handlePeriod = index;
     sliderHandle.style.left = `${index * 25}%`;
+    if (moved) showTrail();
     openDrawer(index, true);
     selectPeriod(index);
     scrollReveal?.cancel();

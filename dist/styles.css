@@ -454,7 +454,6 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 }
 .slider-instruction__scroll, .journey[data-scroll-scene] .slider-instruction__manual { display: none; }
 .journey[data-scroll-scene] .slider-instruction__scroll { display: inline; }
-.journey-slider.is-following-scroll .slider-handle { transition-duration: 260ms; }
 .journey-slider.is-following-scroll :is(.drawer-content, .drawer-line, .drawer-frame span, .featured::before) {
   transition: none;
 }
