@@ -359,16 +359,22 @@ test('a fast seek waits for the photo and turn before opening the desk shot', ()
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 1 });
 });
 
-test('returning to the start during the photo hold resets the reveal', () => {
+test('returning to the start during the photo hold turns the coin back to the engraving', () => {
   const page = openGenesis();
+  const coin = page.elements['.coin'];
   page.scroll(.8, 100);
   page.tick(1200);
+  assert.equal(coin.style['--coin-angle'], '180deg');
   page.scroll(0, 1300);
-  page.tick(2000);
-  assert.equal(page.elements['.coin'].style['--coin-angle'], '0deg');
+  assert.equal(coin.style['--coin-angle'], '180deg');
+  page.tick(1850);
+  assert.equal(coin.style['--coin-angle'], '90deg');
+  assert.equal(coin.style['--portrait-opacity'], 1);
   assert.equal(page.hero.style['--emerge'], 0);
   assert.equal(page.poses.at(-1).turn, 0);
   assert.equal(page.poses.at(-1).pullback, 0);
+  page.tick(2400);
+  assert.equal(coin.style['--coin-angle'], '0deg');
 });
 
 test('reduced motion defaults to a static portrait and preserves manual activation', () => {

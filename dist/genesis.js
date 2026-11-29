@@ -102,10 +102,13 @@ function draw(time = performance.now()) {
   progress = window.scrollY <= 0 ? 0 : Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
   // Scroll selects a shot. Its clock completes the motion even after input
   // stops, while the separate return threshold prevents boundary flicker.
-  const snap = !shotsReady || progress === 0;
+  const atStart = progress === 0;
+  const snap = !shotsReady || atStart;
+  // An already visible coin keeps turning when the page reaches the top.
+  const snapFlip = !shotsReady || (atStart && emergeShot.value === 1);
   const flipTarget = progress >= .025 ? 1 : progress <= .005 ? 0 : flipShot.target;
-  const flip = advanceShot(flipShot, flipTarget, time, snap);
-  if (snap) photoReadyAt = flip === 1 ? time - photoHold : null;
+  const flip = advanceShot(flipShot, flipTarget, time, snapFlip);
+  if (snapFlip) photoReadyAt = flip === 1 ? time - photoHold : null;
   else if (flip < 1) photoReadyAt = null;
   else if (photoReadyAt === null) photoReadyAt = time;
   const wantsAvatar = progress >= .13 || (progress > .10 && emergeShot.target === 1);
