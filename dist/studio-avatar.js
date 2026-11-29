@@ -141,6 +141,7 @@
     const canvas = stage.querySelector('.cae-render__bust > canvas');
     const side = stage.querySelector('.cae-render__side');
     const deskImage = desk.querySelector('img');
+    element.dataset.studioDesk = 'loading';
     const source = new Image();
     let wideHead = () => {};
     let renderer, frame, turn = 0, pullback = 0, inView = false, visible = false;
@@ -149,7 +150,7 @@
     let pointer = null, targetDirty = true, targetX = 0, targetY = 0, gazeX = 0, gazeY = 0;
     let wideGaze, sideGaze;
     let headX = 0, headY = 0;
-    let sizeDirty = true, touchRelease, idleTimer;
+    let sizeDirty = true, touchRelease, touchPointer, idleTimer;
 
     function sizePortrait() {
       // Each authored pose occupies one half of the texture. Match the display
@@ -168,10 +169,13 @@
     function rememberPointer(event) {
       if (!visible || !inView || motion.matches) return;
       if (event.pointerType === 'touch') {
-        if (event.type !== 'pointerdown') return;
-        const rect = stage.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) return;
+        if (event.type === 'pointerdown') {
+          if (!event.isPrimary || event.target.closest?.('.studio-screens')) return;
+          const rect = stage.getBoundingClientRect();
+          if (event.clientX < rect.left || event.clientX > rect.right ||
+              event.clientY < rect.top || event.clientY > rect.bottom) return;
+          touchPointer = event.pointerId;
+        } else if (touchPointer !== event.pointerId) return;
       }
       clearTimeout(touchRelease);
       pointer = { x: event.clientX, y: event.clientY };
@@ -180,6 +184,7 @@
     }
     function releasePointer() {
       clearTimeout(touchRelease);
+      touchPointer = undefined;
       pointer = null;
       targetDirty = true;
       schedule();
@@ -187,7 +192,10 @@
     window.addEventListener('pointermove', rememberPointer, { passive: true });
     window.addEventListener('pointerdown', rememberPointer, { passive: true });
     window.addEventListener('pointerup', event => {
-      if (event.pointerType === 'touch' && pointer) touchRelease = setTimeout(releasePointer, 360);
+      if (event.pointerId === touchPointer) {
+        touchPointer = undefined;
+        touchRelease = setTimeout(releasePointer, 360);
+      }
     });
     window.addEventListener('pointercancel', releasePointer);
     window.addEventListener('blur', releasePointer);
@@ -289,10 +297,16 @@
     }
 
     function setPose(nextTurn, nextPullback, show = true) {
+      if (nextPullback < 1 && !source.src && !motion.matches) {
+        element.dataset.studioPortrait = 'loading';
+        source.src = '/assets/studio/retrato.webp';
+      }
       const previousPullback = pullback;
       turn = unit(nextTurn);
       visible = show;
-      pullback = deskReady ? unit(nextPullback) : 0;
+      // The chapter can advance even if the desk image fails. Keep the portrait in view.
+      const canShowDesk = deskReady || (nextPullback === 1 && element.dataset.studioDesk === 'loading');
+      pullback = canShowDesk ? unit(nextPullback) : 0;
       targetDirty = true;
       element.dataset.studioPullback = String(nextPullback);
       if (pullback !== previousPullback || !stage.dataset.shot) placeCamera();
@@ -304,6 +318,7 @@
 
     const markDeskReady = () => {
       deskReady = true;
+      element.dataset.studioDesk = 'ready';
       wideGaze = (x, y) => {
         if ((!x && !y) || motion.matches) return;
         const face = deskFace(desk, deskImage);
@@ -314,7 +329,14 @@
         }
       };
       setPose(turn, Number(element.dataset.studioPullback || 0), visible);
+      document.dispatchEvent(new Event('portfolio:desk-ready'));
     };
+    deskImage.addEventListener('error', () => {
+      element.dataset.studioDesk = 'unavailable';
+      if (motion.matches && !source.src) element.dataset.studioPortrait = 'unavailable';
+      setPose(turn, Number(element.dataset.studioPullback || 0), visible);
+      document.dispatchEvent(new Event('portfolio:desk-ready'));
+    }, { once: true });
     if (deskImage.complete && deskImage.naturalWidth) markDeskReady();
     else deskImage.addEventListener('load', markDeskReady, { once: true });
 
@@ -360,21 +382,23 @@
     }
     canvas.addEventListener('webglcontextrestored', () => { initialized = false; schedule(); });
     source.onload = () => {
+      element.dataset.studioPortrait = 'ready';
       sourceReady = true;
       sideGaze = gazePatches(side, source, 768, 768,
         [[211,368,27,40,8,6], [353,349,35,42,10,6]]);
       schedule();
+      document.dispatchEvent(new Event('portfolio:portrait-ready'));
     };
-    source.src = '/assets/studio/retrato.webp';
+    source.onerror = () => {
+      element.dataset.studioPortrait = 'unavailable';
+      document.dispatchEvent(new Event('portfolio:portrait-ready'));
+    };
     return setPose;
   }
 
-  window.setStudioAvatarPose = (element, turn, pullback, visible = true) => {
-    if (!element) return;
+  window.setStudioAvatarPose = (element, turn, pullback, visible = true, prepare = false) => {
+    if (!element || (!visible && !prepare && !controllers.has(element))) return;
     if (!controllers.has(element)) controllers.set(element, mount(element));
     controllers.get(element)(turn, pullback, visible);
   };
-  for (const element of document.querySelectorAll('[data-studio-avatar]')) {
-    window.setStudioAvatarPose(element, 0, 0, false);
-  }
 })();

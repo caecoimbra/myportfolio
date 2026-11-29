@@ -67,30 +67,59 @@
   .genesis__shell { grid-template-columns: minmax(0,.94fr) minmax(0,1.23fr) minmax(0,1fr); }
 }
 @media (max-width: 849px) {
-  .genesis { --close-size: min(70vw,36svh); --wide-size: min(94vw,55svh); }
+  .genesis { --close-size: min(74vw,29svh); --wide-size: min(82vw,34svh); }
   .genesis[data-play='scroll'] .genesis__shell {
-    min-height: calc(100svh - 70px); max-width: 38rem; padding-block: .8rem 2rem;
-    grid-template-areas: 'identity' 'stage' 'story' 'actions' 'guide';
-    grid-template-rows: auto auto auto auto auto; gap: .45rem;
+    min-height: calc(100svh - var(--header-height)); max-width: 38rem;
+    padding-block: clamp(.65rem,2.2svh,1.4rem);
+    grid-template-areas: 'identity' 'actions' 'stage' 'story' 'guide';
+    gap: clamp(.45rem,1.25svh,.9rem);
   }
-  .genesis__shell .genesis__stage { width: min(58vw, 27svh); }
+  .genesis h1 { font-size: clamp(2rem,9.4vw,4.2rem); }
+  .genesis__shell .genesis__stage { width: min(58vw, 25svh); }
   .genesis__shell .genesis__services { grid-template-columns: 1fr 1fr; }
+  .genesis[data-play='scroll'] .genesis__services { align-self: start; }
   .genesis__shell .genesis__services li { min-height: 37px; }
   .genesis__shell .genesis__intro { font-size: .93rem; line-height: 1.45; }
   .genesis__shell .studio-bio h2 { font-size: 1.75rem; margin-bottom: .35rem; }
   .genesis[data-play='scroll'] .studio-shot {
-    left: 50%;
-    top: calc(var(--stage-center, 34%) + (max(23%, var(--wide-size) * .5 + .4rem) - var(--stage-center, 34%)) * var(--shift));
+    left: calc(var(--stage-x,50%) + (50% - var(--stage-x,50%)) * var(--shift));
+    top: calc(var(--stage-center, 34%) + (var(--wide-size) * .5 + .5rem - var(--stage-center, 34%)) * var(--shift));
   }
   .genesis__shell .genesis__guide { position: static; transform: none; }
   .studio-chapter__shell { display: flex; flex-direction: column; justify-content: flex-end; }
-  .studio-chapter__screens { width: 100%; }
-  .genesis[data-play='scroll'] .studio-chapter__shell { min-height: var(--shot-height); justify-content: flex-start; padding-block: max(48svh, min(98vw,59svh)) 2rem; }
+  .studio-chapter__screens { width: min(100%, 38rem); }
+  .genesis[data-play='scroll'] .studio-chapter__shell {
+    min-height: var(--shot-height); justify-content: flex-start;
+    padding-block: calc(var(--wide-size) + 1rem) 1rem;
+  }
   .genesis[data-play='static'] .studio-shot { max-width: min(90vw,54svh); }
   .studio-chapter { scroll-margin-top: 1rem; }
 }
-@media (max-width: 849px) and (max-height: 620px) {
-  .genesis__shell .genesis__stage { width: min(52vw, 23svh); }
+@media (max-width: 849px) and (max-height: 719px) {
+  .genesis { --wide-size: min(72vw,26svh); --close-size: min(37vw,28svh); }
+  .genesis[data-play='scroll'] .genesis__shell {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr);
+    grid-template-areas: 'identity stage' 'actions actions' 'story story' 'guide guide';
+    gap: .8rem .5rem; padding-block: .75rem;
+  }
+  .genesis__shell .genesis__stage { width: min(32vw,22svh); }
+  .genesis[data-play='scroll'] .genesis__guide {
+    position: absolute; inset-inline: 0; bottom: max(.4rem,env(safe-area-inset-bottom));
+    opacity: clamp(0,1 - var(--introduce) * 2,1); pointer-events: none;
+  }
+}
+@media (pointer: coarse) {
+  .genesis__guide > span:first-child {
+    width: .48rem; height: .48rem; border: solid var(--accent);
+    border-width: 0 1.5px 1.5px 0; border-radius: 0; transform: rotate(45deg);
+  }
+  .genesis__guide > span:first-child::after { content: none; }
+}
+@media (min-width: 620px) and (max-width: 849px) and (max-height: 32rem) {
+  .genesis h1 { font-size: clamp(2rem,5.5vw,2.7rem); }
+}
+@media (max-height: 32rem) and (prefers-reduced-motion: no-preference) {
+  .genesis[data-play='static'] .coin__turn { transition: transform 700ms cubic-bezier(.4,0,.2,1); }
 }
 .projects, .journey { position: relative; }
 .projects::before, .journey::before {
@@ -114,7 +143,7 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .projects > :is(h2, .projects__note),
+    .projects > .projects__heading,
     .projects:not([data-view='wheel']) .project-card,
     .journey__intro > :is(h2, p:not(.eyebrow)) {
       animation: studio-arrival linear both;

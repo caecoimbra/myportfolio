@@ -79,6 +79,10 @@
   background: url('/assets/studio/retrato.webp') right center / 200% 100% no-repeat;
   transform-origin: 50% 76%;
 }
+[data-studio-portrait='unavailable'] .cae-render__side {
+  background: url('/assets/caetano-portrait.webp') center / contain no-repeat;
+  mask-image: radial-gradient(closest-side, black 90%, transparent);
+}
 .cae-render__bust > canvas { visibility: hidden; }
 .cae-render--live .cae-render__bust > canvas { visibility: visible; }
 .cae-render--live .cae-render__bust > i { visibility: hidden; }

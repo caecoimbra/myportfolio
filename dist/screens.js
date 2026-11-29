@@ -91,7 +91,7 @@ function mountStudioScreens(container, language, pageText = translations[languag
     + screen('services', text.services, pageText.servicesTitle, offer);
   container.dataset.screenLanguage = language;
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const compact = window.matchMedia('(max-width: 849px) and (max-height: 719px), (max-height: 589px)');
+  const compact = window.matchMedia('(max-height: 32rem), (min-width: 850px) and (max-height: 589px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const panels = [...container.querySelectorAll('.studio-screen')];
   const hero = container.closest('.genesis');
@@ -162,20 +162,13 @@ function mountStudioScreens(container, language, pageText = translations[languag
       hoverTimers.forEach(clearTimeout);
     },
   });
-  function configureLayout(openAll) {
-    chapter?.toggleAttribute('data-studio-flow', compact.matches);
-    for (const panel of panels) {
-      if (compact.matches) {
-        panel.removeAttribute('name');
-        if (openAll) panel.open = true;
-      } else {
-        panel.setAttribute('name', 'studio-screens');
-      }
-    }
+  function configureLayout() {
+    chapter?.toggleAttribute('data-studio-flow', compact.matches || reducedMotion.matches);
     scene?.refresh();
   }
-  compact.addEventListener('change', () => configureLayout(true), { signal: events.signal });
-  configureLayout(!previousController);
+  compact.addEventListener('change', configureLayout, { signal: events.signal });
+  reducedMotion.addEventListener('change', configureLayout, { signal: events.signal });
+  configureLayout();
   for (const [index, panel] of panels.entries()) {
     const summary = panel.querySelector('summary');
     let openTimer;
