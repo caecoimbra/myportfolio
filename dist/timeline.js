@@ -31,51 +31,22 @@
   let arrivalTimer;
   let revealTimer;
   const section = root.closest?.('#trajetoria');
-  let automaticTimer;
-  let scrollFrame = null;
-  let manual = false;
-  let scrollEnabled = false;
-  let desiredPeriod = 0;
-  let readStartedAt = performance.now();
-  let scrollStart = 0, scrollTravel = 1;
-  let wasVisible = false;
+  let sequence;
 
-  function takeControl() {
-    manual = true;
-    clearTimeout(automaticTimer);
+  function headerHeight() {
+    return document.querySelector('.header')?.getBoundingClientRect().height || 80;
   }
 
-  function followScroll() {
-    scrollFrame = null;
-    clearTimeout(automaticTimer);
-    if (!scrollEnabled || manual || document.hidden || reducedMotion.matches) return;
-    const rect = root.getBoundingClientRect();
-    if (rect.bottom < 100 || rect.top > innerHeight * .85) { wasVisible = false; return; }
-    if (!wasVisible) { wasVisible = true; readStartedAt = performance.now(); }
-    const progress = Math.max(0, Math.min(1, (window.scrollY - scrollStart) / scrollTravel));
-    desiredPeriod = Math.min(periods.length - 1, Math.floor(progress * periods.length));
-    if (desiredPeriod === selectedPeriod || drawerPhase !== 'open' || !featured.classList.contains('is-open')) return;
-    const remaining = 1800 - (performance.now() - readStartedAt);
-    if (remaining > 0) automaticTimer = setTimeout(queueScroll, remaining);
-    else selectPeriod(selectedPeriod + Math.sign(desiredPeriod - selectedPeriod));
+  function chapterAnchor() {
+    return section.getBoundingClientRect().top + window.scrollY - headerHeight();
   }
 
-  function queueScroll() {
-    if (section && scrollFrame === null) scrollFrame = requestAnimationFrame(followScroll);
-  }
-
-  function measureScroll() {
+  function measureSequence() {
     if (!section) return;
-    const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height || 80;
-    const pin = headerHeight + 16;
-    scrollEnabled = !reducedMotion.matches && root.offsetHeight < innerHeight - pin - 30;
-    section.toggleAttribute('data-scroll-timeline', scrollEnabled);
-    scrollTravel = innerHeight * 1.8;
-    section.style.setProperty('--journey-travel', scrollTravel + 'px');
-    section.style.setProperty('--journey-pin', pin + 'px');
-    const intro = section.querySelector('.journey__intro');
-    scrollStart = intro.getBoundingClientRect().bottom + window.scrollY - pin;
-    queueScroll();
+    section.style.setProperty('--journey-header', headerHeight() + 'px');
+    section.toggleAttribute('data-step-timeline',
+      Boolean(window.createScrollSequence) && !reducedMotion.matches);
+    sequence?.refresh();
   }
 
   function entryAt(index) {
@@ -144,8 +115,6 @@
     drawerLine.classList.add('is-open');
     const reveal = () => {
       featured.classList.add('is-open');
-      readStartedAt = performance.now();
-      queueScroll();
     };
     if (reducedMotion.matches) reveal();
     else revealTimer = setTimeout(reveal, timing.connector);
@@ -189,15 +158,15 @@
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
   }
 
-  range.addEventListener('input', () => { takeControl(); selectPeriod(Number(range.value)); });
-  buttons.forEach(button => button.addEventListener('click', () => { takeControl(); selectPeriod(Number(button.dataset.index)); }));
+  range.addEventListener('input', () => selectPeriod(Number(range.value)));
+  buttons.forEach(button => button.addEventListener('click', () => selectPeriod(Number(button.dataset.index))));
   haloControl.addEventListener('click', () => {
     root.classList.toggle('halo-paused', !root.classList.contains('halo-paused'));
     updateLanguage();
   });
-  document.addEventListener('portfolio:languagechange', () => { updateLanguage(); measureScroll(); });
+  document.addEventListener('portfolio:languagechange', () => { updateLanguage(); measureSequence(); });
   reducedMotion.addEventListener?.('change', event => {
-    measureScroll();
+    measureSequence();
     if (!event.matches) return;
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
@@ -209,26 +178,25 @@
   updateLanguage();
   fallback.hidden = true;
   root.hidden = false;
-  if (section) {
-    featured.addEventListener('transitionend', event => {
-      if (event.target === featured.querySelector('.drawer-content') &&
-          event.propertyName === 'opacity' && featured.classList.contains('is-open')) {
-        readStartedAt = performance.now();
-        queueScroll();
-      }
+  if (section && window.createScrollSequence) {
+    measureSequence();
+    sequence = window.createScrollSequence({
+      element: section,
+      anchor: chapterAnchor,
+      enabled: () => !reducedMotion.matches &&
+        section.offsetHeight <= innerHeight - headerHeight() + 1,
+      count: periods.length,
+      getIndex: () => selectedPeriod,
+      select: selectPeriod,
+      ready: () => drawerPhase === 'open' && selectedPeriod === displayedPeriod &&
+        featured.classList.contains('is-open') &&
+        Number(getComputedStyle(featured.querySelector('.drawer-content')).opacity) > .999,
+      enter: direction => selectPeriod(direction > 0 ? 0 : periods.length - 1),
+      exit: direction => direction > 0
+        ? document.querySelector('#contato').getBoundingClientRect().top + window.scrollY - headerHeight()
+        : Math.max(0, chapterAnchor() - innerHeight * .9),
     });
-    root.addEventListener('focusin', takeControl);
-    root.addEventListener('pointerdown', event => {
-      if (event.pointerType !== 'touch') takeControl();
-    }, { passive: true });
-    window.addEventListener('scroll', queueScroll, { passive: true });
-    window.addEventListener('resize', measureScroll);
-    document.addEventListener('visibilitychange', () => {
-      readStartedAt = performance.now();
-      if (document.hidden) clearTimeout(automaticTimer);
-      else queueScroll();
-    });
-    measureScroll();
-    document.fonts?.ready.then(measureScroll);
+    window.addEventListener('resize', measureSequence);
+    document.fonts?.ready.then(measureSequence);
   }
 })();

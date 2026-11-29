@@ -122,11 +122,24 @@
   line-height: 1.4;
 }
 .studio-screen__body > .text-link { margin-top: 1rem; }
+.studio-screens[data-scroll-sequence] .studio-screen__body {
+  max-height: min(31svh, 20rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
 @media (min-width: 761px) and (min-height: 35rem) {
   .studio-screen__body { max-height: min(37svh, 23rem); overflow-y: auto; }
 }
 @media (hover: hover) {
   .studio-screen summary:hover .studio-screen__bar { border-color: var(--accent); }
+}
+@media (max-width: 849px) {
+  .genesis[data-play='scroll'] .studio-chapter__shell:has([data-scroll-sequence]) {
+    padding-block: 32svh 1rem;
+  }
+  .studio-screens[data-scroll-sequence] .studio-screen__body {
+    max-height: 22svh;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .studio-screen, .studio-screen__bar { transition: border-color 180ms, box-shadow 240ms; }
