@@ -452,8 +452,22 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .journey > .shell { padding-block: 1.15rem; }
   .journey .featured { padding: 15px; }
 }
-.slider-instruction__scroll, .journey[data-scroll-scene] .slider-instruction__manual { display: none; }
-.journey[data-scroll-scene] .slider-instruction__scroll { display: inline; }
+.journey-slider .slider-instruction { display: grid; }
+.slider-instruction > span { grid-area: 1 / 1; }
+.slider-instruction__scroll, .journey[data-scroll-scene] .slider-instruction__manual { visibility: hidden; }
+.journey[data-scroll-scene] .slider-instruction__scroll { visibility: visible; }
+@media (max-width: 849px) {
+  .journey .slider-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+  }
+  .journey .halo-control { padding-inline: .35rem; }
+  .journey .time-slider { margin-block-start: .5rem; }
+  .journey .slider-rail, .journey .time-range { height: 44px; }
+  .journey .featured { margin-block-start: 11px; }
+}
 .journey-slider.is-following-scroll :is(.drawer-content, .drawer-line, .drawer-frame span, .featured::before) {
   transition: none;
 }

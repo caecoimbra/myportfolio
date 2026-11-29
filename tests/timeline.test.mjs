@@ -20,7 +20,7 @@ function classes(initial = []) {
   };
 }
 
-function createTimeline({ reduced = false } = {}) {
+function createTimeline({ reduced = false, touch = false, layout } = {}) {
   let time = 0;
   let timerId = 0;
   const timers = new Map();
@@ -28,7 +28,7 @@ function createTimeline({ reduced = false } = {}) {
   const fields = { '.date': { textContent: '' }, strong: { textContent: '' }, p: { textContent: '' } };
   const panel = {
     classList: classes(['is-open']), style: { setProperty(key, value) { this[key] = value; } },
-    querySelector: selector => fields[selector],
+    querySelector: selector => fields[selector] || {},
   };
   const range = {
     value: '0', attributes: {}, listeners: {},
@@ -44,17 +44,39 @@ function createTimeline({ reduced = false } = {}) {
   const handle = { style: { left: '0%' } };
   const halo = { textContent: '', addEventListener(type, callback) { this.click = callback; } };
   const group = { attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } };
-  const elements = { '.featured': panel, '.time-range': range, '.periods': group, '.slider-grid': {}, '.slider-handle': handle, '.slider-dust': {}, '.drawer-line': line, '.halo-control': halo };
+  const elements = { '.featured': panel, '.time-range': range, '.periods': group, '.slider-grid': { getBoundingClientRect: () => ({ left: 0 }) }, '.slider-handle': handle, '.slider-dust': {}, '.drawer-line': line, '.halo-control': halo };
   const root = {
     classList: classes(), hidden: true, style: { setProperty(key, value) { this[key] = value; } },
     querySelector: selector => elements[selector], querySelectorAll: () => buttons,
   };
   const fallback = { hidden: false };
+  const scrolls = [];
+  let scene;
+  if (layout) {
+    const shell = { offsetHeight: layout.shellHeight, getBoundingClientRect: () => ({ top: 0 }) };
+    root.closest = () => ({
+      querySelector: () => shell,
+      hasAttribute: () => layout.pinned,
+      getBoundingClientRect: () => ({ top: -250 }),
+      style: { getPropertyValue: key => key === '--scene-distance' ? '1000px' : '-200px' },
+    });
+    root.getBoundingClientRect = () => ({ top: layout.controlsTop });
+  }
   const listeners = {};
   const context = {
     translations: definitions.copy, language: 'pt',
-    document: { querySelector: selector => selector === '#journey-slider' ? root : fallback, addEventListener(type, callback) { listeners[type] = callback; } },
-    window: { matchMedia: () => motion }, performance: { now: () => time },
+    document: { querySelector: selector => ({
+      '#journey-slider': root, '#timeline-fallback': fallback, '.header': { getBoundingClientRect: () => ({ height: 64 }) },
+    })[selector], addEventListener(type, callback) { listeners[type] = callback; } },
+    innerHeight: layout?.height,
+    window: {
+      matchMedia(query) {
+        if (query.includes('prefers-reduced-motion')) return motion;
+        return { matches: query.includes('pointer') ? touch : !!layout?.narrow };
+      },
+      createScrollScene: options => { scene = options; },
+      scrollBy: options => scrolls.push(options.top),
+    }, performance: { now: () => time },
     requestAnimationFrame: () => 1, cancelAnimationFrame() {},
     setTimeout(callback, duration) { const id = ++timerId; timers.set(id, { callback, at: time + duration }); return id; },
     clearTimeout(id) { timers.delete(id); },
@@ -70,7 +92,7 @@ function createTimeline({ reduced = false } = {}) {
     time = target;
   }
   function setLanguage(language) { context.language = language; listeners['portfolio:languagechange'](); }
-  return { buttons, range, panel, line, handle, fields, motion, root, halo, fallback, group, advance, setLanguage };
+  return { buttons, range, panel, line, handle, fields, motion, root, halo, fallback, group, advance, setLanguage, scene, scrolls };
 }
 
 test('the slider replaces a readable fallback only after initialization', () => {
@@ -96,6 +118,21 @@ test('the drawer closes before the light travels and opens at the chosen period'
   assert.equal(page.panel.classList.contains('is-open'), false);
   page.advance(200);
   assert.equal(page.panel.classList.contains('is-open'), true);
+});
+
+test('a compact phone pins the controls after the introduction only when the episode fits', () => {
+  const layout = { narrow: true, height: 568, shellHeight: 746, controlsTop: 272 };
+  const phone = createTimeline({ touch: true, layout: { ...layout, pinned: true } });
+  assert.equal(phone.scene.top(), 64 + 8 - 272);
+  assert.equal(phone.scene.enabled(), true);
+  phone.buttons[4].click();
+  assert.equal(phone.fields.strong.textContent, 'Novos caminhos');
+  assert.equal(phone.handle.style.left, '100%');
+  assert.deepEqual(phone.scrolls, [850]);
+  const short = createTimeline({ layout: { ...layout, height: 350 } });
+  assert.equal(short.scene.enabled(), false);
+  assert.equal(short.root.hidden, false);
+  assert.equal(short.fallback.hidden, true);
 });
 
 test('range input and rapid changes settle on the most recent selection', () => {

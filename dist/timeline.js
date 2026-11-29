@@ -20,6 +20,7 @@
   const drawerLine = root.querySelector('.drawer-line');
   const haloControl = root.querySelector('.halo-control');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const touchInput = window.matchMedia('(pointer: coarse)');
   root.style.setProperty('--travel-duration', `${timing.travel}ms`);
   root.style.setProperty('--connector-duration', `${timing.connector}ms`);
   let trailFrame = null;
@@ -72,10 +73,11 @@
     let previousX = null;
     let previousTime = 0;
     const until = performance.now() + timing.travel + 40;
+    const gridLeft = sliderGrid.getBoundingClientRect().left;
     function draw(now) {
       if (reducedMotion.matches) { trailFrame = null; return; }
       const rect = sliderHandle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2 - sliderGrid.getBoundingClientRect().left;
+      const x = rect.left + rect.width / 2 - gridLeft;
       if (previousX === null) previousX = x;
       if (Math.abs(x - previousX) >= 1.5 && now - previousTime >= 35) {
         const sparkle = document.createElement('span');
@@ -147,7 +149,7 @@
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
   }
 
-  function showScrollPeriod(index) {
+  function showPeriodWithTrail(index) {
     if (index === selectedPeriod && drawerPhase === 'open' && featured.classList.contains('is-open')) return;
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
@@ -168,6 +170,19 @@
   }
 
   function selectManually(index) {
+    if (touchInput.matches && !reducedMotion.matches) {
+      showPeriodWithTrail(index);
+      // Continue the next swipe from the date chosen on the pinned rail.
+      if (section?.hasAttribute('data-scroll-scene')) {
+        const distance = parseFloat(section.style.getPropertyValue('--scene-distance'));
+        const top = parseFloat(section.style.getPropertyValue('--scene-top'));
+        const offset = top - section.getBoundingClientRect().top;
+        if (offset >= 0 && offset <= distance && Math.floor(offset / distance * periods.length) !== index) {
+          window.scrollBy({ top: (index + .5) / periods.length * distance - offset, behavior: 'instant' });
+        }
+      }
+      return;
+    }
     scrollReveal?.cancel();
     root.classList.remove('is-following-scroll');
     selectPeriod(index);
@@ -196,30 +211,27 @@
   if (section && window.createScrollScene) {
     const shell = section.querySelector('.shell');
     const contact = document.querySelector('#contato');
-    const compact = window.matchMedia('(max-width: 849px) and (max-height: 779px), (max-height: 659px)');
-    const scene = window.createScrollScene({
+    const narrow = window.matchMedia('(max-width: 849px)');
+    // Let the introduction scroll past when only the controls and episode fit.
+    function pinTop() {
+      const header = headerHeight();
+      if (!narrow.matches || shell.offsetHeight <= innerHeight - header) return header;
+      return header + 8 - (root.getBoundingClientRect().top - shell.getBoundingClientRect().top);
+    }
+    window.createScrollScene({
       element: section,
-      top: headerHeight,
-      enabled: () => !compact.matches && shell.offsetHeight <= innerHeight - headerHeight()
-        - (section.hasAttribute('data-scroll-scene') ? 0 : 28),
+      top: pinTop,
+      enabled: () => shell.offsetHeight + pinTop() <= innerHeight,
       steps: periods.length,
       length: 1.65,
-      render: showScrollPeriod,
+      render: showPeriodWithTrail,
       renderProgress(progress) {
         if (!contact) return;
         const revealContact = progress >= .93;
-        if (revealContact && !contact.hasAttribute('data-contact-revealed')) showScrollPeriod(periods.length - 1);
+        if (revealContact && !contact.hasAttribute('data-contact-revealed')) showPeriodWithTrail(periods.length - 1);
         contact.toggleAttribute('data-contact-revealed', revealContact);
       },
     });
-    function configureLayout() {
-      root.hidden = compact.matches;
-      fallback.hidden = !compact.matches;
-      if (compact.matches) fallback.querySelectorAll('details').forEach(episode => { episode.open = true; });
-      scene.refresh();
-    }
-    compact.addEventListener('change', configureLayout);
-    configureLayout();
     // The initial fragment can resolve before the scroll scenes reserve their space.
     if (contact && window.location.hash === '#contato') {
       requestAnimationFrame(() => {
