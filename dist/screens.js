@@ -5,9 +5,12 @@ const studioScreenText = {
     background: 'Minha bagagem',
     services: 'Como posso ajudar',
     softSkills: [
-      ['Comunicação e escuta ativa', 'No atendimento, eu fazia perguntas para entender o que a pessoa precisava. Nos treinamentos, adaptava a explicação para quem estava começando.'],
-      ['Trabalho em equipe', 'Trabalhei com outras pessoas nas entregas de interfaces e na organização das rotinas de atendimento.'],
-      ['Liderança e feedback', 'Na supervisão de CX, acompanhava indicadores, dava feedback e construía planos de ação com a equipe.'],
+      ['Comunicação e escuta ativa', 'No atendimento, fazia perguntas para entender o que cada pessoa precisava.'],
+      ['Trabalho em equipe', 'Colaborei nas entregas de interfaces e nas rotinas de atendimento.'],
+      ['Liderança e feedback', 'Supervisionei equipes de CX e dei feedback sobre os atendimentos.'],
+      ['Didática', 'Criei treinamentos e adaptei as explicações para quem estava começando.'],
+      ['Pensamento analítico', 'Acompanhei indicadores de atendimento e montei planos de ação com a equipe.'],
+      ['Aprendizado contínuo', 'Comecei com tutoriais, segui na Trybe e estudei automação com n8n.'],
     ],
     groups: [
       ['Interfaces e desenvolvimento web', ['HTML', 'CSS', 'Flexbox', 'Design responsivo', 'Formulários', 'JavaScript ES6+', 'DOM e eventos', 'Web Storage', 'JavaScript assíncrono', 'React', 'Hooks', 'Context API', 'Redux', 'Next.js']],
@@ -22,9 +25,12 @@ const studioScreenText = {
     background: 'My background',
     services: 'How I can help',
     softSkills: [
-      ['Communication and active listening', 'In customer service, I asked questions to understand what each person needed. When training new colleagues, I adapted my explanations to their experience.'],
-      ['Teamwork', 'I worked with others to deliver web interfaces and coordinate day-to-day customer service.'],
-      ['Leadership and feedback', 'As a CX supervisor, I tracked performance, gave feedback and worked with the team on action plans.'],
+      ['Communication and active listening', 'I asked questions to understand what each customer needed.'],
+      ['Teamwork', 'I worked with others on web interfaces and day-to-day customer service.'],
+      ['Leadership and feedback', 'I supervised CX teams and gave feedback on customer calls.'],
+      ['Teaching and training', 'I created training sessions and adapted my explanations for new colleagues.'],
+      ['Analytical thinking', 'I tracked service metrics and built action plans with the team.'],
+      ['Continuous learning', 'I started with tutorials, studied at Trybe and took courses in n8n automation.'],
     ],
     groups: [
       ['Interfaces and web development', ['HTML', 'CSS', 'Flexbox', 'Responsive design', 'Forms', 'JavaScript ES6+', 'DOM and events', 'Web Storage', 'Asynchronous JavaScript', 'React', 'Hooks', 'Context API', 'Redux', 'Next.js']],
