@@ -14,9 +14,13 @@ const shortScreen = matchMedia('(max-width: 849px) and (max-height: 620px)');
 const useStaticLayout = () => reduced.matches || shortScreen.matches;
 let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
 let visualProgress = 0, previousFrame;
+const flipShot = { value: 0, target: 0, from: 0, start: 0, duration: 1100 };
+const emergeShot = { value: 0, target: 0, from: 0, start: 0, duration: 520 };
 const turnShot = { value: 0, target: 0, from: 0, start: 0, duration: 560 };
 const deskShot = { value: 0, target: 0, from: 0, start: 0, duration: 780 };
 let shotsReady = false;
+let photoReadyAt = null;
+const photoHold = 480;
 
 function advanceShot(shot, target, time, snap) {
   if (snap) {
@@ -95,14 +99,25 @@ function draw(time = performance.now()) {
     window.setStudioAvatarPose?.(avatar, 1, 1);
     return;
   }
-  progress = Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
+  progress = window.scrollY <= 0 ? 0 : Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
   // Scroll selects a shot. Its clock completes the motion even after input
   // stops, while the separate return threshold prevents boundary flicker.
-  const turnTarget = progress >= .30 ? 1 : progress <= .25 ? 0 : turnShot.target;
   const snap = !shotsReady || progress === 0;
+  const flipTarget = progress >= .025 ? 1 : progress <= .005 ? 0 : flipShot.target;
+  const flip = advanceShot(flipShot, flipTarget, time, snap);
+  if (snap) photoReadyAt = flip === 1 ? time - photoHold : null;
+  else if (flip < 1) photoReadyAt = null;
+  else if (photoReadyAt === null) photoReadyAt = time;
+  const wantsAvatar = progress >= .13 || (progress > .10 && emergeShot.target === 1);
+  const photoReady = flip === 1 && time - photoReadyAt >= photoHold;
+  if (wantsAvatar && flip === 1 && !photoReady) queueDraw();
+  const emerge = advanceShot(emergeShot, wantsAvatar && photoReady ? 1 : 0, time, snap);
+  const turnTarget = progress >= .30 && (snap || emerge === 1) ? 1 : progress <= .25 ? 0 : turnShot.target;
   const turn = advanceShot(turnShot, turnTarget, time, snap);
   const deskTarget = progress >= .77 && (snap || turn === 1) ? 1 : progress <= .69 ? 0 : deskShot.target;
+  const deskWasReady = deskShot.value === 1;
   const pullback = advanceShot(deskShot, deskTarget, time, snap);
+  if (!deskWasReady && pullback === 1) document.dispatchEvent(new Event('portfolio:studio-ready'));
   shotsReady = true;
   // Interpolate wheel notches on the display clock while keeping anchors,
   // large seeks and the browser's native scroll position immediate.
@@ -115,10 +130,8 @@ function draw(time = performance.now()) {
     visualProgress = progress;
   }
   previousFrame = time;
-  const flip = phase(visualProgress, 0, .14);
-  const emerge = phase(visualProgress, .13, .27);
   const introduce = turn;
-  const clear = phase(visualProgress, .62, .77);
+  const clear = phase(visualProgress, .62, .77) * turn;
   const shift = pullback;
 
   coin.style.setProperty('--coin-angle', (180 * flip) + 'deg');

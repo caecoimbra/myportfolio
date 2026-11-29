@@ -30,6 +30,53 @@
   let departureTimer;
   let arrivalTimer;
   let revealTimer;
+  const section = root.closest?.('#trajetoria');
+  let automaticTimer;
+  let scrollFrame = null;
+  let manual = false;
+  let scrollEnabled = false;
+  let desiredPeriod = 0;
+  let readStartedAt = performance.now();
+  let scrollStart = 0, scrollTravel = 1;
+  let wasVisible = false;
+
+  function takeControl() {
+    manual = true;
+    clearTimeout(automaticTimer);
+  }
+
+  function followScroll() {
+    scrollFrame = null;
+    clearTimeout(automaticTimer);
+    if (!scrollEnabled || manual || document.hidden || reducedMotion.matches) return;
+    const rect = root.getBoundingClientRect();
+    if (rect.bottom < 100 || rect.top > innerHeight * .85) { wasVisible = false; return; }
+    if (!wasVisible) { wasVisible = true; readStartedAt = performance.now(); }
+    const progress = Math.max(0, Math.min(1, (window.scrollY - scrollStart) / scrollTravel));
+    desiredPeriod = Math.min(periods.length - 1, Math.floor(progress * periods.length));
+    if (desiredPeriod === selectedPeriod || drawerPhase !== 'open' || !featured.classList.contains('is-open')) return;
+    const remaining = 1800 - (performance.now() - readStartedAt);
+    if (remaining > 0) automaticTimer = setTimeout(queueScroll, remaining);
+    else selectPeriod(selectedPeriod + Math.sign(desiredPeriod - selectedPeriod));
+  }
+
+  function queueScroll() {
+    if (section && scrollFrame === null) scrollFrame = requestAnimationFrame(followScroll);
+  }
+
+  function measureScroll() {
+    if (!section) return;
+    const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height || 80;
+    const pin = headerHeight + 16;
+    scrollEnabled = !reducedMotion.matches && root.offsetHeight < innerHeight - pin - 30;
+    section.toggleAttribute('data-scroll-timeline', scrollEnabled);
+    scrollTravel = innerHeight * 1.8;
+    section.style.setProperty('--journey-travel', scrollTravel + 'px');
+    section.style.setProperty('--journey-pin', pin + 'px');
+    const intro = section.querySelector('.journey__intro');
+    scrollStart = intro.getBoundingClientRect().bottom + window.scrollY - pin;
+    queueScroll();
+  }
 
   function entryAt(index) {
     const entry = periods[index];
@@ -95,8 +142,13 @@
     featured.style.setProperty('--frame-anchor', `calc(${index * 25}% ${offset < 0 ? '-' : '+'} ${Math.abs(offset)}px)`);
     updatePanel(index);
     drawerLine.classList.add('is-open');
-    if (reducedMotion.matches) featured.classList.add('is-open');
-    else revealTimer = setTimeout(() => featured.classList.add('is-open'), timing.connector);
+    const reveal = () => {
+      featured.classList.add('is-open');
+      readStartedAt = performance.now();
+      queueScroll();
+    };
+    if (reducedMotion.matches) reveal();
+    else revealTimer = setTimeout(reveal, timing.connector);
   }
 
   function travelToSelectedPeriod() {
@@ -137,14 +189,15 @@
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
   }
 
-  range.addEventListener('input', () => selectPeriod(Number(range.value)));
-  buttons.forEach(button => button.addEventListener('click', () => selectPeriod(Number(button.dataset.index))));
+  range.addEventListener('input', () => { takeControl(); selectPeriod(Number(range.value)); });
+  buttons.forEach(button => button.addEventListener('click', () => { takeControl(); selectPeriod(Number(button.dataset.index)); }));
   haloControl.addEventListener('click', () => {
     root.classList.toggle('halo-paused', !root.classList.contains('halo-paused'));
     updateLanguage();
   });
-  document.addEventListener('portfolio:languagechange', updateLanguage);
+  document.addEventListener('portfolio:languagechange', () => { updateLanguage(); measureScroll(); });
   reducedMotion.addEventListener?.('change', event => {
+    measureScroll();
     if (!event.matches) return;
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
@@ -156,4 +209,26 @@
   updateLanguage();
   fallback.hidden = true;
   root.hidden = false;
+  if (section) {
+    featured.addEventListener('transitionend', event => {
+      if (event.target === featured.querySelector('.drawer-content') &&
+          event.propertyName === 'opacity' && featured.classList.contains('is-open')) {
+        readStartedAt = performance.now();
+        queueScroll();
+      }
+    });
+    root.addEventListener('focusin', takeControl);
+    root.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch') takeControl();
+    }, { passive: true });
+    window.addEventListener('scroll', queueScroll, { passive: true });
+    window.addEventListener('resize', measureScroll);
+    document.addEventListener('visibilitychange', () => {
+      readStartedAt = performance.now();
+      if (document.hidden) clearTimeout(automaticTimer);
+      else queueScroll();
+    });
+    measureScroll();
+    document.fonts?.ready.then(measureScroll);
+  }
 })();

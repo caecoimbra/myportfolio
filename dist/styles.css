@@ -413,3 +413,16 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider .featured strong { margin: 8px 0; }
 .journey-slider button:focus-visible, .journey-slider summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .journey-slider .slider-handle, .journey-slider .drawer-line, .journey-slider .drawer-content, .journey-slider .drawer-frame span, .journey-slider .featured::before { transition: none; } .journey-slider .slider-handle::after { animation: none; } .journey-slider .sparkle, .journey-slider .halo-control { display: none; } }
+
+/* Native page scroll selects episodes while the reading panel stays in view. */
+.journey[data-scroll-timeline] > .shell {
+  min-height: calc(100svh + var(--journey-travel));
+}
+.journey[data-scroll-timeline] .journey-slider {
+  position: sticky;
+  top: var(--journey-pin);
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey[data-scroll-timeline] > .shell { min-height: 0; }
+  .journey[data-scroll-timeline] .journey-slider { position: static; }
+}

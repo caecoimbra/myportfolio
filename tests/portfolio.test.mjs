@@ -247,6 +247,7 @@ function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
     document, window, innerHeight: 800, innerWidth: 1280, scrollY: 0,
     navigator: {},
     performance: { now: () => 0 },
+    Event,
     matchMedia: query => query.includes('reduced-motion') ? preference : { matches: false, addEventListener() {} },
     Date: class extends Date { constructor() { super(fixed.getTime()); } },
     requestAnimationFrame(callback) { animation = callback; return 1; },
@@ -267,80 +268,107 @@ function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
   return { document, window, hero, preference, elements, poses, scroll, tick: now => animation(now) };
 }
 
-test('scroll moves the coin proportionally, reverses and preserves native input', () => {
+test('a fast wheel step gives the coin its full duration and holds the photograph', () => {
   const page = openGenesis();
   const coin = page.elements['.coin'];
-  page.scroll(.08);
-  const first = parseFloat(coin.style['--coin-angle']);
-  page.scroll(.12);
-  assert.ok(parseFloat(coin.style['--coin-angle']) > first && parseFloat(coin.style['--coin-angle']) < 180);
-  page.scroll(.08);
-  assert.equal(parseFloat(coin.style['--coin-angle']), first);
+  page.scroll(.8, 100);
+  assert.equal(parseFloat(coin.style['--coin-angle']), 0);
+  page.tick(650);
+  assert.equal(parseFloat(coin.style['--coin-angle']), 90);
+  assert.equal(page.hero.style['--emerge'], 0);
+  page.tick(1200);
+  assert.equal(parseFloat(coin.style['--coin-angle']), 180);
+  page.tick(1500);
+  assert.equal(page.hero.style['--emerge'], 0);
+  assert.equal(coin.style['--portrait-opacity'], 1);
+  page.tick(1680);
+  page.tick(1940);
+  assert.ok(page.hero.style['--emerge'] > 0 && page.hero.style['--emerge'] < 1);
+  page.tick(2200);
+  assert.equal(page.hero.style['--emerge'], 1);
   assert.equal(page.window.dispatch('wheel', { deltaY: 80 }).defaultPrevented, false);
   assert.equal(page.window.dispatch('touchmove').defaultPrevented, false);
   assert.equal(page.window.dispatch('keydown', { key: 'PageDown' }).defaultPrevented, false);
 });
 
+function completeReveal(page) {
+  page.tick(1200);
+  page.tick(1680);
+  page.tick(2200);
+}
+
 test('scroll triggers complete timed shots and synchronizes the biography with the turn', () => {
   const page = openGenesis();
   page.scroll(.31, 100);
+  completeReveal(page);
   assert.equal(page.poses.at(-1).turn, 0);
-  page.tick(380);
+  page.tick(2480);
   assert.ok(page.poses.at(-1).turn > 0 && page.poses.at(-1).turn < 1);
   assert.equal(page.hero.style['--introduce'], page.poses.at(-1).turn);
-  page.tick(700);
-  assert.equal(page.poses.at(-1).turn, 1);
-  assert.equal(page.poses.at(-1).pullback, 0);
-  page.scroll(.57, 720);
+  page.tick(2800);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
+  page.scroll(.57, 2900);
   assert.equal(page.elements['.genesis__actions'].inert, false);
-  page.scroll(.78, 800);
-  page.tick(1100);
+  page.scroll(.78, 3000);
+  page.tick(3300);
   assert.ok(page.poses.at(-1).pullback > 0 && page.poses.at(-1).pullback < 1);
-  page.tick(1600);
+  page.tick(3800);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 1 });
   assert.equal(page.elements['.genesis__actions'].inert, true);
-  page.scroll(.57, 1700);
-  page.tick(2500);
+  page.scroll(.57, 3900);
+  page.tick(4700);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
 });
+
 test('trigger thresholds tolerate small scroll reversals and finish a deliberate return', () => {
   const page = openGenesis();
   page.scroll(.31, 100);
-  page.tick(300);
-  const during = page.poses.at(-1).turn;
-  page.scroll(.28, 350);
-  assert.ok(page.poses.at(-1).turn > during);
-  page.tick(700);
+  completeReveal(page);
+  page.tick(2800);
+  page.scroll(.28, 2900);
   assert.equal(page.poses.at(-1).turn, 1);
-  page.scroll(.24, 800);
-  page.tick(1400);
-  assert.equal(page.poses.at(-1).turn, 0);
-  page.scroll(.31, 1500);
-  page.tick(1700);
+  page.scroll(.24, 3000);
+  page.tick(3300);
   const interrupted = page.poses.at(-1).turn;
-  page.scroll(.24, 1700);
+  assert.ok(interrupted > 0 && interrupted < 1);
+  page.scroll(.31, 3300);
   assert.equal(page.poses.at(-1).turn, interrupted);
-  page.tick(2300);
+  page.tick(3900);
+  assert.equal(page.poses.at(-1).turn, 1);
+  page.scroll(.24, 4000);
+  page.tick(4600);
   assert.equal(page.poses.at(-1).turn, 0);
 });
 
-test('a fast seek completes the turn before opening the desk shot', () => {
+test('a fast seek waits for the photo and turn before opening the desk shot', () => {
   const page = openGenesis();
   page.scroll(.8, 100);
-  page.tick(400);
+  completeReveal(page);
+  page.tick(2500);
   assert.ok(page.poses.at(-1).turn > 0);
   assert.equal(page.poses.at(-1).pullback, 0);
-  page.tick(700);
+  page.tick(2800);
   assert.equal(page.poses.at(-1).turn, 1);
   assert.equal(page.poses.at(-1).pullback, 0);
-  page.tick(1500);
+  page.tick(3600);
   assert.equal(page.poses.at(-1).pullback, 1);
-  page.scroll(.24, 1600);
+  page.scroll(.24, 3700);
   page.preference.matches = true;
   page.preference.dispatch('change');
   assert.equal(page.hero.dataset.play, 'static');
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 1 });
+});
+
+test('returning to the start during the photo hold resets the reveal', () => {
+  const page = openGenesis();
+  page.scroll(.8, 100);
+  page.tick(1200);
+  page.scroll(0, 1300);
+  page.tick(2000);
+  assert.equal(page.elements['.coin'].style['--coin-angle'], '0deg');
+  assert.equal(page.hero.style['--emerge'], 0);
+  assert.equal(page.poses.at(-1).turn, 0);
+  assert.equal(page.poses.at(-1).pullback, 0);
 });
 
 test('reduced motion defaults to a static portrait and preserves manual activation', () => {
