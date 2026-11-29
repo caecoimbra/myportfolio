@@ -10,10 +10,24 @@
 .project-card__details summary { min-height: 58px; }
 .project-card__details summary h3 { margin: 0; }
 .project-card__details summary::after { transition: transform 200ms ease; }
-.project-card__tech { margin-top: 0; min-height: 168px; }
 .project-card__content > .project-card__links {
   min-height: 100px;
   align-content: start;
+}
+
+/* Keep the closed cards aligned while each disclosure remains independent. */
+@media (min-width: 701px) {
+  .projects:not([data-view='wheel']) .project-card__tech { container-type: inline-size; }
+  .projects:not([data-view='wheel']) .project-card__tech-list {
+    --tech-row: minmax(3.125rem, auto);
+    grid-template-rows: repeat(3, var(--tech-row));
+  }
+  /* Four columns fit at 4 × 4.25rem plus the three gaps. */
+  @container (min-width: 18.3125rem) {
+    .projects:not([data-view='wheel']) .project-card__tech-list {
+      grid-template-rows: repeat(2, var(--tech-row));
+    }
+  }
 }
 
 .project-card--interactive:has(.project-card__details[open]) {

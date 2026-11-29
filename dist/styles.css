@@ -210,12 +210,33 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .project-card__details summary:hover, .project-card__details[open] summary { color: var(--accent); }
 .project-card__details > p { padding-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .project-card__details .project-card__links { margin-top: 8px; }
-.project-card__tech { margin-top: auto; padding-top: 16px; }
+.project-card__tech { padding-top: 16px; }
 .project-card__tech-label { font-family: var(--mono); border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 12px; letter-spacing: .08em; font-weight: 600; text-transform: uppercase; }
-.project-card__tech-list { display: flex; flex-wrap: wrap; gap: 14px 18px; margin-top: 12px; }
-.project-card__tech-list li { font-family: var(--mono); display: grid; justify-items: center; gap: 6px; font-size: 12px; line-height: 1.3; }
-.project-card__tech-list img, .project-card__tech-mark { display: block; width: 24px; height: 24px; }
-.project-card__tech-mark { display: grid; place-items: center; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-size: 10px; font-weight: 700; }
+.project-card__tech-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 4.25rem), 1fr));
+  gap: .625rem .4375rem;
+  margin-top: .75rem;
+  font: 500 .6875rem/1.4 var(--mono);
+}
+.project-card__tech-list li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: .375rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.project-card__tech-list img, .project-card__tech-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  background: var(--surface-raised);
+}
+.project-card__tech-list img { padding: .1875rem; object-fit: contain; }
+.project-card__tech-mark { display: grid; place-items: center; color: var(--accent); font-size: .625rem; font-weight: 600; }
 @media (min-width: 701px) { .projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 48px; } }
 @media (min-width: 1100px) { .projects__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .projects[data-view='wheel'] .projects__grid { grid-template-columns: 1fr; margin-top: 28px; }
