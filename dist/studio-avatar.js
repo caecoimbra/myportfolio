@@ -214,14 +214,15 @@
     function schedule() {
       clearTimeout(idleTimer);
       if (!visible || !inView || document.hidden || motion.matches) return;
-      if (pullback < .42 && sourceReady && !initialized && !navigator.connection?.saveData) enablePortrait();
+      if (stage.dataset.shot !== 'desk' && sourceReady && !initialized && !navigator.connection?.saveData) enablePortrait();
       if (!frame) frame = requestAnimationFrame(draw);
     }
 
     function draw(time) {
       frame = 0;
       if (!visible || !inView || document.hidden || motion.matches) return;
-      if (sizeDirty && pullback < .42 && renderer) sizePortrait();
+      const closeVisible = stage.dataset.shot !== 'desk';
+      if (sizeDirty && closeVisible && renderer) sizePortrait();
       if (targetDirty) updateTarget();
       const elapsed = time - lastDraw;
       const delta = elapsed > 100 ? 1 / 60 : Math.min(elapsed, 48) / 1000;
@@ -238,10 +239,10 @@
         headX = targetX; headY = targetY;
       }
       // The close-up artwork faces the opposite way and is mirrored in CSS.
-      if (pullback < .42 && renderer) {
+      if (closeVisible && renderer) {
         renderer.draw(phase, -gazeX, gazeY, turn, -headX, headY, smooth(.035, .25, pullback));
         stage.classList.add('cae-render--live');
-      } else if (pullback < .42) {
+      } else if (closeVisible) {
         sideGaze?.(-gazeX, gazeY);
         // Keep the lightweight illustration anchored near its collar.
         side.style.transform = `translateY(${headY * 1.4}px) rotate(${-headX * 1.4}deg)`;
@@ -255,7 +256,7 @@
       if (approaching) schedule();
       // Scrolling and pointer input wake the next display frame immediately.
       // A resting close portrait only needs to breathe and blink.
-      else if (renderer && pullback < .42) idleTimer = setTimeout(schedule, 24);
+      else if (renderer && closeVisible) idleTimer = setTimeout(schedule, 24);
     }
 
     function placeCamera() {
@@ -283,6 +284,7 @@
       stage.style.setProperty('--cae-focus-x', `${eyeX * 100}%`);
       const edge = (1 - smooth(.55, .95, pullback)) * 9;
       stage.style.setProperty('--cae-edge', `${edge}%`);
+      stage.toggleAttribute('data-feathered', edge > 0);
       stage.dataset.shot = sweep === 0 ? 'close' : sweep === 1 ? 'desk' : 'transition';
     }
 
@@ -295,6 +297,7 @@
       element.dataset.studioPullback = String(nextPullback);
       if (pullback !== previousPullback || !stage.dataset.shot) placeCamera();
       stage.classList.toggle('cae-render--wide', visible && pullback > 0.06);
+      stage.classList.toggle('cae-render--visible', inView && visible && !document.hidden);
       if (motion.matches) lastDraw = -Infinity;
       schedule();
     }
@@ -317,11 +320,15 @@
 
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      stage.classList.toggle('cae-render--visible', inView);
+      stage.classList.toggle('cae-render--visible', inView && visible && !document.hidden);
       lastDraw = -Infinity;
       schedule();
     }).observe(element);
-    document.addEventListener('visibilitychange', schedule);
+    document.addEventListener('visibilitychange', () => {
+      stage.classList.toggle('cae-render--visible', inView && visible && !document.hidden);
+      lastDraw = -Infinity;
+      schedule();
+    });
     motion.addEventListener('change', () => {
       lastDraw = -Infinity;
       pointer = null;

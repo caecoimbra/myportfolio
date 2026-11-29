@@ -86,7 +86,12 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
     uniform float breath,turn,panels;
     float panel;
     const vec2 size=vec2(768.,1024.);
-    vec4 sampleArt(vec2 p){vec2 uv=clamp(p/size,0.,1.);uv.x=(uv.x+panel)/panels;return texture2D(art,uv);}
+    vec4 sampleArt(vec2 p){
+      vec2 uv=clamp(p/size,0.,1.);uv.x=(uv.x+panel)/panels;
+      vec4 color=texture2D(art,uv);
+      ${cutout ? 'color.rgb/=max(color.a,.0001);' : ''}
+      return color;
+    }
     vec3 at(vec2 p){return sampleArt(p).rgb;}
     float oval(vec2 p){return dot(p,p);}
     vec2 faceWarp(vec2 p){
@@ -192,6 +197,8 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
   const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);
   for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.LINEAR);
   for(const param of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,param,gl.CLAMP_TO_EDGE);
+  // Filter coverage-weighted colors so invisible pixels cannot tint the hair.
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,cutout);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
   if(gl2){
     gl.generateMipmap(gl.TEXTURE_2D);
