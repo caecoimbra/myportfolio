@@ -1,3 +1,5 @@
+const hoverAvailable = matchMedia('(any-hover: hover)');
+
 // Each card keeps its native disclosure for touch, keyboard activation and the no-script page.
 function enhanceProjectCard(card) {
   const details = card.querySelector('.project-card__details');
@@ -30,7 +32,7 @@ function enhanceProjectCard(card) {
   }
 
   card.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || !hoverAvailable.matches) return;
     hovered = true;
     dismissed = false;
     update();

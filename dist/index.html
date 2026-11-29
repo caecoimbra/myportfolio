@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100f11">
-  <meta name="description" content="Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.">
-  <title>Caetano Coimbra — Desenvolvimento de software</title>
+  <meta name="description" content="Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.">
+  <title>Caetano Coimbra — Engenharia de software</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio.caecoimbra.workers.dev/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Caetano Coimbra — Engenharia de software">
+  <meta property="og:description" content="Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.">
+  <meta property="og:image" content="https://portfolio.caecoimbra.workers.dev/assets/portfolio-preview.webp">
+  <meta property="og:image:width" content="1060">
+  <meta property="og:image:height" content="674">
+  <meta property="og:image:alt" content="Caetano Coimbra, engenharia de software full stack, ao lado de seu avatar">
   <link rel="icon" href="/favicon.svg?v=cae" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{const t=localStorage.getItem('cc-theme');if(['cobre','neblina','iris'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
@@ -63,6 +72,7 @@
           <div class="genesis__identity">
             <p class="genesis__greeting"><time aria-hidden="true" hidden></time><span data-greeting>Olá, eu sou</span></p>
             <h1 id="hero-title"><span>Caetano</span> <em>Coimbra<span class="name-period">.</span></em></h1>
+            <p class="genesis__role" data-i18n="heroRole">Engenharia de software · Full stack</p>
           </div>
           <div class="genesis__stage">
             <svg class="portal" aria-hidden="true" viewBox="0 0 400 440" fill="none">
@@ -112,7 +122,7 @@
           </div>
           <div class="genesis__actions">
             <a class="button button--accent" href="#projetos" data-i18n="heroProjects">Ver projetos</a>
-            <a class="text-link" href="#trajetoria" data-i18n="heroJourney">Conheça minha trajetória</a>
+            <a class="text-link" href="/assets/Caetano-Coimbra-Curriculo.pdf" download data-i18n="downloadCv">Baixar currículo</a>
           </div>
           <p class="genesis__guide" hidden><span aria-hidden="true"></span><span data-i18n="scrollCue">Role para explorar</span></p>
         </div>
@@ -129,12 +139,13 @@
     </section>
     <section class="projects section shell" id="projetos" aria-labelledby="projects-title">
       <p class="eyebrow" data-i18n="projectsEyebrow">01 / PROJETOS</p>
-      <h2 id="projects-title" data-i18n="projectsTitle">Projetos</h2>
-      <p class="projects__note" data-i18n="projectsDescription">Ideias que ganharam forma, do primeiro esboço à experiência de quem usa.</p>
-      <div class="projects__view-switch" id="projects-view-switch" hidden>
-        <div class="projects__view-controls" role="group" aria-label="Visualizar projetos" data-project-view-group>
-          <button type="button" data-project-view="cards" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><span class="visually-hidden" data-i18n="projectsCardsView">Visualização em cards</span></button>
-          <button type="button" data-project-view="wheel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2"/></svg><span class="visually-hidden" data-i18n="projectsWheelView">Visualização em roleta</span></button>
+      <div class="projects__heading">
+        <h2 id="projects-title" data-i18n="projectsTitle">Projetos</h2>
+        <div class="projects__view-switch" id="projects-view-switch" hidden>
+          <div class="projects__view-controls" role="group" aria-label="Visualizar projetos" data-project-view-group>
+            <button type="button" data-project-view="cards" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="8" height="7" rx="1"/><rect x="13" y="13" width="8" height="7" rx="1"/></svg><span data-i18n="projectsCardsView">Cards</span></button>
+            <button type="button" data-project-view="wheel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="2"/></svg><span data-i18n="projectsWheelView">Roleta</span></button>
+          </div>
         </div>
       </div>
       <div class="projects__layout">
@@ -154,7 +165,7 @@
             <p class="project-card__type" data-i18n="pokeType">JOGO · PROJETO DE APRENDIZAGEM</p>
             <details class="project-card__details">
               <summary><h3 id="project-poke-title">PokéSlot</h3></summary>
-              <p data-i18n="pokeDescription">Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.</p>
+              <p data-i18n="pokeDescription">Criei um jogo de giros para completar a Pokédex de Kanto. Cada rodada fica salva no PostgreSQL para que o jogador possa retomá-la se a conexão cair.</p>
               <div class="project-card__links"><a href="https://pokeslot.pages.dev/case/" target="_blank" rel="noopener noreferrer" data-case-link data-i18n="pokeCase">Ler estudo de caso</a></div>
             </details>
             <div class="project-card__links">
@@ -179,7 +190,7 @@
             <p class="project-card__type" data-i18n="opticaType">SITE INSTITUCIONAL · DEMONSTRAÇÃO</p>
             <details class="project-card__details">
               <summary><h3 id="project-optica-title">Óptica Cidade</h3></summary>
-              <p data-i18n="opticaDescription">Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.</p>
+              <p data-i18n="opticaDescription">Nesta demonstração para a Óptica Cidade, reuni as fotos, os endereços e os horários das três lojas para ajudar quem está escolhendo qual unidade visitar.</p>
             </details>
             <div class="project-card__links">
               <a href="https://oc-demo.caecoimbra.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="opticaVisit">Ver demonstração</a>
@@ -201,7 +212,7 @@
             <p class="project-card__type" data-i18n="portfolioType">SITE PESSOAL · VOCÊ ESTÁ AQUI</p>
             <details class="project-card__details">
               <summary><h3 id="project-portfolio-title" data-i18n="portfolioTitle">Meu portfólio</h3></summary>
-              <p data-i18n="portfolioDescription">Um espaço para reunir meus projetos e contar minha trajetória, com versões em português e inglês e diferentes paletas. Idealizado e desenvolvido com apoio de IA.</p>
+              <p data-i18n="portfolioDescription">Desenhei e desenvolvi este portfólio com apoio de IA. A moeda e o avatar em camadas acompanham a rolagem. Também dá para explorar os projetos e a trajetória por toque ou teclado.</p>
             </details>
             <div class="project-card__links">
               <a href="#inicio" data-i18n="portfolioVisit">Voltar ao início</a>

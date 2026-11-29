@@ -5,7 +5,7 @@ const translations = {
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Carvão, cobre e marfim', themeMist: 'Neblina', themeMistNote: 'Azul-petróleo e prata', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
     heroDescription: 'Minha trajetória passou por interfaces, atendimento, treinamento e liderança operacional. Essa combinação me ensinou a olhar para as necessidades de quem usa um serviço e para o contexto de quem o oferece. Hoje levo esse olhar para pensar e desenvolver soluções digitais com clareza e propósito, além de automações sob a ótica de um <strong>Software Engineer</strong> com atuação <strong>Full Stack</strong>.',
     focusSoftware: 'Sites e aplicações', focusSeo: 'SEO e presença digital', focusChat: 'Automação com chatbots', focusAds: 'Campanhas em tráfego pago', scrollCue: 'Role para explorar',
-    heroProjects: 'Ver projetos', heroJourney: 'Conheça minha trajetória',
+    heroProjects: 'Ver projetos', heroRole: 'Engenharia de software · Full stack',
     coinRimLabel: 'ENGENHARIA DE SOFTWARE',
     perspectiveEyebrow: 'A MINHA BAGAGEM?', perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
     perspectiveDescription: 'Quando uma informação é difícil de encontrar ou uma tarefa tem etapas confusas, quem usa e quem presta o serviço sentem a diferença. Minha experiência com atendimento e equipes me ajuda a olhar para esses obstáculos e buscar caminhos mais claros.',
@@ -16,12 +16,11 @@ const translations = {
     serviceAdsTitle: 'Campanhas de tráfego pago', serviceAdsDescription: 'Campanhas para conectar seus serviços a pessoas que possam se interessar pelo que você oferece.',
     serviceChatTitle: 'Automação com chatbots', serviceChatDescription: 'Fluxos de conversa para responder dúvidas frequentes e tornar o primeiro contato mais ágil.', servicesContact: 'Converse sobre seu projeto',
     projectsEyebrow: '01 / PROJETOS', projectsTitle: 'Projetos',
-    projectsDescription: 'Ideias que ganharam forma, do primeiro esboço à experiência de quem usa.',
-    projectsViewLabel: 'Visualizar projetos', projectsCardsView: 'Visualização em cards', projectsWheelView: 'Visualização em roleta', projectsWheelHint: 'Escolha um projeto na roda',
+    projectsViewLabel: 'Visualizar projetos', projectsCardsView: 'Cards', projectsWheelView: 'Roleta', projectsWheelHint: 'Escolha um projeto na roda',
     projectTech: 'Tecnologias', githubSource: 'Código no GitHub',
-    pokeType: 'JOGO · PROJETO DE APRENDIZAGEM', pokeDescription: 'Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.', pokePlay: 'Jogar PokéSlot', pokeCase: 'Ler estudo de caso',
-    opticaType: 'SITE INSTITUCIONAL · DEMONSTRAÇÃO', opticaDescription: 'Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.', opticaVisit: 'Ver demonstração',
-    portfolioWheelName: 'Portfólio', portfolioType: 'SITE PESSOAL · VOCÊ ESTÁ AQUI', portfolioTitle: 'Meu portfólio', portfolioDescription: 'Um espaço para reunir meus projetos e contar minha trajetória, com versões em português e inglês e diferentes paletas. Idealizado e desenvolvido com apoio de IA.', portfolioVisit: 'Voltar ao início',
+    pokeType: 'JOGO · PROJETO DE APRENDIZAGEM', pokeDescription: 'Criei um jogo de giros para completar a Pokédex de Kanto. Cada rodada fica salva no PostgreSQL para que o jogador possa retomá-la se a conexão cair.', pokePlay: 'Jogar PokéSlot', pokeCase: 'Ler estudo de caso',
+    opticaType: 'SITE INSTITUCIONAL · DEMONSTRAÇÃO', opticaDescription: 'Nesta demonstração para a Óptica Cidade, reuni as fotos, os endereços e os horários das três lojas para ajudar quem está escolhendo qual unidade visitar.', opticaVisit: 'Ver demonstração',
+    portfolioWheelName: 'Portfólio', portfolioType: 'SITE PESSOAL · VOCÊ ESTÁ AQUI', portfolioTitle: 'Meu portfólio', portfolioDescription: 'Desenhei e desenvolvi este portfólio com apoio de IA. A moeda e o avatar em camadas acompanham a rolagem. Também dá para explorar os projetos e a trajetória por toque ou teclado.', portfolioVisit: 'Voltar ao início',
     journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Comecei criando páginas para comunidades online. Depois vieram as interfaces, os anos em atendimento e liderança e a graduação em Engenharia de Software.',
     earlyTitle: 'Primeiras descobertas', earlyDescription: 'Comecei com HTML, CSS e JavaScript nas comunidades de Tumblr e RPG por texto. Aprendia com tutoriais, inclusive em inglês, e criava páginas para blogs, fã-clubes e jogos. Algumas viraram trabalhos pagos para pessoas do Brasil e de fora.',
     educationTitle: 'Formação e fundamentos', educationDescription: 'Na Trybe, aprofundei o que havia aprendido por conta própria, estudando React, Node.js, bancos de dados SQL e NoSQL e testes. A formação em Desenvolvimento Web Full Stack está concluída.',
@@ -30,14 +29,14 @@ const translations = {
     timelineInstruction: 'Role para avançar ou voltar. Se preferir, escolha uma data.', timelineManual: 'Escolha uma data ou use o controle deslizante.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Hoje curso Engenharia de Software e aprofundo meus estudos em back-end, SQL e integração de APIs. Também concluí cursos de automação com n8n. Uso IA como apoio na pesquisa, no desenvolvimento e na revisão do código.',
     contactEyebrow: '04 / CONTATO', contactTitle: 'Uma boa conversa<br><em>pode ser o começo.</em>', backTop: 'Voltar ao início ↑',
-    appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Desenvolvimento de software', description: 'Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
+    appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', studioNav: 'Studio', studioMore: 'About me', studioDescription: 'Caê emerges from the coin, turns his head and is revealed sitting at his computer.', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Charcoal, copper and ivory', themeMist: 'Mist', themeMistNote: 'Deep teal and silver', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
     heroDescription: 'My path has taken me through interfaces, customer service, training and operations leadership. That mix taught me to look at what people need from a service and what it takes to provide it. Today I bring that perspective to the digital solutions and automations I build as a <strong>Software Engineer</strong> working across the <strong>Full Stack</strong>.',
     focusSoftware: 'Websites and applications', focusSeo: 'SEO and digital presence', focusChat: 'Chatbot automation', focusAds: 'Paid traffic campaigns', scrollCue: 'Scroll to explore',
-    heroProjects: 'View projects', heroJourney: 'Explore my background',
+    heroProjects: 'View projects', heroRole: 'Software engineering · Full stack',
     coinRimLabel: 'SOFTWARE ENGINEERING',
     perspectiveEyebrow: 'MY BACKGROUND?', perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
     perspectiveDescription: 'When information is hard to find or a task has confusing steps, both the people using a service and those providing it feel the difference. My experience in customer service and with teams helps me look at these obstacles and find clearer paths.',
@@ -48,12 +47,11 @@ const translations = {
     serviceAdsTitle: 'Paid advertising campaigns', serviceAdsDescription: 'Campaigns that connect your services with people who may be interested in what you offer.',
     serviceChatTitle: 'Chatbot automation', serviceChatDescription: 'Conversation flows that answer common questions and make the first point of contact more efficient.', servicesContact: 'Let’s discuss your project',
     projectsEyebrow: '01 / PROJECTS', projectsTitle: 'Projects',
-    projectsDescription: 'Ideas brought to life, from the first sketch to the experience of the people using them.',
-    projectsViewLabel: 'View projects', projectsCardsView: 'Card view', projectsWheelView: 'Wheel view', projectsWheelHint: 'Choose a project on the wheel',
+    projectsViewLabel: 'View projects', projectsCardsView: 'Cards', projectsWheelView: 'Wheel', projectsWheelHint: 'Choose a project on the wheel',
     projectTech: 'Technologies', githubSource: 'Code on GitHub',
-    pokeType: 'GAME · LEARNING PROJECT', pokeDescription: 'A slot machine and a Pokédex to complete Kanto. A project about game rules, player choices and progress.', pokePlay: 'Play PokéSlot', pokeCase: 'Read the case study',
-    opticaType: 'BUSINESS WEBSITE · DEMO', opticaDescription: 'A proposed website presenting Óptica Cidade’s story, stores and products. Created as a demonstration.', opticaVisit: 'View demo',
-    portfolioWheelName: 'Portfolio', portfolioType: 'PERSONAL WEBSITE · YOU ARE HERE', portfolioTitle: 'My portfolio', portfolioDescription: 'A place to share my projects and background, with Portuguese and English versions and different color palettes. Conceived and developed with AI assistance.', portfolioVisit: 'Back to the beginning',
+    pokeType: 'GAME · LEARNING PROJECT', pokeDescription: 'I built a spin game about completing the Kanto Pokédex. Each round is saved in PostgreSQL so players can pick up where they left off if their connection drops.', pokePlay: 'Play PokéSlot', pokeCase: 'Read the case study',
+    opticaType: 'BUSINESS WEBSITE · DEMO', opticaDescription: 'In this demo for Óptica Cidade, I brought photos, addresses and opening hours for all three stores into one place to help visitors choose a location.', opticaVisit: 'View demo',
+    portfolioWheelName: 'Portfolio', portfolioType: 'PERSONAL WEBSITE · YOU ARE HERE', portfolioTitle: 'My portfolio', portfolioDescription: 'I designed and built this portfolio with AI assistance. The coin and the layered avatar respond to scrolling. You can also explore the projects and my background by touch or keyboard.', portfolioVisit: 'Back to the beginning',
     journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'I started by making pages for online communities. That led to interface work, years in customer service and team leadership, and a degree in Software Engineering that I’m pursuing today.',
     earlyTitle: 'Early discoveries', earlyDescription: 'I started with HTML, CSS and JavaScript in Tumblr and text-based RPG communities. I learned from tutorials, including ones in English, and made pages for blogs, fan clubs and games. Some became paid work for people in Brazil and abroad.',
     educationTitle: 'Training and foundations', educationDescription: 'At Trybe, I built on what I had learned on my own, studying React, Node.js, SQL and NoSQL databases, and testing. My Full Stack Web Development training is now complete.',
@@ -62,7 +60,7 @@ const translations = {
     timelineInstruction: 'Scroll to move forward or back, or choose a date.', timelineManual: 'Choose a date or use the slider.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am now studying Software Engineering and building my knowledge of back-end development, SQL and API integration. I have also completed n8n automation courses. I use AI to support research, development and code review.',
     contactEyebrow: '04 / CONTACT', contactTitle: 'A good conversation<br><em>can be the beginning.</em>', backTop: 'Back to top ↑',
-    appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software development', description: 'Caetano Coimbra. Software development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
+    appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software engineering', description: 'Caetano Coimbra’s portfolio. Explore full-stack projects, read the PokéSlot case study and trace my path through interface design, customer service and team leadership.',
   },
 };
 
@@ -71,6 +69,7 @@ const appearanceButton = document.querySelector('#appearance-toggle');
 const appearancePanel = document.querySelector('#appearance-panel');
 const menuButton = document.querySelector('#menu-toggle');
 const navigation = document.querySelector('#navegacao');
+const navigationLinks = navigation.querySelectorAll('a');
 const emailAddress = document.querySelector('.contact__email > a').textContent.trim();
 let language = readPreference('cc-language', 'pt');
 if (!Object.hasOwn(translations, language)) language = 'pt';
@@ -145,15 +144,21 @@ document.querySelectorAll('[data-language]').forEach(button => {
 const languageSwitch = document.querySelector('.language-switch');
 let dragStart = null;
 let suppressLanguageClick = false;
-languageSwitch.addEventListener('pointerdown', event => { dragStart = event.clientX; });
+languageSwitch.addEventListener('pointerdown', event => {
+  if (event.isPrimary !== false) dragStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+});
 document.addEventListener('pointerup', event => {
-  if (dragStart === null) return;
-  const distance = event.clientX - dragStart;
+  if (!dragStart || dragStart.id !== event.pointerId) return;
+  const distance = event.clientX - dragStart.x;
+  const vertical = event.clientY - dragStart.y;
   dragStart = null;
-  if (Math.abs(distance) < 15) return;
+  if (Math.abs(distance) < 15 || Math.abs(distance) <= Math.abs(vertical)) return;
   setLanguage(distance > 0 ? 'en' : 'pt');
   suppressLanguageClick = true;
   setTimeout(() => { suppressLanguageClick = false; }, 0);
+});
+document.addEventListener('pointercancel', event => {
+  if (dragStart?.id === event.pointerId) dragStart = null;
 });
 languageSwitch.addEventListener('click', event => {
   if (suppressLanguageClick) { event.stopImmediatePropagation(); event.preventDefault(); }
@@ -203,9 +208,13 @@ menuButton.addEventListener('click', () => {
   navigation.classList.toggle('is-open', opening);
   menuButton.setAttribute('aria-expanded', String(opening));
   menuButton.setAttribute('aria-label', opening ? translations[language].menuClose : translations[language].menuOpen);
+  if (opening) navigationLinks[0].focus();
 });
 
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNavigation));
+navigationLinks.forEach(link => link.addEventListener('click', closeNavigation));
+navigation.addEventListener('focusout', event => {
+  if (event.relatedTarget && event.relatedTarget !== menuButton && !navigation.contains(event.relatedTarget)) closeNavigation();
+});
 
 document.addEventListener('click', event => {
   if (!event.target.closest('.appearance')) closeAppearance();
