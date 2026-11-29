@@ -10,6 +10,7 @@
     { date: null, title: 'nowTitle', description: 'nowDescription' },
   ];
   const featured = root.querySelector('.featured');
+  const drawerContent = featured.querySelector('.drawer-content');
   const range = root.querySelector('.time-range');
   const periodGroup = root.querySelector('.periods');
   const buttons = root.querySelectorAll('.period-choice');
@@ -31,22 +32,10 @@
   let arrivalTimer;
   let revealTimer;
   const section = root.closest?.('#trajetoria');
-  let sequence;
+  let scrollReveal;
 
   function headerHeight() {
     return document.querySelector('.header')?.getBoundingClientRect().height || 80;
-  }
-
-  function chapterAnchor() {
-    return section.getBoundingClientRect().top + window.scrollY - headerHeight();
-  }
-
-  function measureSequence() {
-    if (!section) return;
-    section.style.setProperty('--journey-header', headerHeight() + 'px');
-    section.toggleAttribute('data-step-timeline',
-      Boolean(window.createScrollSequence) && !reducedMotion.matches);
-    sequence?.refresh();
   }
 
   function entryAt(index) {
@@ -106,7 +95,7 @@
     trailFrame = requestAnimationFrame(draw);
   }
 
-  function openDrawer(index) {
+  function openDrawer(index, immediate = false) {
     drawerPhase = 'open';
     drawerLine.style.left = `${index * 25}%`;
     const offset = 14 - index * 7;
@@ -116,7 +105,7 @@
     const reveal = () => {
       featured.classList.add('is-open');
     };
-    if (reducedMotion.matches) reveal();
+    if (immediate || reducedMotion.matches) reveal();
     else revealTimer = setTimeout(reveal, timing.connector);
   }
 
@@ -158,16 +147,40 @@
     buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
   }
 
-  range.addEventListener('input', () => selectPeriod(Number(range.value)));
-  buttons.forEach(button => button.addEventListener('click', () => selectPeriod(Number(button.dataset.index))));
+  function showScrollPeriod(index) {
+    if (index === selectedPeriod && drawerPhase === 'open' && featured.classList.contains('is-open')) return;
+    clearTimeout(departureTimer);
+    clearTimeout(arrivalTimer);
+    clearTimeout(revealTimer);
+    if (trailFrame !== null) cancelAnimationFrame(trailFrame);
+    root.classList.add('is-following-scroll');
+    selectedPeriod = handlePeriod = index;
+    sliderHandle.style.left = `${index * 25}%`;
+    openDrawer(index, true);
+    selectPeriod(index);
+    scrollReveal?.cancel();
+    scrollReveal = drawerContent.animate?.(
+      [{ opacity: .72, transform: 'translateY(4px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 220, easing: 'ease-out' },
+    );
+  }
+
+  function selectManually(index) {
+    scrollReveal?.cancel();
+    root.classList.remove('is-following-scroll');
+    selectPeriod(index);
+  }
+
+  range.addEventListener('input', () => selectManually(Number(range.value)));
+  buttons.forEach(button => button.addEventListener('click', () => selectManually(Number(button.dataset.index))));
   haloControl.addEventListener('click', () => {
     root.classList.toggle('halo-paused', !root.classList.contains('halo-paused'));
     updateLanguage();
   });
-  document.addEventListener('portfolio:languagechange', () => { updateLanguage(); measureSequence(); });
+  document.addEventListener('portfolio:languagechange', updateLanguage);
   reducedMotion.addEventListener?.('change', event => {
-    measureSequence();
     if (!event.matches) return;
+    scrollReveal?.cancel();
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
     clearTimeout(revealTimer);
@@ -178,25 +191,25 @@
   updateLanguage();
   fallback.hidden = true;
   root.hidden = false;
-  if (section && window.createScrollSequence) {
-    measureSequence();
-    sequence = window.createScrollSequence({
+  if (section && window.createScrollScene) {
+    const shell = section.querySelector('.shell');
+    const compact = window.matchMedia('(max-width: 849px) and (max-height: 779px), (max-height: 659px)');
+    const scene = window.createScrollScene({
       element: section,
-      anchor: chapterAnchor,
-      enabled: () => !reducedMotion.matches &&
-        section.offsetHeight <= innerHeight - headerHeight() + 1,
-      count: periods.length,
-      getIndex: () => selectedPeriod,
-      select: selectPeriod,
-      ready: () => drawerPhase === 'open' && selectedPeriod === displayedPeriod &&
-        featured.classList.contains('is-open') &&
-        Number(getComputedStyle(featured.querySelector('.drawer-content')).opacity) > .999,
-      enter: direction => selectPeriod(direction > 0 ? 0 : periods.length - 1),
-      exit: direction => direction > 0
-        ? document.querySelector('#contato').getBoundingClientRect().top + window.scrollY - headerHeight()
-        : Math.max(0, chapterAnchor() - innerHeight * .9),
+      top: headerHeight,
+      enabled: () => !compact.matches && shell.offsetHeight <= innerHeight - headerHeight()
+        - (section.hasAttribute('data-scroll-scene') ? 0 : 28),
+      steps: periods.length,
+      length: 1.65,
+      render: showScrollPeriod,
     });
-    window.addEventListener('resize', measureSequence);
-    document.fonts?.ready.then(measureSequence);
+    function configureLayout() {
+      root.hidden = compact.matches;
+      fallback.hidden = !compact.matches;
+      if (compact.matches) fallback.querySelectorAll('details').forEach(episode => { episode.open = true; });
+      scene.refresh();
+    }
+    compact.addEventListener('change', configureLayout);
+    configureLayout();
   }
 })();

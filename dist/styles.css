@@ -64,10 +64,6 @@
 }
 
 * { box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference) {
-  .text-reveal { animation: text-reveal 1500ms cubic-bezier(.2, .7, .2, 1); }
-  @keyframes text-reveal { from { transform: translateY(28px); } to { transform: translateY(0); } }
-}
 html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 button, input, textarea { font: inherit; }
@@ -414,15 +410,28 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider button:focus-visible, .journey-slider summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .journey-slider .slider-handle, .journey-slider .drawer-line, .journey-slider .drawer-content, .journey-slider .drawer-frame span, .journey-slider .featured::before { transition: none; } .journey-slider .slider-handle::after { animation: none; } .journey-slider .sparkle, .journey-slider .halo-control { display: none; } }
 
-/* The whole chapter stays readable while wheel gestures select episodes. */
-.journey[data-step-timeline] {
-  padding-block: clamp(24px, 4svh, 48px);
-  min-height: calc(100svh - var(--journey-header, 80px));
+/* Keep the reading panel in view for the length of its scroll range. */
+.journey { padding-block: 0; }
+.journey > .shell { padding-block: clamp(24px, 4svh, 48px); }
+.journey[data-scroll-scene] {
+  min-height: calc(100svh - var(--scene-top) + var(--scene-distance));
+  overflow-anchor: none;
 }
-.journey[data-step-timeline] .journey__intro h2 { margin-top: 12px; }
-.journey[data-step-timeline] .journey__intro > p:not(.eyebrow) {
-  margin-top: 16px;
-  line-height: 1.65;
+.journey[data-scroll-scene] > .shell {
+  position: sticky;
+  top: var(--scene-top);
 }
-.journey[data-step-timeline] .slider-guide { margin-top: 12px; }
-.journey[data-step-timeline] .time-slider { margin-top: 18px; }
+.journey .journey__intro h2 { margin-top: 12px; }
+.journey .journey__intro > p:not(.eyebrow) { margin-top: 16px; line-height: 1.65; }
+.journey .slider-guide { margin-top: 12px; }
+.journey .time-slider { margin-top: 18px; }
+@media (max-width: 700px) {
+  .journey > .shell { padding-block: 1.15rem; }
+  .journey .featured { padding: 15px; }
+}
+.slider-instruction__scroll, .journey[data-scroll-scene] .slider-instruction__manual { display: none; }
+.journey[data-scroll-scene] .slider-instruction__scroll { display: inline; }
+.journey-slider.is-following-scroll .slider-handle { transition-duration: 260ms; }
+.journey-slider.is-following-scroll :is(.drawer-content, .drawer-line, .drawer-frame span, .featured::before) {
+  transition: none;
+}

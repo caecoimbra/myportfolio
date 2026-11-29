@@ -42,12 +42,13 @@ const studioScreenControllers = new WeakMap();
 function mountStudioScreens(container, language, pageText = translations[language]) {
   if (!container || container.dataset.screenLanguage === language) return;
   const text = studioScreenText[language];
-  const previous = container.querySelector('.studio-screen[open]');
-  const previousScreen = previous?.dataset.screen;
-  const previousScroll = previous?.querySelector('.studio-screen__body').scrollTop || 0;
+  const previous = new Map(
+    [...container.querySelectorAll('.studio-screen[open][data-screen]')].map(panel => [
+      panel.dataset.screen, panel.querySelector('.studio-screen__body').scrollTop,
+    ]),
+  );
   const previousController = studioScreenControllers.get(container);
-  const restorePinned = previousController?.active;
-  const state = previousController?.state || { index: -1, readyAt: 0, pending: null };
+  const initialStep = previousController?.step;
   previousController?.dispose();
   const entry = ([heading, description]) => `<div><dt>${heading}</dt><dd>${description}</dd></div>`;
   const groups = text.groups.map(([heading, tags]) => `
@@ -84,71 +85,96 @@ function mountStudioScreens(container, language, pageText = translations[languag
     + screen('services', text.services, pageText.servicesTitle, offer);
   container.dataset.screenLanguage = language;
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const compact = window.matchMedia('(max-width: 849px) and (max-height: 719px), (max-height: 589px)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const panels = [...container.querySelectorAll('.studio-screen')];
   const hero = container.closest('.genesis');
+  const chapter = container.closest('.studio-chapter');
   const avatar = hero?.querySelector('[data-studio-avatar]');
   const events = new AbortController();
-  const signal = events.signal;
   const hoverTimers = new Set();
-  let sequence;
+  let pending = previousController?.pending;
+  const bodies = panels.map(panel => panel.querySelector('.studio-screen__body'));
+  let readingManually = previousController?.readingManually ?? false;
+  let chapterProgress = previousController?.progress ?? 0;
+  const firstPanelEnd = .32;
+  let scene;
 
-  const sceneReady = () => !avatar || Number(avatar.dataset.studioPullback) >= .995;
+  function followPanel(progress, index) {
+    chapterProgress = progress;
+    const body = bodies[index];
+    if (readingManually || !body || !panels[index].open) return;
+    const start = index ? firstPanelEnd : 0;
+    const end = index ? 1 : firstPanelEnd;
+    // Leave room to read the opening and closing lines before changing cards.
+    const local = (progress - start) / (end - start);
+    const reading = Math.max(0, Math.min(1, (local - .17) / .67));
+    body.scrollTop = reading * (body.scrollHeight - body.clientHeight);
+  }
+
   function select(index) {
-    state.index = index;
-    if (!sceneReady()) { state.pending = index; return; }
-    state.pending = null;
-    state.readyAt = performance.now() + (reducedMotion.matches ? 0 : 450);
+    pending = null;
     panels.forEach((panel, position) => { panel.open = position === index; });
   }
-  function applyPending() {
-    if (state.pending !== null && sceneReady()) select(state.pending);
+
+  function render(index) {
+    readingManually = false;
+    if (index >= 0 && Number(avatar?.dataset.studioPullback || 0) < .995) {
+      pending = index;
+      return;
+    }
+    select(index);
   }
-  function enabled() {
-    return !reducedMotion.matches && hero?.dataset.play === 'scroll' &&
-      innerHeight >= (innerWidth < 850 ? 780 : 620);
-  }
-  function anchor() {
-    return hero.getBoundingClientRect().top + scrollY
-      - parseFloat(hero.style.getPropertyValue('--pin-top'))
-      + parseFloat(hero.style.getPropertyValue('--travel'));
-  }
-  if (window.createScrollSequence && hero) {
-    container.toggleAttribute('data-scroll-sequence', enabled());
-    sequence = window.createScrollSequence({
-      element: container, anchor, enabled, count: panels.length,
-      getIndex: () => state.index,
-      select,
-      ready: () => sceneReady() && state.pending === null && performance.now() >= state.readyAt,
-      enter: direction => select(direction > 0 ? 0 : panels.length - 1),
-      exit: direction => direction > 0
-        ? document.querySelector('#projetos').getBoundingClientRect().top + scrollY
-          - document.querySelector('.header').getBoundingClientRect().height
-        : anchor() - parseFloat(hero.style.getPropertyValue('--travel')) * .45,
+
+  if (window.createScrollScene && chapter) {
+    scene = window.createScrollScene({
+      element: chapter,
+      top: () => parseFloat(hero.style.getPropertyValue('--pin-top')) || 0,
+      enabled: () => hero.dataset.play === 'scroll' && !compact.matches,
+      stepAt: progress => progress < firstPanelEnd ? 0 : 1,
+      before: -1,
+      length: () => innerWidth < 850 ? 2.85 : 2.05,
+      initialStep,
+      render,
+      renderProgress: followPanel,
     });
-    if (restorePinned) sequence.resume();
+    document.addEventListener('portfolio:studio-ready', () => {
+      if (pending === null || pending === undefined) return;
+      const index = pending;
+      select(index);
+      requestAnimationFrame(() => followPanel(chapterProgress, index));
+    }, { signal: events.signal });
   }
-  function refresh() {
-    container.toggleAttribute('data-scroll-sequence', Boolean(sequence && enabled()));
-    sequence?.refresh();
-  }
-  window.addEventListener('resize', refresh, { passive: true, signal });
-  reducedMotion.addEventListener('change', refresh, { signal });
-  document.addEventListener('portfolio:studio-ready', () => requestAnimationFrame(applyPending), { signal });
   studioScreenControllers.set(container, {
-    state,
-    get active() { return Boolean(sequence?.active); },
+    get step() { return scene?.step; },
+    get pending() { return pending; },
+    get progress() { return chapterProgress; },
+    get readingManually() { return readingManually; },
     dispose() {
       events.abort();
-      sequence?.destroy();
+      scene?.destroy();
       hoverTimers.forEach(clearTimeout);
     },
   });
+  function configureLayout(openAll) {
+    chapter?.toggleAttribute('data-studio-flow', compact.matches);
+    for (const panel of panels) {
+      if (compact.matches) {
+        panel.removeAttribute('name');
+        if (openAll) panel.open = true;
+      } else {
+        panel.setAttribute('name', 'studio-screens');
+      }
+    }
+    scene?.refresh();
+  }
+  compact.addEventListener('change', () => configureLayout(true), { signal: events.signal });
+  configureLayout(!previousController);
   for (const [index, panel] of panels.entries()) {
     const summary = panel.querySelector('summary');
     let openTimer;
     summary.addEventListener('pointerenter', event => {
-      if (!hover.matches || event.pointerType !== 'mouse' || panel.open) return;
+      if (chapter?.hasAttribute('data-scroll-scene') || !hover.matches || event.pointerType !== 'mouse' || panel.open) return;
       openTimer = setTimeout(() => {
         hoverTimers.delete(openTimer);
         const focusedPanel = document.activeElement?.closest('.studio-screen');
@@ -162,24 +188,21 @@ function mountStudioScreens(container, language, pageText = translations[languag
         hoverTimers.delete(openTimer);
       });
     }
-    summary.addEventListener('click', () => {
-      queueMicrotask(() => {
-        state.index = panels.findIndex(item => item.open);
-        state.pending = null;
-        state.readyAt = performance.now() + (reducedMotion.matches ? 0 : 450);
-      });
-    });
+    const readManually = () => { readingManually = true; pending = null; };
+    summary.addEventListener('click', readManually);
+    for (const event of ['wheel', 'touchstart', 'focusin']) {
+      bodies[index].addEventListener(event, readManually, { passive: true });
+    }
     panel.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || !panel.open) return;
       event.preventDefault();
       panel.open = false;
-      state.index = -1;
+      readManually();
       summary.focus();
     });
-    if (panel.dataset.screen === previousScreen) {
+    if (previous.has(panel.dataset.screen)) {
       panel.open = true;
-      panel.querySelector('.studio-screen__body').scrollTop = previousScroll;
+      bodies[index].scrollTop = previous.get(panel.dataset.screen);
     }
   }
-  applyPending();
 }

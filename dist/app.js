@@ -22,12 +22,12 @@ const translations = {
     pokeType: 'JOGO · PROJETO DE APRENDIZAGEM', pokeDescription: 'Uma máquina de giros e uma Pokédex para completar Kanto. Um projeto sobre regras de jogo, escolhas e progresso de cada jogador.', pokePlay: 'Jogar PokéSlot', pokeCase: 'Ler estudo de caso',
     opticaType: 'SITE INSTITUCIONAL · DEMONSTRAÇÃO', opticaDescription: 'Uma proposta de site para apresentar a história, as lojas e os produtos da Óptica Cidade. Desenvolvida como demonstração.', opticaVisit: 'Ver demonstração',
     portfolioWheelName: 'Portfólio', portfolioType: 'SITE PESSOAL · VOCÊ ESTÁ AQUI', portfolioTitle: 'Meu portfólio', portfolioDescription: 'Um espaço para reunir meus projetos e contar minha trajetória, com versões em português e inglês e diferentes paletas. Idealizado e desenvolvido com apoio de IA.', portfolioVisit: 'Voltar ao início',
-    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Entre o primeiro contato com código, as experiências profissionais e a retomada dos estudos, estes são alguns momentos que marcaram meu caminho.',
+    journeyEyebrow: '02 / TRAJETÓRIA', journeyTitle: 'O caminho também<br><em>faz parte do trabalho.</em>', journeyIntro: 'Comecei criando páginas para comunidades online. Depois vieram as interfaces, os anos em atendimento e liderança e a graduação em Engenharia de Software.',
     earlyTitle: 'Primeiras descobertas', earlyDescription: 'Comecei com HTML, CSS e JavaScript nas comunidades de Tumblr e RPG por texto. Aprendia com tutoriais, inclusive em inglês, e criava páginas para blogs, fã-clubes e jogos. Algumas viraram trabalhos pagos para pessoas do Brasil e de fora.',
     educationTitle: 'Formação e fundamentos', educationDescription: 'Na Trybe, aprofundei o que havia aprendido por conta própria, estudando React, Node.js, bancos de dados SQL e NoSQL e testes. A formação em Desenvolvimento Web Full Stack está concluída.',
     developmentTitle: 'Interfaces em prática', developmentDescription: 'Em 2023, criei interfaces e landing pages na Wexark, como voluntário, e na Penumbra Digital, como freelancer remunerado por entrega. Usei HTML, CSS, JavaScript, React e Git, enquanto também trabalhava com atendimento.',
     cxTitle: 'Pessoas e operações', cxDescription: 'Na Concilig, comecei no atendimento, passei a criar e conduzir treinamentos e depois assumi a supervisão de equipes. Meu trabalho incluía ouvir atendimentos, acompanhar indicadores e dar feedback para a equipe.',
-    timelineInstruction: 'Role para percorrer os episódios ou escolha uma data.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
+    timelineInstruction: 'Role para avançar ou voltar. Se preferir, escolha uma data.', timelineManual: 'Escolha uma data ou use o controle deslizante.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
     today: 'HOJE', nowTitle: 'Novos caminhos', nowDescription: 'Hoje curso Engenharia de Software e aprofundo meus estudos em back-end, SQL e integração de APIs. Também concluí cursos de automação com n8n. Uso IA como apoio na pesquisa, no desenvolvimento e na revisão do código.',
     contactEyebrow: '04 / CONTATO', contactTitle: 'Uma boa conversa<br><em>pode ser o começo.</em>', backTop: 'Voltar ao início ↑',
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Desenvolvimento de software', description: 'Caetano Coimbra. Desenvolvimento de software, experiência anterior em front-end e uma trajetória em Customer Experience. Um novo portfólio em construção.',
@@ -54,12 +54,12 @@ const translations = {
     pokeType: 'GAME · LEARNING PROJECT', pokeDescription: 'A slot machine and a Pokédex to complete Kanto. A project about game rules, player choices and progress.', pokePlay: 'Play PokéSlot', pokeCase: 'Read the case study',
     opticaType: 'BUSINESS WEBSITE · DEMO', opticaDescription: 'A proposed website presenting Óptica Cidade’s story, stores and products. Created as a demonstration.', opticaVisit: 'View demo',
     portfolioWheelName: 'Portfolio', portfolioType: 'PERSONAL WEBSITE · YOU ARE HERE', portfolioTitle: 'My portfolio', portfolioDescription: 'A place to share my projects and background, with Portuguese and English versions and different color palettes. Conceived and developed with AI assistance.', portfolioVisit: 'Back to the beginning',
-    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'From my first encounter with code to my professional experience and return to learning, these are some of the moments that shaped my path so far.',
+    journeyEyebrow: '02 / BACKGROUND', journeyTitle: 'The journey is<br><em>part of the work.</em>', journeyIntro: 'I started by making pages for online communities. That led to interface work, years in customer service and team leadership, and a degree in Software Engineering that I’m pursuing today.',
     earlyTitle: 'Early discoveries', earlyDescription: 'I started with HTML, CSS and JavaScript in Tumblr and text-based RPG communities. I learned from tutorials, including ones in English, and made pages for blogs, fan clubs and games. Some became paid work for people in Brazil and abroad.',
     educationTitle: 'Training and foundations', educationDescription: 'At Trybe, I built on what I had learned on my own, studying React, Node.js, SQL and NoSQL databases, and testing. My Full Stack Web Development training is now complete.',
     developmentTitle: 'Interfaces in practice', developmentDescription: 'In 2023, I built interfaces and landing pages as a volunteer at Wexark and as a paid freelancer at Penumbra Digital. I used HTML, CSS, JavaScript, React and Git alongside my customer service job.',
     cxTitle: 'People and operations', cxDescription: 'At Concilig, I started in customer service, then created and delivered training before moving into team supervision. My work included listening to calls, tracking performance and giving the team feedback.',
-    timelineInstruction: 'Scroll through the episodes or choose a date.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
+    timelineInstruction: 'Scroll to move forward or back, or choose a date.', timelineManual: 'Choose a date or use the slider.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
     today: 'TODAY', nowTitle: 'New directions', nowDescription: 'I am now studying Software Engineering and building my knowledge of back-end development, SQL and API integration. I have also completed n8n automation courses. I use AI to support research, development and code review.',
     contactEyebrow: '04 / CONTACT', contactTitle: 'A good conversation<br><em>can be the beginning.</em>', backTop: 'Back to top ↑',
     appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software development', description: 'Caetano Coimbra. Software development, previous front-end experience, and a background in Customer Experience. A new portfolio in progress.',
@@ -229,27 +229,27 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
 });
 
 if ('IntersectionObserver' in window) {
-  const sectionObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+  const sections = document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato');
+  let sectionObserver;
+  function observeSections() {
+    sectionObserver?.disconnect();
+    const edge = Math.round(window.innerHeight * .28);
+    const visible = new Set();
+    sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      });
+      const section = [...visible].at(-1);
       navigation.querySelectorAll('a').forEach(link => {
-        if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'location');
+        if (section && link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       });
-    }
-  }, { rootMargin: '-15% 0px -65% 0px' });
-  document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato').forEach(section => sectionObserver.observe(section));
-}
-
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const textObserver = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('text-reveal');
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.perspective__grid h2, .perspective__copy > p, .journey__intro h2, .journey__intro > p:not(.eyebrow), .about__copy h2, .about__copy > p:not(.eyebrow), .contact h2').forEach(element => textObserver.observe(element));
+    }, { rootMargin: `-${edge}px 0px -${window.innerHeight - edge - 2}px 0px` });
+    sections.forEach(section => sectionObserver.observe(section));
+  }
+  observeSections();
+  window.addEventListener('resize', observeSections, { passive: true });
 }
 
 document.querySelector('#year').textContent = String(new Date().getFullYear());

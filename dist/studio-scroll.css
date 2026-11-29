@@ -21,8 +21,14 @@
   opacity: calc(1 - var(--clear));
   transform: translate(calc(5vw * var(--clear)), calc(-4vh * var(--clear)));
 }
-.genesis[data-play='scroll'] .genesis__services { opacity: calc(1 - var(--introduce)); }
-.genesis[data-play='scroll'] .studio-bio { opacity: var(--introduce); }
+.genesis[data-play='scroll'] .genesis__services {
+  opacity: clamp(0, 1 - var(--introduce) * 2.5, 1);
+  transform: translateY(calc(var(--introduce) * -6px));
+}
+.genesis[data-play='scroll'] .studio-bio {
+  opacity: clamp(0, (var(--introduce) - .4) * 1.67, 1);
+  translate: 0 calc((1 - var(--introduce)) * 9px);
+}
 .genesis[data-play='scroll'] .genesis__intro { opacity: 1; transform: none; }
 .genesis__guide { opacity: calc(1 - var(--clear)); }
 .studio-bio h2 {
@@ -38,6 +44,15 @@
 }
 .studio-chapter__screens { grid-column: 2; }
 .genesis[data-play='scroll'] .studio-chapter { margin-top: calc(var(--travel) - var(--shot-height)); }
+.genesis[data-play='scroll'] .studio-chapter[data-scroll-scene] {
+  min-height: calc(var(--shot-height) + var(--scene-distance));
+  overflow-anchor: none;
+}
+.studio-chapter[data-scroll-scene] .studio-chapter__shell {
+  position: sticky;
+  top: var(--scene-top);
+  height: var(--shot-height);
+}
 .genesis[data-play='static'] .studio-shot { width: 100%; aspect-ratio: 1; }
 .genesis[data-play='static'] .studio-bio { margin-top: 1.45rem; }
 .genesis__stage { z-index: 3; }
@@ -65,7 +80,7 @@
   .genesis__shell .studio-bio h2 { font-size: 1.75rem; margin-bottom: .35rem; }
   .genesis[data-play='scroll'] .studio-shot {
     left: 50%;
-    top: calc(var(--stage-center, 34%) + (23% - var(--stage-center, 34%)) * var(--shift));
+    top: calc(var(--stage-center, 34%) + (max(23%, var(--wide-size) * .5 + .4rem) - var(--stage-center, 34%)) * var(--shift));
   }
   .genesis__shell .genesis__guide { position: static; transform: none; }
   .studio-chapter__shell { display: flex; flex-direction: column; justify-content: flex-end; }
@@ -99,15 +114,18 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .projects > :is(h2, .projects__note),
     .projects:not([data-view='wheel']) .project-card,
-    .journey-slider, .studio-contact__grid {
+    .journey__intro > :is(h2, p:not(.eyebrow)),
+    .studio-contact h2,
+    .studio-contact__grid {
       animation: studio-arrival linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 75%;
     }
     @keyframes studio-arrival {
-      from { translate: 0 1.35rem; }
-      to { translate: 0 0; }
+      from { translate: 0 .9rem; opacity: .8; }
+      to { translate: 0 0; opacity: 1; }
     }
   }
 }
