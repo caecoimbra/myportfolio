@@ -29,7 +29,7 @@ function request(port, requestPath, method = 'GET') {
   });
 }
 
-test('preview serves the portfolio and separate prototype while restricting other files', async t => {
+test('preview serves the portfolio and returns 404 for retired prototypes', async t => {
   const port = await availablePort();
   const child = spawn(process.execPath, ['scripts/preview.mjs'], { cwd: project, env: { ...process.env, PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
   t.after(() => child.kill());
@@ -41,12 +41,17 @@ test('preview serves the portfolio and separate prototype while restricting othe
   });
   const home = await request(port, '/');
   const study = await request(port, '/estudos-trajetoria.html');
+  const portrait = await request(port, '/portrait.js');
+  const retiredPortrait = await request(port, '/estudo-retrato/');
   const head = await request(port, '/app.js', 'HEAD');
   const escape = await request(port, '/%2e%2e%2fREADME.md');
   assert.equal(home.status, 200);
   assert.match(home.body, /id="hero-coin"/);
-  assert.equal(study.status, 200);
-  assert.match(study.body, /class="time-range"/);
+  assert.equal(study.status, 404);
+  assert.equal(retiredPortrait.status, 404);
+  assert.equal(portrait.status, 200);
+  assert.match(portrait.contentType, /javascript/);
+  assert.match(portrait.body, /function mountPortrait/);
   assert.equal(head.status, 200);
   assert.equal(head.body, '');
   assert.match(head.contentType, /javascript/);

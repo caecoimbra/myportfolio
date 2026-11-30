@@ -21,7 +21,6 @@ npm run check
 - `dist/`: arquivos do site, prontos para publicação estática.
 - `scripts/`: servidor local de prévia.
 - `tests/`: testes automatizados com o Node.js.
-- `prototypes/`: estudos de interface usados durante o desenvolvimento.
 - `DESIGN_RESEARCH.md` e `MEMORIA_PORTFOLIO.md`: pesquisas e registro de decisões do projeto.
 
 O código do site não possui etapa de compilação. A publicação utiliza os arquivos de `dist/`.

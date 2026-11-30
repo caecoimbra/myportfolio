@@ -1,12 +1,5 @@
 /* A texture-space puppet. All landmarks are in the approved front view's
    768 × 1024 coordinate system. The same field moves the face and its glasses. */
-function portraitDemoLook(t) {
-  const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
-  const shift=(start,end)=>ease((t-start)/(end-start));
-  t%=5.4;
-  return [.88*(shift(.25,.65)-shift(1.35,1.8))-.75*(shift(2.1,2.6)-shift(4,4.65)),
-    -.28*(shift(.3,.7)-shift(1.35,1.85))+.44*(shift(2.1,2.7)-shift(3.9,4.65))];
-}
 
 // Corresponding points on the two authored views, in pixels within each half.
 // Lens rims, nostrils, lips and chin each get their own contour during a turn.

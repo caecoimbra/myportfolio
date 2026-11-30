@@ -5,4 +5,3 @@ qa/
 *.log
 .env
 .env.*
-/dist/estudos-trajetoria.html
