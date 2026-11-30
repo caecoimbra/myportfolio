@@ -12,6 +12,8 @@ Estas diretrizes se aplicam ao desenvolvimento de código neste projeto. A instr
 
 ## Forma de trabalhar
 
+- Escreva todas as mensagens de commit em inglês, incluindo o assunto e o corpo.
+
 - Explique decisões de forma que Caetano possa entender e revisar; preserve seu controle sobre identidade, conteúdo e prioridades.
 - Não invente projetos, competências, resultados ou formação; não use projetos antigos como evidência de competências atuais. O curso da Trybe foi concluído; não presuma a data de conclusão. Wexark foi voluntária; Penumbra Digital, freelancer remunerado por entrega.
 - Preserve versões PT/EN, responsividade, navegação por teclado, toque e redução de movimento. Teste as interações afetadas e relate limitações de verificação.
