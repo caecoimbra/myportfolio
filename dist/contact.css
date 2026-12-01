@@ -88,6 +88,10 @@
 .studio-contact .contact__arrow { display: inline; width: auto; height: auto; border: 0; border-radius: 0; font: inherit; color: var(--text); }
 .studio-contact .contact__arrow:hover { color: var(--accent); background: transparent; }
 .studio-contact .contact__email { gap: .2rem; }
+#copy-email svg { grid-area: 1 / 1; fill: currentColor; stroke: none; }
+#copy-email svg:last-child { display: none; }
+#copy-email[data-copied] svg:first-child { display: none; }
+#copy-email[data-copied] svg:last-child { display: block; color: var(--accent); }
 .studio-contact__form { min-width: 0; }
 .studio-contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .studio-contact__form label { display: grid; gap: .35rem; margin-bottom: .9rem; color: var(--muted); font-size: .86rem; }

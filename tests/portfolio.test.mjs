@@ -220,9 +220,13 @@ test('copy feedback handles both clipboard success and fallback', async () => {
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(copied, 'contato@example.com');
   assert.equal(success.feedback.textContent, 'E-mail copiado.');
+  assert.ok(Object.hasOwn(success.copy.dataset, 'copied'));
+  success.buttons[1].dispatch('click');
+  assert.equal(Object.hasOwn(success.copy.dataset, 'copied'), false);
   const fallback = createPage();
   fallback.copy.dispatch('click');
   assert.equal(fallback.feedback.textContent, 'Copie: contato@example.com');
+  assert.equal(Object.hasOwn(fallback.copy.dataset, 'copied'), false);
 });
 
 

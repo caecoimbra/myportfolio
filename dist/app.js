@@ -73,6 +73,7 @@ const menuButton = document.querySelector('#menu-toggle');
 const navigation = document.querySelector('#navegacao');
 const navigationLinks = navigation.querySelectorAll('a');
 const emailAddress = document.querySelector('.contact__email > a').textContent.trim();
+const copyButton = document.querySelector('#copy-email');
 let language = readPreference('cc-language', 'pt');
 if (!Object.hasOwn(translations, language)) language = 'pt';
 
@@ -111,8 +112,9 @@ function setLanguage(nextLanguage) {
   appearanceButton.setAttribute('aria-label', copy.appearanceLabel);
   appearanceButton.title = copy.appearanceLabel;
   menuButton.setAttribute('aria-label', navigation.classList.contains('is-open') ? copy.menuClose : copy.menuOpen);
-  document.querySelector('#copy-email').setAttribute('aria-label', copy.copyLabel);
-  document.querySelector('#copy-email').title = copy.copyLabel;
+  copyButton.setAttribute('aria-label', copy.copyLabel);
+  copyButton.title = copy.copyLabel;
+  delete copyButton.dataset.copied;
   document.querySelector('.contact__arrow').setAttribute('aria-label', copy.emailLabel);
   document.querySelector('#copy-feedback').textContent = '';
   savePreference('cc-language', language);
@@ -230,13 +232,17 @@ document.addEventListener('keydown', event => {
 });
 
 
-document.querySelector('#copy-email').addEventListener('click', async () => {
+copyButton.addEventListener('click', async () => {
   const feedback = document.querySelector('#copy-feedback');
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(emailAddress);
+    copyButton.dataset.copied = '';
     feedback.textContent = translations[language].copied;
-  } catch { feedback.textContent = `${translations[language].copyFallback} ${emailAddress}`; }
+  } catch {
+    delete copyButton.dataset.copied;
+    feedback.textContent = `${translations[language].copyFallback} ${emailAddress}`;
+  }
 });
 
 if ('IntersectionObserver' in window) {

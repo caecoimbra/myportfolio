@@ -10,6 +10,8 @@
 .project-card__details summary h3 { margin: 0; }
 .project-card__details summary::after { transition: transform 200ms ease; }
 .project-card__content > .project-card__links { margin-top: .5rem; gap: .25rem 1rem; align-content: start; }
+.project-card__links a { gap: .4rem; }
+.project-card__links svg { flex: none; fill: currentColor; color: var(--accent); }
 
 /* Keep the closed cards aligned while each disclosure remains independent. */
 @media (min-width: 701px) {
