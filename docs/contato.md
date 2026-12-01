@@ -1,17 +1,18 @@
 # Envio pelo formulário
 
-A prévia estática e a hospedagem pública encaminham nome, e-mail e mensagem para `devcaecoimbra@gmail.com` pelo FormSubmit, com envio AJAX e retorno na própria página. O botão exibe “Enviar” em português e “Send” em inglês. O endereço do visitante permite responder diretamente a quem entrou em contato.
+O formulário publica em `/api/contact` no próprio site. O Worker de produção e a função da revisão usam o mesmo handler. O Turnstile só carrega quando o visitante tenta enviar um formulário válido. O servidor verifica o token com o Siteverify, confere o hostname e a ação `contact`, e encaminha a mensagem ao Resend. O destinatário é sempre `devcaecoimbra@gmail.com`. O e-mail do visitante entra em `reply_to` quando ele escolhe receber a resposta por esse canal.
 
-No primeiro envio, o FormSubmit pede ao titular do endereço uma confirmação por e-mail. A ativação precisa ser concluída pelo link recebido no Gmail antes de receber os contatos normalmente. Mensagens de ativação e falhas preservam os campos preenchidos. O formulário também funciona com POST nativo se JavaScript estiver desabilitado, usando a página de retorno e a proteção do provedor. Consulte a [documentação](https://formsubmit.co/documentation) e as [orientações de ativação](https://formsubmit.co/help).
+## Configuração em cada ambiente
 
-Para ativar o envio direto em Cloudflare Pages, publique o projeto pela raiz do repositório com `dist` como diretório de saída e a pasta `functions` ao lado dele. A função `/api/contact` usa a API de Email Sending. Configure o domínio remetente no serviço e, se o plano exigir, verifique o endereço de destino. Na configuração de ambiente de Pages, defina:
+| Variável | Tipo | Valor |
+| --- | --- | --- |
+| `TURNSTILE_SITE_KEY` | Pública | Chave do widget autorizado para o hostname do site |
+| `TURNSTILE_SECRET_KEY` | Secret | Segredo do mesmo widget |
+| `RESEND_API_KEY` | Secret | Chave do Resend com permissão de envio |
+| `CONTACT_FROM` | Variável | Endereço remetente autorizado no Resend |
 
-- `CONTACT_ACCOUNT_ID`: identificador da conta Cloudflare.
-- `CONTACT_FROM`: endereço remetente de um domínio autorizado.
-- `CONTACT_EMAIL_TOKEN`: **secret** do servidor com permissão de envio nessa conta.
+Configure as variáveis no ambiente que vai testar e publique uma versão que as utilize. Na revisão, `GET /api/contact` informa `available: true` e a chave pública quando as quatro configurações estão presentes. Para o primeiro teste na própria caixa, o Resend permite usar `onboarding@resend.dev` se o destino for o endereço da conta Resend. Para produção, use um remetente de domínio verificado.
 
-O domínio do site pode ser diferente do domínio remetente. Confira o plano e os limites da conta e aplique um limite por IP para requisições POST a `/api/contact` na borda antes de abrir o envio público. Depois de disponibilizar a função com essas variáveis, uma consulta GET a `/api/contact` indica `{"available":true}`. A interface passa a oferecer o envio direto. O serviço confirma o aceite quando o provedor informa que entregou ou enfileirou a mensagem para o endereço de Caetano. O endereço do visitante segue no campo de resposta.
+A tela confirma o aceite quando o Resend devolve um ID de mensagem. Em caso de falha, preserva o formulário e oferece abrir o texto no aplicativo de e-mail do visitante. Os testes automatizados usam respostas simuladas dos provedores. Na implantação configurada, valide com uma mensagem consentida e confira sua chegada na caixa de destino.
 
-Os testes locais exercitam os retornos do provedor com um transporte simulado. Para validar a entrega de ponta a ponta, envie uma mensagem consentida na implantação configurada e confirme o recebimento na caixa de destino.
-
-[Funções de Cloudflare Pages](https://developers.cloudflare.com/pages/functions/) · [API de envio](https://developers.cloudflare.com/email-service/api/send-emails/rest-api/) · [Domínios de envio](https://developers.cloudflare.com/email-service/configuration/domain-configuration/)
+[Verificação de tokens no servidor](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/) · [Envio com o Resend](https://resend.com/docs/api-reference/emails/send-email) · [Limites do remetente de teste](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)

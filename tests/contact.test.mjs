@@ -4,35 +4,107 @@ import { onRequestGet, onRequestPost } from '../functions/api/contact.js';
 
 const origin = 'https://portfolio.example';
 const env = {
-  CONTACT_ACCOUNT_ID: '0'.repeat(32), CONTACT_FROM: 'contact@example.org', CONTACT_EMAIL_TOKEN: 'test-only'
+  CONTACT_FROM: 'contact@example.org', RESEND_API_KEY: 'test-mail-key',
+  TURNSTILE_SECRET_KEY: 'test-site-secret', TURNSTILE_SITE_KEY: 'test-public-key',
 };
 const recipient = 'devcaecoimbra@gmail.com';
-const fields = { name: ' Ana ', email: 'ana@example.org', contactPreferences: ['email'], message: 'Olá, Caê.' };
+const siteverify = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const mail = 'https://api.resend.com/emails';
+const verified = { success: true, action: 'contact', hostname: 'portfolio.example' };
+const fields = {
+  name: ' Ana ', email: 'ana@example.org', contactPreferences: ['email'], message: 'Olá, Caê.', turnstileToken: 'visitor-token'
+};
 
-function post(fields, deliver, headers = {}) {
+function post(fields, transport, headers = {}, config = env) {
   const request = new Request(origin + '/api/contact', {
     method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(fields)
   });
-  return onRequestPost({ request, env }, deliver);
+  return onRequestPost({ request, env: config }, transport);
 }
 
-test('the page can select the relay when Cloudflare delivery is unconfigured', async () => {
-  assert.deepEqual(await onRequestGet({ env: {} }).json(), { available: false });
-  assert.deepEqual(await onRequestGet({ env }).json(), { available: true });
+function afterVerification(sendMail) {
+  return (url, options) => {
+    if (url === siteverify) return Response.json(verified);
+    assert.equal(url, mail);
+    return sendMail(url, options);
+  };
+}
+
+test('publish only the public site key when all four settings are configured', async () => {
+  const calls = [];
+  for (const key of Object.keys(env)) {
+    const incomplete = { ...env, [key]: '' };
+    assert.deepEqual(await onRequestGet({ env: incomplete }).json(), { available: false });
+    assert.equal((await post(fields, url => calls.push(url), {}, incomplete)).status, 503);
+  }
+  assert.deepEqual(calls, []);
+  assert.deepEqual(await onRequestGet({ env }).json(), { available: true, siteKey: env.TURNSTILE_SITE_KEY });
 });
 
-test('only a queued or delivered message to the portfolio owner is accepted', async () => {
-  for (const state of ['queued', 'delivered', 'suppressed_recipients', 'permanent_bounces']) {
-    const result = await post({ ...fields, to: 'different@example.net' }, async (url, options) => {
-      const data = JSON.parse(options.body);
-      assert.equal(data.to, recipient);
-      assert.equal(data.reply_to, fields.email);
-      assert.equal(data.from, env.CONTACT_FROM);
-      assert.equal(options.headers.Authorization, 'Bearer test-only');
-      return Response.json({ success: true, result: { [state]: [recipient] } });
+test('verify first and send only to the configured recipient, keeping credentials separate', async () => {
+  const calls = [];
+  const result = await post({ ...fields, to: 'different@example.net', from: 'visitor@example.net', secret: 'wrong' },
+    async (url, options) => {
+      calls.push({ url, auth: options.headers.Authorization, body: JSON.parse(options.body) });
+      return Response.json(url === siteverify ? verified : { id: 'message-id' });
     });
-    assert.equal((await result.json()).accepted, ['queued', 'delivered'].includes(state));
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), { accepted: true });
+  assert.deepEqual(calls.map(c => c.url), [siteverify, mail]);
+  assert.deepEqual(calls[0].body, { secret: env.TURNSTILE_SECRET_KEY, response: fields.turnstileToken });
+  assert.equal(calls[0].auth, undefined);
+  assert.equal(calls[1].auth, 'Bearer ' + env.RESEND_API_KEY);
+  assert.deepEqual(calls[1].body, {
+    from: env.CONTACT_FROM, to: recipient, reply_to: fields.email, subject: 'Contato pelo portfólio',
+    text: 'Nome: Ana\nPreferência de contato: E-mail\nE-mail: ana@example.org\n\nOlá, Caê.',
+  });
+});
+
+test('reject missing or oversized Turnstile tokens without contacting either provider', async () => {
+  const calls = [];
+  for (const turnstileToken of [undefined, null, {}, '  ', 'a'.repeat(2049)]) {
+    const result = await post({ ...fields, turnstileToken }, url => calls.push(url));
+    assert.equal(result.status, 403);
+    assert.deepEqual(await result.json(), { accepted: false, code: 'verification_failed' });
+  }
+  assert.deepEqual(calls, []);
+});
+
+test('a token must be successful, match the request hostname, and be issued for contact', async () => {
+  for (const verdict of [
+    { success: false, 'error-codes': ['invalid-input-response'] },
+    { success: false, 'error-codes': ['timeout-or-duplicate'] },
+    { ...verified, hostname: 'elsewhere.example' },
+    { ...verified, action: 'login' },
+    { success: true, hostname: verified.hostname },
+    { success: true, action: 'contact' },
+  ]) {
+    const calls = [];
+    const result = await post({ ...fields, hostname: verdict.hostname, action: verdict.action }, url => {
+      calls.push(url);
+      return Response.json(verdict);
+    });
+    assert.equal(result.status, 403);
+    assert.deepEqual(await result.json(), { accepted: false, code: 'verification_failed' });
+    assert.deepEqual(calls, [siteverify]);
+  }
+});
+
+test('verification outages and configuration errors fail closed without leaking provider details', async () => {
+  for (const [provider, status] of [
+    [() => Response.json({ success: false, 'error-codes': ['internal-error'] }), 502],
+    [() => Response.json({ success: false, 'error-codes': ['invalid-input-secret'] }), 502],
+    [() => Response.json({}), 502],
+    [() => new Response('unavailable'), 502],
+    [() => new Response(null, { status: 429 }), 429],
+    [() => { throw Error('simulated verification outage'); }, 502],
+  ]) {
+    const calls = [];
+    const result = await post(fields, url => { calls.push(url); return provider(); });
+    assert.equal(result.status, status);
+    assert.deepEqual(await result.json(), { accepted: false });
+    assert.deepEqual(calls, [siteverify]);
   }
 });
 
@@ -47,10 +119,10 @@ test('the owner receives only the selected reply details', async () => {
       'E-mail e WhatsApp\nE-mail: ana@example.org\nWhatsApp: ' + phone, fields.email]
   ]) {
     let outbound;
-    const result = await post({ ...fields, ...supplied, contactPreferences: preferences }, async (_, options) => {
+    const result = await post({ ...fields, ...supplied, contactPreferences: preferences }, afterVerification(async (_, options) => {
       outbound = JSON.parse(options.body);
-      return Response.json({ success: true, result: { queued: [recipient] } });
-    });
+      return Response.json({ id: 'message-id' });
+    }));
     assert.equal(result.status, 200);
     assert.equal(outbound.text, 'Nome: Ana\nPreferência de contato: ' + details + '\n\nOlá, Caê.');
     assert.equal(Object.hasOwn(outbound, 'reply_to'), replyTo !== undefined);
@@ -61,11 +133,11 @@ test('the owner receives only the selected reply details', async () => {
 test('accept valid phone lengths and common formatting without requiring email', async () => {
   for (const whatsapp of ['1234567', '+123456789012345', '1 (234) 567.890-1', '1234567'.padEnd(32)]) {
     let outbound;
-    const result = await post({ name: fields.name, message: fields.message, contactPreferences: ['whatsapp'], whatsapp },
-      async (_, options) => {
+    const result = await post({ ...fields, email: undefined, contactPreferences: ['whatsapp'], whatsapp },
+      afterVerification(async (_, options) => {
         outbound = JSON.parse(options.body);
-        return Response.json({ success: true, result: { delivered: [recipient] } });
-      });
+        return Response.json({ id: 'message-id' });
+      }));
     assert.equal(result.status, 200);
     assert.ok(outbound.text.includes('WhatsApp: ' + whatsapp.trim()));
     assert.equal(Object.hasOwn(outbound, 'reply_to'), false);
@@ -103,9 +175,16 @@ test('reject invalid or oversized form submissions before contacting the provide
 });
 
 test('preserve throttling and signal provider failure without confirming an email', async () => {
-  const limited = await post(fields, async () => new Response(null, { status: 429 }));
-  assert.equal(limited.status, 429);
-  const failed = await post(fields, async () => { throw Error(); });
-  assert.equal(failed.status, 502);
-  assert.equal((await failed.json()).accepted, false);
+  for (const [provider, status] of [
+    [() => new Response(null, { status: 429 }), 429],
+    [() => Response.json({ message: 'invalid sender' }, { status: 403 }), 502],
+    [() => Response.json({}), 502],
+    [() => Response.json({ id: '   ' }), 502],
+    [() => new Response('not JSON'), 502],
+    [() => { throw Error('simulated mail outage'); }, 502],
+  ]) {
+    const result = await post(fields, afterVerification(provider));
+    assert.equal(result.status, status);
+    assert.deepEqual(await result.json(), { accepted: false });
+  }
 });

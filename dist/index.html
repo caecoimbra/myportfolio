@@ -397,9 +397,7 @@
               <p>devcaecoimbra.com</p>
               <small data-contact-copy="soon">Domínio próprio em breve</small>
             </div>
-            <form class="studio-contact__form" id="contact-form" action="https://formsubmit.co/devcaecoimbra@gmail.com" method="post">
-              <input type="hidden" name="_subject" value="Contato pelo portfólio">
-              <input type="hidden" name="_template" value="table">
+            <form class="studio-contact__form" id="contact-form" action="/api/contact" method="post">
               <h3 data-contact-copy="write">Escreva para mim</h3>
               <div class="contact-field">
                 <label for="contact-name" data-contact-copy="name">Seu nome</label>
@@ -415,7 +413,7 @@
                 </div>
                 <small id="contact-preferences-error" hidden></small>
               </fieldset>
-              <noscript><input type="hidden" name="contactPreferences" value="E-mail"><p>A resposta será enviada por e-mail.</p></noscript>
+              <noscript><p>Para entrar em contato sem JavaScript, escreva para <a href="mailto:devcaecoimbra@gmail.com">devcaecoimbra@gmail.com</a>.</p></noscript>
               <div class="studio-contact__fields">
                 <div class="contact-field">
                   <label for="contact-email" data-contact-copy="email">Seu e-mail</label>
@@ -434,7 +432,8 @@
                 <small id="contact-message-error" hidden></small>
               </div>
               <div hidden aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off" aria-label="Website"></div>
-              <button class="studio-contact__submit" type="submit"><span data-submit-label>Enviar mensagem</span><span class="studio-contact__submit-icon" aria-hidden="true">→</span></button>
+              <div data-contact-verification hidden></div>
+              <button class="studio-contact__submit" type="submit" disabled><span data-submit-label>Enviar mensagem</span><span class="studio-contact__submit-icon" aria-hidden="true">→</span></button>
               <p role="status" aria-live="polite" class="studio-contact__status"></p>
               <a class="contact__arrow" data-contact-copy="emailDraft" data-contact-draft hidden>Abrir mensagem no meu e-mail</a>
             </form>

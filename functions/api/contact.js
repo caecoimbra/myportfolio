@@ -7,13 +7,13 @@ function response(body, status = 200) {
 }
 
 function configured(env) {
-  return /^[a-f0-9]{32}$/i.test(env.CONTACT_ACCOUNT_ID || '')
-    && Boolean(env.CONTACT_EMAIL_TOKEN)
+  return [env.RESEND_API_KEY, env.TURNSTILE_SECRET_KEY, env.TURNSTILE_SITE_KEY]
+    .every(value => typeof value === 'string' && value.trim().length > 0)
     && emailPattern.test(env.CONTACT_FROM || '');
 }
 
 export function onRequestGet({ env }) {
-  return response({ available: configured(env) });
+  return response(configured(env) ? { available: true, siteKey: env.TURNSTILE_SITE_KEY } : { available: false });
 }
 
 async function readPayload(request) {
@@ -40,9 +40,28 @@ function validWhatsApp(value) {
   return digits >= 7 && digits <= 15;
 }
 
+async function verifyChallenge(token, hostname, env, send) {
+  const rejected = () => response({ accepted: false, code: 'verification_failed' }, 403);
+  if (typeof token !== 'string' || token.length > 2048 || !token.trim()) return rejected();
+  const verification = await send('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token })
+  });
+  if (!verification.ok) return response({ accepted: false }, verification.status === 429 ? 429 : 502);
+  const verdict = await verification.json();
+  if (typeof verdict?.success !== 'boolean' || verdict['error-codes']?.some(code =>
+    ['internal-error', 'invalid-input-secret', 'missing-input-secret', 'bad-request'].includes(code))) {
+    return response({ accepted: false }, 502);
+  }
+  if (!verdict.success || verdict.hostname !== hostname || verdict.action !== 'contact') return rejected();
+  return null;
+}
+
 export async function onRequestPost({ request, env }, send = fetch) {
   if (!configured(env)) return response({ accepted: false }, 503);
-  if (request.headers.get('origin') !== new URL(request.url).origin) return response({}, 403);
+  const url = new URL(request.url);
+  if (request.headers.get('origin') !== url.origin) return response({}, 403);
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return response({}, 415);
   let data;
   try { data = await readPayload(request); }
@@ -75,21 +94,19 @@ export async function onRequestPost({ request, env }, send = fetch) {
   ].join('\n');
 
   try {
-    const outbound = await send(
-      'https://api.cloudflare.com/client/v4/accounts/' + env.CONTACT_ACCOUNT_ID + '/email/sending/send',
-      {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + env.CONTACT_EMAIL_TOKEN, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: env.CONTACT_FROM, to: recipient, reply_to: replyTo, subject: 'Contato pelo portfólio', text
-        })
-      }
-    );
+    const failure = await verifyChallenge(data.turnstileToken, url.hostname, env, send);
+    if (failure) return failure;
+    const outbound = await send('https://api.resend.com/emails', {
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM, to: recipient, reply_to: replyTo, subject: 'Contato pelo portfólio', text
+      })
+    });
     if (outbound.status === 429) return response({ accepted: false }, 429);
     if (!outbound.ok) return response({ accepted: false }, 502);
     const delivery = await outbound.json();
-    const result = delivery.result;
-    const accepted = delivery.success === true && Boolean(result?.delivered?.includes(recipient) || result?.queued?.includes(recipient));
+    const accepted = typeof delivery?.id === 'string' && delivery.id.trim().length > 0;
     return response({ accepted }, accepted ? 200 : 502);
   } catch { return response({ accepted: false }, 502); }
 }

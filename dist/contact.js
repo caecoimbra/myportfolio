@@ -16,7 +16,8 @@
       error: 'O envio não foi confirmado. Sua mensagem continua aqui.',
       emailDraft: 'Abrir mensagem no meu e-mail',
       limited: 'O serviço recebeu muitas mensagens. Tente novamente mais tarde.',
-      activation: 'O formulário aguarda ativação pelo responsável. Sua mensagem continua aqui. Você também pode entrar em contato pelo e-mail ao lado.',
+      unavailable: 'O envio direto está indisponível. Você pode abrir a mensagem no seu aplicativo de e-mail.',
+      verifying: 'Verificando…', verifyError: 'A verificação de segurança não foi concluída. Tente novamente.',
       nameRequired: 'Digite seu nome.', emailRequired: 'Digite seu e-mail.',
       messageRequired: 'Escreva sua mensagem.', emailInvalid: 'Confira o e-mail. Exemplo: nome@dominio.com.',
       subject: 'Contato pelo portfólio'
@@ -33,13 +34,14 @@
       error: 'The message could not be confirmed. Your text is still here.',
       emailDraft: 'Open this message in my email app',
       limited: 'The service has received too many messages. Please try again later.',
-      activation: 'This form is awaiting activation by its owner. Your message is still here. You can also use the email address beside the form.',
+      unavailable: 'Direct delivery is unavailable. You can open your message in your email app.',
+      verifying: 'Verifying…', verifyError: 'The security check could not finish. Please try again.',
       nameRequired: 'Enter your name.', emailRequired: 'Enter your email address.',
       messageRequired: 'Write your message.', emailInvalid: 'Check the email address. For example, name@example.com.',
       subject: 'Portfolio enquiry'
     }
   };
-  const endpoint = '/api/contact';
+  const endpoint = form.action;
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector('[data-submit-label]');
   const status = form.querySelector('[role="status"]');
@@ -50,8 +52,8 @@
   const choices = [...group.querySelectorAll('input[type="checkbox"]')];
   const groupError = form.querySelector('#contact-preferences-error');
   let draftRevision = 0;
-  let available = false;
-  let serviceCheck;
+  const verification = form.querySelector('[data-contact-verification]');
+  let widgetScript;
   let busy = false;
   let statusKey = '';
   let lastInvalidCue = -Infinity;
@@ -105,9 +107,9 @@
     section.querySelectorAll('[data-contact-copy]').forEach(node => {
       node.textContent = text[node.dataset.contactCopy];
     });
-    label.textContent = busy ? text.sending : statusKey === 'error' ? text.retry : text.send;
+    label.textContent = busy ? (statusKey === 'verifying' ? text.verifying : text.sending) : statusKey && statusKey !== 'sent' ? text.retry : text.send;
     status.textContent = text[statusKey] || '';
-    emailDraft.hidden = !['error', 'limited', 'activation'].includes(statusKey);
+    emailDraft.hidden = !['error', 'limited', 'unavailable', 'verifyError'].includes(statusKey);
     if (emailDraft.hidden) emailDraft.removeAttribute('href');
     else {
       const details = fields.filter(input => input.name !== 'message' && !input.disabled)
@@ -119,18 +121,49 @@
     if (!groupError.hidden) validatePreferences();
   }
 
-  function checkService() {
-    serviceCheck ??= (async () => {
-      try {
-        const response = await fetch(endpoint, {
-          headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(3000)
+  function loadWidget() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    widgetScript ??= new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const fail = () => {
+        clearTimeout(timer);
+        script.remove();
+        widgetScript = undefined;
+        reject(new Error('Turnstile unavailable'));
+      };
+      const timer = setTimeout(fail, 12000);
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.onerror = fail;
+      script.onload = () => {
+        clearTimeout(timer);
+        if (window.turnstile) resolve(window.turnstile);
+        else fail();
+      };
+      document.head.append(script);
+    });
+    return widgetScript;
+  }
+
+  async function verifyVisitor(sitekey) {
+    const api = await loadWidget();
+    verification.hidden = false;
+    let id, timer;
+    try {
+      return await new Promise((resolve, reject) => {
+        const fail = () => reject(new Error('Verification incomplete'));
+        timer = setTimeout(fail, 120000);
+        id = api.render(verification, {
+          sitekey, action: 'contact', size: 'flexible', appearance: 'interaction-only',
+          language: document.documentElement.lang.startsWith('en') ? 'en' : 'pt-br',
+          callback: resolve, 'error-callback': fail, 'timeout-callback': fail, 'expired-callback': fail
         });
-        if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
-          available = (await response.json()).available === true;
-        }
-      } catch { /* Static hosting uses the form relay directly. */ }
-    })();
-    return serviceCheck;
+      });
+    } finally {
+      clearTimeout(timer);
+      if (id != null) api.remove(id);
+      verification.hidden = true;
+    }
   }
   document.addEventListener('portfolio:languagechange', translate);
   group.hidden = false;
@@ -140,16 +173,6 @@
   form.addEventListener('reset', () => queueMicrotask(syncPreferences));
   group.addEventListener('change', syncPreferences);
   translate();
-  // A static host can serve the same page without the contact function.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        checkService();
-      }
-    }, { rootMargin: '300px' });
-    observer.observe(section);
-  } else checkService();
 
   form.addEventListener('input', event => {
     draftRevision++;
@@ -183,24 +206,27 @@
     form.setAttribute('aria-busy', 'true');
     translate();
     try {
-      await checkService();
-      const relay = new URL(form.action);
-      relay.pathname = '/ajax' + relay.pathname;
-      const response = await fetch(available ? endpoint : relay.href, {
+      const readiness = await fetch(endpoint, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) });
+      const config = readiness.ok ? await readiness.json().catch(() => ({})) : {};
+      if (!config.available || !config.siteKey) {
+        statusKey = 'unavailable';
+        return;
+      }
+      statusKey = 'verifying';
+      translate();
+      try { payload.turnstileToken = await verifyVisitor(config.siteKey); }
+      catch { statusKey = 'verifyError'; return; }
+      statusKey = '';
+      translate();
+      const response = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(available ? payload : {
-          name: payload.name, email: payload.email, whatsapp: payload.whatsapp, message: payload.message,
-          contactPreferences: payload.contactPreferences.map(channel => channel === 'email' ? 'E-mail' : 'WhatsApp').join(', '),
-          _subject: words().subject, _template: 'table', _honey: payload.website,
-          _url: window.location.href
-        }),
-        signal: AbortSignal.timeout(15000)
+        body: JSON.stringify(payload), signal: AbortSignal.timeout(25000)
       });
       const result = await response.json().catch(() => ({}));
       if (response.status === 429) statusKey = 'limited';
-      else if (!available && /activat|confirm.*email/i.test(result.message || '')) {
-        statusKey = 'activation';
-      } else if (response.ok && (available ? result.accepted === true : result.success === true || result.success === 'true')) {
+      else if (response.status === 403 && result.code === 'verification_failed') statusKey = 'verifyError';
+      else if (response.status === 503) statusKey = 'unavailable';
+      else if (response.ok && result.accepted === true) {
         statusKey = 'sent';
         if (draftRevision === revisionAtSubmit) form.reset();
       } else {
@@ -214,6 +240,6 @@
       translate();
     }
   });
-  // The HTML keeps browser validation when the enhancement is unavailable.
   form.noValidate = true;
+  button.disabled = false;
 })();
