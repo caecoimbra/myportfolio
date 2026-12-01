@@ -52,6 +52,7 @@ test('preview serves the portfolio and returns 404 for retired prototypes', asyn
   assert.equal(portrait.status, 200);
   assert.match(portrait.contentType, /javascript/);
   assert.match(portrait.body, /function mountPortrait/);
+
   assert.equal(head.status, 200);
   assert.equal(head.body, '');
   assert.match(head.contentType, /javascript/);

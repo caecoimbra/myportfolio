@@ -10,7 +10,7 @@ const chapter = hero.querySelector('.studio-chapter__shell');
 
 const introActions = hero.querySelector('.genesis__actions');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const shortScreen = matchMedia('(max-width: 849px) and (max-height: 620px)');
+const shortScreen = matchMedia('(max-height: 32rem)');
 const useStaticLayout = () => reduced.matches || shortScreen.matches;
 let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
 let visualProgress = 0, previousFrame;
@@ -75,17 +75,15 @@ function localize() {
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   }).format(date);
   clock.dateTime = date.toISOString();
-  clock.hidden = reduced.matches;
+  clock.hidden = useStaticLayout() || innerWidth < 850;
   const heading = hero.querySelector('h1');
   const first = heading.firstElementChild, last = heading.lastElementChild;
-  if (useStaticLayout()) {
+  first.textContent = 'Caetano';
+  last.textContent = 'Coimbra.';
+  if (clock.hidden) {
     greeting.textContent = localGreeting(date, english);
-    first.textContent = 'Caetano';
-    last.textContent = 'Coimbra.';
   } else {
     typeText(greeting, localGreeting(date, english), 530);
-    typeText(first, 'Caetano', 800);
-    typeText(last, 'Coimbra.', 960);
   }
 
 }
@@ -112,12 +110,13 @@ function draw(time = performance.now()) {
   else if (flip < 1) photoReadyAt = null;
   else if (photoReadyAt === null) photoReadyAt = time;
   const wantsAvatar = progress >= .13 || (progress > .10 && emergeShot.target === 1);
-  const photoReady = flip === 1 && time - photoReadyAt >= photoHold;
-  if (wantsAvatar && flip === 1 && !photoReady) queueDraw();
+  const photoReady = flip === 1 && time - photoReadyAt >= photoHold && avatar.dataset.studioPortrait !== 'loading';
+  if (wantsAvatar && flip === 1 && time - photoReadyAt < photoHold) queueDraw();
   const emerge = advanceShot(emergeShot, wantsAvatar && photoReady ? 1 : 0, time, snap);
   const turnTarget = progress >= .30 && (snap || emerge === 1) ? 1 : progress <= .25 ? 0 : turnShot.target;
   const turn = advanceShot(turnShot, turnTarget, time, snap);
-  const deskTarget = progress >= .77 && (snap || turn === 1) ? 1 : progress <= .69 ? 0 : deskShot.target;
+  const deskTarget = progress >= .77 && (snap || turn === 1) && avatar.dataset.studioDesk !== 'loading'
+    ? 1 : progress <= .69 ? 0 : deskShot.target;
   const deskWasReady = deskShot.value === 1;
   const pullback = advanceShot(deskShot, deskTarget, time, snap);
   if (!deskWasReady && pullback === 1) document.dispatchEvent(new Event('portfolio:studio-ready'));
@@ -145,7 +144,7 @@ function draw(time = performance.now()) {
   hero.style.setProperty('--clear', clear);
   hero.style.setProperty('--shift', shift);
   hero.style.setProperty('--descent', phase(visualProgress, .60, .76) * (1 - pullback));
-  window.setStudioAvatarPose?.(avatar, turn, pullback, emerge > 0);
+  window.setStudioAvatarPose?.(avatar, turn, pullback, emerge > 0, flipTarget === 1);
 
   // Faded controls leave the tab order. The biography stays available to readers.
 
@@ -160,9 +159,12 @@ function queueDraw() {
 
 function measure() {
   const stage = hero.querySelector('.genesis__stage');
+  shell.style.setProperty('--stage-x', (stage.offsetLeft + stage.offsetWidth / 2) + 'px');
   shell.style.setProperty('--stage-center', (stage.offsetTop + stage.offsetHeight / 2) + 'px');
-  const top = Math.min(header.getBoundingClientRect().height, Math.max(0, innerHeight - viewport.offsetHeight));
-  travel = Math.max(850, innerHeight * 2.55);
+  const headerHeight = header.getBoundingClientRect().height;
+  hero.style.setProperty('--header-height', headerHeight + 'px');
+  const top = Math.min(headerHeight, Math.max(0, innerHeight - viewport.offsetHeight));
+  travel = Math.max(850, innerHeight * (innerWidth < 850 ? 1.9 : 2.55));
   startY = hero.getBoundingClientRect().top + window.scrollY - top;
   hero.style.setProperty('--shot-height', viewport.offsetHeight + 'px');
   hero.style.setProperty('--pin-top', top + 'px');
@@ -178,6 +180,7 @@ function configureMotion() {
     chapter.prepend(art);
     [introActions, coin].forEach(el => { el.inert = false; });
     coin.style.removeProperty('--portrait-opacity');
+    coin.style.removeProperty('--coin-lift');
   } else {
     shell.append(art);
   }
@@ -206,5 +209,7 @@ window.addEventListener('resize', measure);
 reduced.addEventListener('change', configureMotion);
 shortScreen.addEventListener('change', configureMotion);
 document.addEventListener('portfolio:languagechange', () => { localize(); measure(); });
+document.addEventListener('portfolio:portrait-ready', queueDraw);
+document.addEventListener('portfolio:desk-ready', queueDraw);
 new ResizeObserver(measure).observe(viewport);
 configureMotion();

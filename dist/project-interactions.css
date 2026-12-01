@@ -5,18 +5,17 @@
 .projects[data-view='wheel'] .project-card { grid-area: 1 / 1; }
 .projects[data-view='wheel'] .project-card[hidden] { display: none !important; }
 
-.project-card__type { min-height: 3.3em; }
 .project-card__details { margin-top: 0; border-top: 0; }
-.project-card__details summary { min-height: 58px; }
+.project-card__details summary { min-height: 52px; }
 .project-card__details summary h3 { margin: 0; }
 .project-card__details summary::after { transition: transform 200ms ease; }
-.project-card__content > .project-card__links {
-  min-height: 100px;
-  align-content: start;
-}
+.project-card__content > .project-card__links { margin-top: .5rem; gap: .25rem 1rem; align-content: start; }
 
 /* Keep the closed cards aligned while each disclosure remains independent. */
 @media (min-width: 701px) {
+  .project-card__type { min-height: 3.3em; }
+  .project-card__details summary { min-height: 58px; }
+  .projects:not([data-view='wheel']) .project-card__content > .project-card__links { min-height: 100px; }
   .projects:not([data-view='wheel']) .project-card__tech { container-type: inline-size; }
   .projects:not([data-view='wheel']) .project-card__tech-list {
     --tech-row: minmax(3.125rem, auto);
@@ -28,6 +27,12 @@
       grid-template-rows: repeat(2, var(--tech-row));
     }
   }
+}
+
+@media (max-width: 700px) {
+  .project-card__content { padding: clamp(1rem, 5vw, 1.5rem); }
+  .project-card__links a { font-size: .875rem; }
+  .project-card__tech { padding-top: .875rem; }
 }
 
 .project-card--interactive:has(.project-card__details[open]) {

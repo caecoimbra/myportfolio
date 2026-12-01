@@ -144,7 +144,7 @@ test('language controls update both switches, content, metadata and stored prefe
   assert.equal(page.root.lang, 'en');
   assert.equal(page.buttons[3].getAttribute('aria-pressed'), 'true');
   assert.equal(page.switcher.dataset.active, 'en');
-  assert.match(page.document.title, /Software development/);
+  assert.match(page.document.title, /Software engineering/);
   assert.match(page.translated.find(element => element.dataset.i18n === 'projectsTitle').innerHTML, /Projects/);
   assert.equal(page.translated.find(element => element.dataset.i18n === 'studioMore').innerHTML, 'About me');
   assert.equal(page.storage['cc-language'], 'en');
@@ -172,6 +172,7 @@ test('mobile menu and appearance panel open, close, and respond to Escape', () =
   const page = createPage();
   page.menu.dispatch('click');
   assert.equal(page.menu.getAttribute('aria-expanded'), 'true');
+  assert.equal(page.navigationLinks[0].focused, true);
   page.appearance.dispatch('click');
   assert.equal(page.appearancePanel.hidden, false);
   assert.equal(page.menu.getAttribute('aria-expanded'), 'false');
@@ -187,6 +188,18 @@ test('language switch can change language by dragging in either direction', () =
   assert.equal(page.root.lang, 'en');
   page.switcher.dispatch('pointerdown', { clientX: 30 });
   page.document.dispatch('pointerup', { clientX: 0 });
+  assert.equal(page.root.lang, 'pt-BR');
+});
+
+test('scrolling vertically or cancelling a touch on the language switch keeps the language', () => {
+  const page = createPage();
+  const start = { pointerId: 1, clientX: 0, clientY: 0 };
+  page.switcher.dispatch('pointerdown', start);
+  page.document.dispatch('pointerup', { pointerId: 1, clientX: 20, clientY: 60 });
+  assert.equal(page.root.lang, 'pt-BR');
+  page.switcher.dispatch('pointerdown', start);
+  page.document.dispatch('pointercancel', start);
+  page.document.dispatch('pointerup', { pointerId: 1, clientX: 55, clientY: 0 });
   assert.equal(page.root.lang, 'pt-BR');
 });
 

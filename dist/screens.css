@@ -134,11 +134,16 @@
   .studio-screen summary:hover .studio-screen__bar { border-color: var(--accent); }
 }
 @media (max-width: 849px) {
-  .genesis[data-play='scroll'] .studio-chapter[data-scroll-scene] .studio-chapter__shell {
-    padding-block: 30svh 1rem;
+  .studio-screens { gap: .65rem; }
+  .studio-screen__bar { min-height: 44px; padding: .45rem .9rem; }
+  .studio-screen__headline { padding: .75rem .9rem .9rem; }
+  .studio-screen__body { padding-inline: .9rem; font-size: 1rem; }
+  .studio-screen__body > .text-link { min-height: 44px; }
+  .studio-chapter[data-scroll-scene] .studio-screens:has(.studio-screen[open]) .studio-screen:not([open]) .studio-screen__headline {
+    display: none;
   }
   .studio-chapter[data-scroll-scene] .studio-screen__body {
-    max-height: min(23svh, 11rem);
+    max-height: min(40svh,calc(var(--shot-height) - var(--wide-size) - 13rem));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
