@@ -318,6 +318,32 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .footer__brand .brand__mark { width: 70px; height: 34px; }
 .footer > a:last-child { margin-left: auto; }
 .footer > a:last-child:hover { color: var(--accent); }
+.footer { flex-wrap: wrap; }
+#xray-toggle, #xray-panel button {
+  background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 5px;
+  padding: .35rem .7rem; min-height: 38px; font: 500 .75rem var(--mono); cursor: pointer;
+}
+#xray-panel, #xray-error:not(:empty) {
+  position: fixed; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom));
+  z-index: 100; border: 1px solid var(--secondary); border-radius: 10px; padding: .85rem 1rem;
+  background: var(--surface); color: var(--text); box-shadow: 0 6px 25px #0005;
+}
+#xray-panel { width: min(23rem, calc(100% - 1.5rem)); max-height: 55vh; max-height: 55dvh; overflow: auto; overscroll-behavior: contain; font: 400 .8rem var(--sans); }
+#xray-panel header, .xray-scene, .xray-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+#xray-panel h2 { margin: 0; font: 550 1.2rem var(--sans); }
+.xray-scene { margin: .65rem 0; }
+.xray-scene b, .xray-layers dd { color: var(--accent); }
+.xray-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-block: 1px solid var(--line); }
+.xray-stats div { padding: .55rem .25rem; }
+.xray-stats dt, .xray-controls small { color: var(--muted); }
+.xray-stats dd { margin: .25rem 0 0; font: 500 1rem var(--mono); }
+.xray-controls { margin: .4rem 0; }
+#xray-panel summary { cursor: pointer; padding: .5rem 0; color: var(--accent); }
+.xray-layers { display: grid; grid-template-columns: auto 1fr; gap: .35rem; margin: .25rem 0; font: .75rem var(--mono); }
+.xray-layers dd { margin: 0; text-align: right; }
+@media (pointer: coarse) {
+  #xray-toggle, #xray-panel button, #xray-panel summary { min-height: 44px; }
+}
 
 @media (max-width: 1100px) {
   .shell { width: calc(100% - 64px); }

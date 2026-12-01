@@ -211,6 +211,7 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
   const deskMatch=gl.getUniformLocation(program,'deskMatch');
   const dual=source.width/source.height>1.14;gl.uniform1f(gl.getUniformLocation(program,'panels'),dual?2:1);
   const pulse=(x,left,right)=>x<left||x>right?0:Math.pow(Math.sin(Math.PI*(x-left)/(right-left)),2);
+  canvas.dataset.renderer = gl2 ? 'WebGL 2' : 'WebGL 1';
   return {draw(seconds,gazeX,gazeY,cameraTurn,headX=0,headY=0,registration=0){
     gl.viewport(0,0,canvas.width,canvas.height);
     const t=seconds%5.4;
@@ -221,7 +222,10 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
     gl.uniform1f(deskMatch,registration);
     gl.uniform1f(breath,Math.sin(2*Math.PI*t/5.4));
     const side=Math.min(1,Math.max(0,-gazeX*1.34));
-    gl.uniform1f(turn,dual?(cameraTurn ?? side*side*(3-2*side)):0);
+    const angle = dual ? (cameraTurn ?? side*side*(3-2*side)) : 0;
+    gl.uniform1f(turn,angle);
     gl.drawArrays(gl.TRIANGLES,0,mesh.length/4);
+    // The portrait submits one draw call per rendered frame.
+    canvas.onPortraitDraw?.(angle, gazeX, gazeY, registration);
   },destroy(){gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);for(const s of shaders)gl.deleteShader(s);}};
 }

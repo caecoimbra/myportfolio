@@ -366,6 +366,7 @@
     canvas.addEventListener('webglcontextlost', event => {
       event.preventDefault();
       renderer = null;
+      canvas.dataset.renderer = 'unavailable';
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       stage.classList.remove('cae-render--live');
@@ -377,6 +378,7 @@
       try {
         renderer = mountPortrait(canvas, source, { cutout: true });
       } catch {
+        canvas.dataset.renderer = 'unavailable';
         // The diagonal portrait shares the desk's resting angle.
       }
     }

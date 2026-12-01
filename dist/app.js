@@ -36,6 +36,7 @@ const translations = {
     timelineInstruction: 'Role para avançar ou voltar. Se preferir, escolha uma data.', timelineManual: 'Escolha uma data ou use o controle deslizante.', timelineRange: 'Escolher período da trajetória', timelinePeriods: 'Períodos da trajetória', timelinePause: 'Pausar brilho', timelineResume: 'Retomar brilho',
     today: 'HOJE', nowTitle: 'Engenharia de Software e um jogo publicado', nowDescription: 'Curso Engenharia de Software na UNIASSELVI. Na Alura, concluí trilhas de tráfego pago, automação com n8n e IA para marketing e negócios. Estudei planejamento e segmentação de campanhas, Google Ads, Meta Ads e mensuração com GA4 e Google Tag Manager. No PokéSlot, jogo que idealizei e desenvolvi com apoio de IA, cuidei para que uma queda de conexão não custasse fichas ao jogador. Cada giro fica salvo no PostgreSQL e pode ser recuperado quando ele volta.',
     backTop: 'Voltar ao início ↑',
+    xrayTitle: 'Modo Raio-X',
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
@@ -74,6 +75,7 @@ const translations = {
     timelineInstruction: 'Scroll to move forward or back, or choose a date.', timelineManual: 'Choose a date or use the slider.', timelineRange: 'Choose a period of the journey', timelinePeriods: 'Periods of the journey', timelinePause: 'Pause glow', timelineResume: 'Resume glow',
     today: 'TODAY', nowTitle: 'Software engineering and a game I shipped', nowDescription: 'I’m studying Software Engineering at UNIASSELVI. At Alura, I completed learning paths in paid advertising, n8n automation and AI for marketing and business. I studied campaign planning and audience targeting, Google Ads, Meta Ads, and measurement with GA4 and Google Tag Manager. While building PokéSlot, a game I designed and developed with AI assistance, I had to account for dropped connections. Each spin is saved in PostgreSQL so players can recover their round without spending their tokens twice.',
     backTop: 'Back to top ↑',
+    xrayTitle: 'X-ray mode',
     appearanceLabel: 'Choose appearance', menuOpen: 'Open navigation', menuClose: 'Close navigation', copyLabel: 'Copy email address', emailLabel: 'Send Caetano an email', copied: 'Email copied.', copyFallback: 'Copy:', pageTitle: 'Caetano Coimbra — Software engineering', description: 'Caetano Coimbra’s portfolio. Explore full-stack projects, read the PokéSlot case study and trace my path through interface design, customer service and team leadership.',
   },
 };
@@ -259,6 +261,27 @@ async function copyContactEmail() {
 }
 copyButton.addEventListener('click', copyContactEmail);
 
+const xrayToggle = document.querySelector('#xray-toggle');
+let xrayAttempts = 0, xrayModule;
+async function openXray(source) {
+  const error = document.querySelector('#xray-error');
+  error.textContent = '';
+  try {
+    xrayModule ??= import(xrayAttempts++ ? './xray.js?retry=' + xrayAttempts : './xray.js');
+    (await xrayModule).openInspector(source);
+  } catch {
+    xrayModule = null;
+    error.textContent = language === 'en' ? 'X-ray could not load. Open it again to retry.' : 'O Raio-X não carregou. Abra novamente para tentar.';
+  }
+}
+if (xrayToggle) {
+  xrayToggle.hidden = false;
+  xrayToggle.addEventListener('click', () => {
+    if (xrayToggle.getAttribute('aria-expanded') === 'true') document.querySelector('#xray-panel button').click();
+    else openXray(xrayToggle);
+  });
+}
+
 function enableCommandPalette() {
   const dialog = document.querySelector('#command-palette');
   if (!dialog?.showModal) return;
@@ -286,7 +309,7 @@ function enableCommandPalette() {
     try {
       if (!pending) {
         const url = attempts++ ? './command-palette.js?retry=' + attempts : './command-palette.js';
-        pending = import(url).then(module => module.mountCommands(dialog, {setTheme, setLanguage, copyContactEmail}));
+        pending = import(url).then(module => module.mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, openXray: () => openXray(opener || trigger)}));
       }
       controller = await pending;
       if (dialog.open) {
