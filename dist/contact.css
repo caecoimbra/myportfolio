@@ -92,7 +92,7 @@
   margin: 0 0 .85rem;
 }
 .studio-contact h3:not(:first-child) { margin-top: 2rem; }
-.studio-contact__addresses small { color: var(--muted); font-size: .8rem; }
+.contact__website { overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .18em; }
 .studio-contact .contact__arrow { display: inline; width: auto; height: auto; border: 0; border-radius: 0; font: inherit; color: var(--text); }
 .studio-contact .contact__arrow:hover { color: var(--accent); background: transparent; }
 .studio-contact .contact__email { gap: .2rem; }

@@ -5,7 +5,7 @@
 
   const copy = {
     pt: {
-      title: 'Contato', direct: 'E-mail', site: 'Site', soon: 'Domínio próprio em breve',
+      title: 'Contato', direct: 'E-mail', site: 'Site',
       write: 'Escreva para mim', name: 'Seu nome', email: 'Seu e-mail', message: 'Mensagem',
       preferences: 'Como você prefere receber a resposta?', preferencesHint: 'Escolha um ou os dois canais.',
       byEmail: 'Por e-mail', byWhatsapp: 'Por WhatsApp', whatsapp: 'Número de WhatsApp',
@@ -23,7 +23,7 @@
       subject: 'Contato pelo portfólio'
     },
     en: {
-      title: 'Contact', direct: 'Email', site: 'Website', soon: 'Custom domain coming soon',
+      title: 'Contact', direct: 'Email', site: 'Website',
       write: 'Send me a message', name: 'Your name', email: 'Your email', message: 'Message',
       preferences: 'How would you like me to reply?', preferencesHint: 'Choose one or both channels.',
       byEmail: 'By email', byWhatsapp: 'By WhatsApp', whatsapp: 'WhatsApp number',
