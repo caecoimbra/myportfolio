@@ -53,7 +53,7 @@
   :root.project-cover-transition::view-transition { pointer-events: none; }
   ::view-transition-group(project-cover) {
     animation-duration: 360ms;
-    animation-timing-function: cubic-bezier(.2, .75, .2, 1);
+    animation-timing-function: var(--ease-control-switch);
   }
   .project-card--interactive { transition: border-color 240ms ease; }
   .project-card--interactive .project-card__visual img { transition: transform 420ms ease; }
