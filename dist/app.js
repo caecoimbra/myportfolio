@@ -284,17 +284,23 @@ async function openXray(source) {
     error.textContent = language === 'en' ? 'X-ray could not load. Open it again to retry.' : 'O Raio-X não carregou. Abra novamente para tentar.';
   }
 }
+if ('IntersectionObserver' in window) {
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const inView = entry.intersectionRatio >= .25;
+      if (inView) visible.add(entry.target);
+      else visible.delete(entry.target);
+      entry.target.toggleAttribute('data-glint', inView && !document.hidden);
+    }
+  }, {threshold: .25});
+  document.querySelectorAll('#xray-toggle, .studio-contact__submit').forEach(button => observer.observe(button));
+  document.addEventListener('visibilitychange', () => {
+    for (const button of visible) button.toggleAttribute('data-glint', !document.hidden);
+  });
+}
 if (xrayToggle) {
   xrayToggle.hidden = false;
-  if ('IntersectionObserver' in window) {
-    let visible = false;
-    const updateGlint = () => xrayToggle.toggleAttribute('data-glint', visible && !document.hidden);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .25;
-      updateGlint();
-    }, {threshold: .25}).observe(xrayToggle);
-    document.addEventListener('visibilitychange', updateGlint);
-  }
   xrayToggle.addEventListener('click', () => {
     if (xrayToggle.getAttribute('aria-expanded') === 'true') document.querySelector('#xray-panel button').click();
     else openXray(xrayToggle);

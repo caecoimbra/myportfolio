@@ -131,17 +131,23 @@
 @media (hover: hover) {
   .studio-contact__submit:hover:enabled { background: color-mix(in srgb, var(--accent) 86%, white); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .studio-contact__submit::before {
+@media (forced-colors: none) {
+  .studio-contact__submit:enabled {
+    box-shadow: inset 0 1px 0 #fff4, 0 0 1rem color-mix(in srgb, var(--accent) 19%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .studio-contact__submit:enabled[data-glint]::before {
     content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-    background: linear-gradient(108deg, transparent 28%, #fff4 48%, transparent 68%);
-    transform: translateX(-100%);
+    background: linear-gradient(110deg, transparent 25%, #fff2 40%, #fff8 49%, #fff3 55%, transparent 70%);
+    animation: contact-sheen 3.8s ease-in-out infinite;
   }
-  .studio-contact__submit:enabled:focus-visible::before { animation: contact-sheen 520ms ease-out; }
-  @media (hover: hover) {
-    .studio-contact__submit:enabled:hover::before { animation: contact-sheen 520ms ease-out; }
+  @keyframes contact-sheen {
+    from { transform: translateX(-85%); }
+    76%, to { transform: translateX(85%); }
   }
-  @keyframes contact-sheen { to { transform: translateX(100%); } }
+}
+@media (prefers-reduced-motion: no-preference) {
   .studio-contact__submit-icon { transition: transform 160ms var(--ease-control-enter); }
   .studio-contact__submit:enabled:active .studio-contact__submit-icon { transform: translateX(2px); }
   .studio-contact__submit:disabled .studio-contact__submit-icon::after { animation: contact-sending 850ms linear infinite; }
