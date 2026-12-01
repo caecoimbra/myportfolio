@@ -31,6 +31,7 @@
   --sans: 'Geist', 'Segoe UI', Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
   --section-scroll-offset: 110px;
+  --header-row-height: 92px;
   --footer-min-height: 100px;
   /* Open Props ease-out-3 and ease-in-out-2, kept local to the site. */
   --ease-control-enter: cubic-bezier(0, 0, .3, 1);
@@ -103,7 +104,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .skip-link:focus { transform: none; }
 
 .header { position: sticky; top: 0; z-index: 20; background: var(--header); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.header__inner { min-height: 92px; display: flex; align-items: center; gap: 28px; }
+.header__inner { min-height: var(--header-row-height); display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 15px; margin-right: auto; }
 .brand__mark { display: block; flex: none; width: 82px; height: 40px; background: var(--accent); -webkit-mask: url('/assets/cae-mark.png') center / contain no-repeat; mask: url('/assets/cae-mark.png') center / contain no-repeat; transition: background-color .2s; }
 .brand__name { font-size: 9px; font-weight: 500; line-height: 1.6; letter-spacing: .16em; }
@@ -297,7 +298,8 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .nav { gap: 21px; }
 }
 @media (max-width: 850px) {
-  .header__inner { min-height: 80px; gap: 20px; }
+  :root { --header-row-height: 80px; }
+  .header__inner { gap: 20px; }
   .brand__name { font-size: 8px; }
   .header__actions { margin-left: 0; gap: 8px; }
   .nav { gap: 18px; font-size: 11px; }
@@ -305,9 +307,9 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .section { padding-block: 75px; }
 }
 @media (max-width: 700px) {
-  html { --section-scroll-offset: 76px; }
+  :root { --section-scroll-offset: 76px; --header-row-height: 64px; }
   .shell { width: calc(100% - 40px); }
-  .header__inner { min-height: 64px; gap: .5rem; }
+  .header__inner { gap: .5rem; }
   .header .brand { min-height: 44px; }
   .header .brand__mark { width: clamp(58px, 17vw, 76px); }
   .header .icon-button, .header .language button { width: 44px; height: 44px; }

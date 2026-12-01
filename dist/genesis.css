@@ -1,7 +1,7 @@
 .genesis {
   --light: color-mix(in srgb, var(--accent) 16%, transparent);
   --hairline: color-mix(in srgb, var(--accent) 27%, transparent);
-  --header-height: 78px;
+  --header-height: calc(var(--header-row-height) + 1px);
   --coin-angle: 180deg;
   --portrait-opacity: 1;
   position: relative;
@@ -135,6 +135,8 @@
   grid-area: guide; display: flex; align-items: center; justify-content: center; gap: 10px;
   color: var(--muted); font: .67rem/1.4 var(--mono); letter-spacing: .06em;
 }
+.genesis:not([data-play='scroll']) .genesis__guide { display: none; }
+.genesis[data-play='scroll'] .coin { --coin-angle: 0deg; }
 .genesis__guide > span:first-child { position: relative; width: 13px; height: 20px; border: 1px solid var(--hairline); border-radius: 8px; }
 .genesis__guide > span:first-child::after { content: ''; position: absolute; left: 5px; top: 4px; width: 1px; height: 5px; background: var(--accent); }
 .genesis[data-play='scroll']::after { display: block; content: ''; height: var(--travel, 95svh); pointer-events: none; }
@@ -165,7 +167,6 @@
   .genesis__intro { font-size: .88rem; line-height: 1.45; }
 }
 @media (min-width: 850px) {
-  .genesis { --header-height: 93px; }
   .genesis__shell {
     width: min(1370px,calc(100% - 9vw)); min-height: min(760px,calc(100svh - var(--header-height)));
     grid-template-columns: minmax(0,1fr) minmax(0,1.28fr) minmax(0,1fr);
