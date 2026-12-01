@@ -1,10 +1,9 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
-    scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver como seus clientes chegariam até você e o que precisamos preparar.',
-    scopeChoose: 'Quais serviços você precisa combinar?', scopeSite: 'Landing page e SEO local', scopeChat: 'Automação de WhatsApp com IA', scopeAds: 'Gestão de tráfego pago',
-    scopeEstimate: 'Estimar retorno mensal (opcional)', scopeAssumptions: 'Use valores adicionais que você espera para um mês. No investimento, inclua mídia, ferramentas e serviços.',
-    scopeLeads: 'Novos contatos no mês', scopeConversion: 'Conversão em vendas (%)', scopeMargin: 'Margem por venda (R$)', scopeInvestment: 'Investimento mensal (R$)', scopeInclude: 'Incluir a projeção no pedido',
+    scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver o que seu público poderá fazer e quais materiais precisamos para começar.',
+    scopeChoose: 'De quais serviços você precisa?', scopeWeb: 'Sites e aplicações', scopeSite: 'Landing page e SEO local', scopeChat: 'Automação de WhatsApp com IA', scopeAds: 'Gestão de tráfego pago',
+    scopeGoal: 'O que você quer facilitar? (opcional)', scopeGoalHint: 'Por exemplo, permitir que alguém consulte seu catálogo ou agende uma visita.',
     scopeResult: 'Seu escopo', scopeEmpty: 'Selecione um serviço para ver o percurso e as entregas.', scopeFlow: 'Percurso do cliente', scopeDeliveries: 'Entregas e materiais', scopeTiming: 'Prazo de implantação', scopeReview: 'Revisar no formulário', scopeDirect: 'Ir direto ao contato',
     scopeLoadError: 'O simulador não carregou. Selecione um serviço para tentar novamente ou vá direto ao contato.',
     commandTitle: 'Comandos', commandSearch: 'Buscar um comando', commandClose: 'Fechar comandos', commandLoading: 'Carregando comandos…', commandFailed: 'Não foi possível carregar os comandos. Feche e abra novamente para tentar.',
@@ -40,10 +39,9 @@ const translations = {
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
-    scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see how customers could reach you and what we would need to prepare.',
-    scopeChoose: 'Which services do you need?', scopeSite: 'Landing page and local SEO', scopeChat: 'AI-assisted WhatsApp automation', scopeAds: 'Paid campaign management',
-    scopeEstimate: 'Estimate monthly return (optional)', scopeAssumptions: 'Use the additional contacts and costs you expect for one month. Include ad spend, tools and service fees in your investment.',
-    scopeLeads: 'New contacts per month', scopeConversion: 'Sales conversion (%)', scopeMargin: 'Margin per sale (BRL)', scopeInvestment: 'Monthly investment (BRL)', scopeInclude: 'Include the projection in my enquiry',
+    scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see what people could do and what materials we would need to get started.',
+    scopeChoose: 'Which services do you need?', scopeWeb: 'Websites and applications', scopeSite: 'Landing page and local SEO', scopeChat: 'AI-assisted WhatsApp automation', scopeAds: 'Paid campaign management',
+    scopeGoal: 'What would you like to make easier? (optional)', scopeGoalHint: 'For example, letting someone browse your catalogue or book a visit.',
     scopeResult: 'Your project scope', scopeEmpty: 'Choose a service to see the customer journey and deliverables.', scopeFlow: 'Customer journey', scopeDeliveries: 'Deliverables and materials', scopeTiming: 'Setup timeline', scopeReview: 'Review in contact form', scopeDirect: 'Go straight to contact',
     scopeLoadError: 'The planner could not load. Select a service to try again or go straight to contact.',
     commandTitle: 'Commands', commandSearch: 'Search commands', commandClose: 'Close commands', commandLoading: 'Loading commands…', commandFailed: 'Could not load commands. Close and reopen to try again.',

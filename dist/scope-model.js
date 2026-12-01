@@ -1,6 +1,11 @@
 const copy = {
   pt: {
     services: {
+      web: {
+        name: 'Sites e aplicações',
+        delivery: 'Site ou aplicação para a tarefa principal do público, como consultar um catálogo, agendar um serviço ou acompanhar pedidos.',
+        needs: 'Quem vai usar, qual tarefa precisa realizar e como ela é feita hoje.',
+      },
       site: {
         name: 'Landing page + SEO local',
         delivery: 'Página com seus serviços, região atendida e um caminho direto para pedir orçamento ou agendar.',
@@ -21,11 +26,15 @@ const copy = {
     paid: 'Anúncio',
     paidAndLocal: 'Busca local ou anúncio',
     direct: 'Link de WhatsApp do negócio',
+    access: 'Acesso ao site ou à aplicação',
+    task: 'Consulta ou solicitação na interface',
+    outcome: 'Resultado da consulta ou confirmação do pedido',
     page: 'Página do serviço',
     contact: 'Canal de contato atual',
     triage: 'Triagem no WhatsApp',
     next: 'Orçamento ou agendamento com a equipe',
     timing: {
+      web: 'Primeiro definimos o fluxo principal. Você revisa um protótipo antes do desenvolvimento e testa a entrega antes da publicação.',
       site: 'Com o conteúdo em mãos, preparo a página para sua revisão. A publicação vem após a aprovação.',
       chat: 'Depois de alinhar as respostas com a equipe, testamos a triagem e a passagem para o atendimento humano.',
       ads: 'Depois de definir a verba e o destino dos cliques, preparo a campanha. A veiculação depende da aprovação dos anúncios.',
@@ -36,6 +45,11 @@ const copy = {
   },
   en: {
     services: {
+      web: {
+        name: 'Websites and applications',
+        delivery: 'A website or app built around a task such as browsing a catalogue, booking a service or tracking orders.',
+        needs: 'Who will use it, what they need to do and how they do it today.',
+      },
       site: {
         name: 'Landing page + local SEO',
         delivery: 'A page with your services, locations and a direct way to request a quote or book an appointment.',
@@ -56,11 +70,15 @@ const copy = {
     paid: 'Ad',
     paidAndLocal: 'Local search or ad',
     direct: 'Business WhatsApp link',
+    access: 'Visit to the website or app',
+    task: 'Look up information or submit a request',
+    outcome: 'Search result or request confirmation',
     page: 'Service page',
     contact: 'Existing contact channel',
     triage: 'WhatsApp intake',
     next: 'Quote or booking with the team',
     timing: {
+      web: 'We map the main task first. You review a prototype before development and test the working site or app before launch.',
       site: 'Once I have your content, I prepare a page for review. It goes live after you approve it.',
       chat: 'Once the team agrees on the answers, we test intake and the handoff to a person.',
       ads: 'Once we agree on the budget and destination, I set up the campaign. Ads go live after approval.',
@@ -81,26 +99,22 @@ export function buildScope(ids, lang = 'pt') {
   const site = selected.has('site');
   const ads = selected.has('ads');
   const chat = selected.has('chat');
-  let entry = words.direct;
+  const web = selected.has('web');
+  let entry = web ? words.access : words.direct;
   if (site) entry = ads ? words.paidAndLocal : words.discovery;
   else if (ads) entry = words.paid;
   const flow = [entry];
   if (site) flow.push(words.page);
-  flow.push(chat ? words.triage : words.contact, words.next);
+  if (web) flow.push(words.task);
+  if (chat) flow.push(words.triage);
+  else if (!web) flow.push(words.contact);
+  flow.push(web && !chat ? words.outcome : words.next);
 
   let timing = words.timing[keys[0]];
   if (services.length > 1) {
-    timing = words.timing.parallel + ' ' + (ads ? words.timing.adsLaunch : words.timing.chatLaunch);
+    timing = words.timing.parallel;
+    if (ads) timing += ' ' + words.timing.adsLaunch;
+    else if (chat && (site || web)) timing += ' ' + words.timing.chatLaunch;
   }
   return {services, flow, timing};
-}
-
-export function monthlyReturn({leads, conversion, margin, investment} = {}) {
-  if (!Number.isSafeInteger(leads) || leads < 0) return null;
-  if (!Number.isFinite(conversion) || conversion < 0 || conversion > 100) return null;
-  if (!Number.isFinite(margin) || margin < 0 || !Number.isFinite(investment) || investment <= 0) return null;
-  const contribution = leads * (conversion / 100) * margin;
-  const net = contribution - investment;
-  const roi = (net / investment) * 100;
-  return Number.isFinite(roi) ? {contribution, net, roi} : null;
 }

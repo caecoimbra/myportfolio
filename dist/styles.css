@@ -135,22 +135,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .scope > h2 { font-size: clamp(2.15rem, 4.6vw, 4.1rem); }
 .scope-intro { margin: .8rem 0 clamp(1.35rem, 3vw, 2.4rem); max-width: 55ch; color: var(--muted); }
 .scope-grid { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: start; gap: clamp(1rem, 4vw, 3.5rem); }
-.scope-choices legend, .scope summary { color: var(--text); font-weight: 550; }
+.scope-choices legend, .scope-goal label { color: var(--text); font-weight: 550; }
 .scope-choices legend { margin-bottom: .75rem; }
-.scope-choices fieldset label, .scope-include { display: flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
-.scope-choices fieldset label { margin-bottom: .45rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: .35rem; }
+.scope-choices fieldset label { display: flex; align-items: center; gap: .75rem; min-height: 48px; margin-bottom: .45rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: .35rem; cursor: pointer; }
 .scope-choices fieldset label:has(:checked) { border-color: var(--accent); background: var(--surface); }
 .scope input[type=checkbox] { width: 1.05rem; height: 1.05rem; accent-color: var(--accent); flex: none; }
-.scope details { margin-top: 1rem; border-block: 1px solid var(--line); }
-.scope summary { padding: .9rem .15rem; cursor: pointer; }
-.scope summary::marker { color: var(--accent); }
-.scope details > p, .scope-sheet > p, #scope-timing, #scope-deliveries dd { color: var(--muted); font-size: .94rem; }
-.scope-numbers { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; margin: .85rem 0; }
-.scope-numbers label { display: grid; align-content: end; gap: .25rem; color: var(--muted); font-size: .84rem; }
-.scope-numbers input { min-width: 0; width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: .3rem; padding: .4rem .6rem; font-size: 1rem; color: var(--text); background: var(--surface); }
-#scope-roi :is(strong, span) { display: block; overflow-wrap: anywhere; }
-#scope-roi strong { color: var(--accent); font: 550 1.45rem var(--sans); }
-.scope-include { font-size: .85rem; }
+.scope-goal { display: grid; gap: .45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.scope-goal p, .scope-sheet > p, #scope-timing, #scope-deliveries dd { color: var(--muted); font-size: .94rem; }
+.scope-goal textarea { width: 100%; min-width: 0; resize: vertical; padding: .65rem .85rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--text); font: inherit; font-size: 1rem; }
 .scope-sheet { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: .4rem; padding: clamp(1rem, 3vw, 2rem); }
 .scope-sheet h3 { margin-bottom: .65rem; font-size: clamp(1.55rem, 2.45vw, 2.15rem); }
 .scope-sheet h4 { margin: 1.3rem 0 .55rem; color: var(--secondary); font: 500 .78rem var(--mono); }
