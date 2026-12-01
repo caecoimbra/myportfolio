@@ -386,27 +386,34 @@ function enableInterfaceSound() {
   const button = document.querySelector('#sound-toggle');
   const Context = window.AudioContext || window.webkitAudioContext;
   if (!button || !Context) return;
+  const hint = button.querySelector('#sound-hint');
   let enabled = readPreference('cc-sound', 'on') !== 'off';
   let context, synth, loading, queued, attempts = 0, revision = 0;
 
   function updateControl() {
     const en = language === 'en';
-    button.setAttribute('aria-pressed', String(enabled));
+    const state = !enabled ? 'off' : context?.state === 'running' ? 'on' : 'waiting';
+    button.dataset.soundState = state;
+    button.setAttribute('aria-pressed', state === 'waiting' ? 'mixed' : String(enabled));
     button.setAttribute('aria-label', en ? 'Interface sounds' : 'Sons da interface');
-    button.title = en ? (enabled ? 'Mute sounds' : 'Enable sounds') : (enabled ? 'Desativar sons' : 'Ativar sons');
+    const prompt = state === 'waiting' ? (en ? 'Tap to allow sound' : 'Toque para liberar o som')
+      : state === 'on' ? (en ? 'Mute sounds' : 'Desativar sons') : (en ? 'Enable sounds' : 'Ativar sons');
+    button.title = prompt;
+    hint.textContent = prompt;
+    if (state !== 'waiting') delete button.dataset.prompt;
   }
 
   function unlock(force = false) {
     if (!enabled || document.hidden) return;
     try {
-      // Create/resume synchronously inside a gesture, including on Safari.
       if (!context) {
         context = new Context();
         context.addEventListener('statechange', () => {
+          updateControl();
           if (context.state !== 'running' || !queued) return;
           const {cue, start} = queued;
           queued = null;
-          play(cue, start);
+          if (performance.now() - start < 350) play(cue, start);
         });
       }
       if (force || context.state !== 'running') context.resume().catch(() => {});
@@ -427,31 +434,33 @@ function enableInterfaceSound() {
     if (!context) return;
     if (context.state !== 'running') {
       queued = {cue, start};
+      button.dataset.prompt = '';
       return;
     }
     const request = revision;
     try {
       loading ??= import(attempts++ ? './sound.js?retry=' + attempts : './sound.js');
       const module = await loading;
-      if (request !== revision || performance.now() - start > 350 || document.hidden || context.state !== 'running') return;
+      if (request !== revision || performance.now() - start > 750 || document.hidden || context.state !== 'running') return;
       synth ??= module.createSounds(context);
       synth.play(cue);
     } catch { loading = undefined; }
   }
 
   function onGesture(event) {
-    if (!event.isTrusted || button.contains(event.target) || event.repeat) return;
+    if (!event.isTrusted || button.contains(event.target) || event.repeat || context?.state === 'running') return;
     unlock();
   }
-  for (const type of ['click', 'touchend', 'keydown']) {
+  for (const type of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) {
     document.addEventListener(type, onGesture, {capture: true, passive: true});
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) silence();
-    else if (context) unlock();
+    else unlock(true);
   });
   button.addEventListener('click', () => {
-    enabled = !enabled;
+    // If autoplay was blocked, the first click releases audio in this gesture.
+    enabled = button.dataset.soundState !== 'on';
     savePreference('cc-sound', enabled ? 'on' : 'off');
     updateControl();
     if (enabled) { unlock(true); play('pop'); }
@@ -459,6 +468,7 @@ function enableInterfaceSound() {
   });
   document.addEventListener('portfolio:languagechange', updateControl);
   globalThis.playPortfolioCue = play;
+  unlock();
   updateControl();
   button.hidden = false;
 }
