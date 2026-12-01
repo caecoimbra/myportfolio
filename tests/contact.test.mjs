@@ -10,17 +10,18 @@ const env = {
 const recipient = 'devcaecoimbra@gmail.com';
 const siteverify = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const mail = 'https://api.resend.com/emails';
+const discordEnv = { ...env, DISCORD_WEBHOOK_URL: 'https://discord.com/api/webhooks/123456/test-token' };
 const verified = { success: true, action: 'contact', hostname: 'portfolio.example' };
 const fields = {
   name: ' Ana ', email: 'ana@example.org', contactPreferences: ['email'], message: 'Olá, Caê.', turnstileToken: 'visitor-token'
 };
 
-function post(fields, transport, headers = {}, config = env) {
+function post(fields, transport, headers = {}, config = env, waitUntil) {
   const request = new Request(origin + '/api/contact', {
     method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(fields)
   });
-  return onRequestPost({ request, env: config }, transport);
+  return onRequestPost({ request, env: config, waitUntil }, transport);
 }
 
 function afterVerification(sendMail) {
@@ -40,6 +41,7 @@ test('publish only the public site key when all four settings are configured', a
   }
   assert.deepEqual(calls, []);
   assert.deepEqual(await onRequestGet({ env }).json(), { available: true, siteKey: env.TURNSTILE_SITE_KEY });
+  assert.deepEqual(await onRequestGet({ env: discordEnv }).json(), { available: true, siteKey: env.TURNSTILE_SITE_KEY });
 });
 
 test('verify first and send only to the configured recipient, keeping credentials separate', async () => {
@@ -71,6 +73,58 @@ test('reject missing or oversized Turnstile tokens without contacting either pro
   assert.deepEqual(calls, []);
 });
 
+test('schedule a private, mention-free Discord alert after email acceptance', async () => {
+  const contact = { ...fields, contactPreferences: ['email', 'whatsapp'], whatsapp: '+1 202 555 0148' };
+  const calls = [];
+  const background = [];
+  let finishAlert;
+  const pendingAlert = new Promise(resolve => { finishAlert = resolve; });
+  const result = await post(contact, (url, options) => {
+    calls.push({ url, options });
+    if (url === siteverify) return Response.json(verified);
+    if (url === mail) return Response.json({ id: 'message-id' });
+    return pendingAlert;
+  }, {}, discordEnv, task => background.push(task));
+  assert.equal(result.status, 200);
+  assert.deepEqual(await result.json(), { accepted: true });
+  assert.equal(background.length, 1);
+  finishAlert(new Response(null, { status: 204 }));
+  await background[0];
+  assert.deepEqual(calls.slice(0, 2).map(call => call.url), [siteverify, mail]);
+  assert.equal(calls.length, 3);
+  const { url, options } = calls[2];
+  const endpoint = new URL(url);
+  assert.equal(endpoint.origin + endpoint.pathname, discordEnv.DISCORD_WEBHOOK_URL);
+  assert.equal(options.method, 'POST');
+  assert.equal(options.redirect, 'manual');
+  assert.equal(new Headers(options.headers).has('authorization'), false);
+  const alert = JSON.parse(options.body);
+  assert.deepEqual(alert.allowed_mentions, { parse: [] });
+  assert.match(alert.content, /contato/i);
+  for (const privateValue of [contact.name.trim(), contact.email, contact.whatsapp, contact.message,
+    contact.turnstileToken, env.TURNSTILE_SECRET_KEY, env.RESEND_API_KEY]) {
+    assert.ok(!options.body.includes(privateValue));
+  }
+});
+
+test('Discord outages preserve an accepted email', async () => {
+  for (const alert of [
+    () => new Response(null, { status: 429 }),
+    () => { throw Error('simulated webhook outage'); }
+  ]) {
+    const background = [];
+    const result = await post(fields, url => {
+      if (url === siteverify) return Response.json(verified);
+      if (url === mail) return Response.json({ id: 'message-id' });
+      return alert();
+    }, {}, discordEnv, task => background.push(task));
+    assert.equal(result.status, 200);
+    assert.deepEqual(await result.json(), { accepted: true });
+    assert.equal(background.length, 1);
+    await background[0];
+  }
+});
+
 test('a token must be successful, match the request hostname, and be issued for contact', async () => {
   for (const verdict of [
     { success: false, 'error-codes': ['invalid-input-response'] },
@@ -84,7 +138,7 @@ test('a token must be successful, match the request hostname, and be issued for 
     const result = await post({ ...fields, hostname: verdict.hostname, action: verdict.action }, url => {
       calls.push(url);
       return Response.json(verdict);
-    });
+    }, {}, discordEnv);
     assert.equal(result.status, 403);
     assert.deepEqual(await result.json(), { accepted: false, code: 'verification_failed' });
     assert.deepEqual(calls, [siteverify]);
@@ -197,8 +251,15 @@ test('preserve throttling and signal provider failure without confirming an emai
     [() => new Response('not JSON'), 502],
     [() => { throw Error('simulated mail outage'); }, 502],
   ]) {
-    const result = await post(fields, afterVerification(provider));
+    const calls = [];
+    const background = [];
+    const result = await post(fields, url => {
+      calls.push(url);
+      return url === siteverify ? Response.json(verified) : provider();
+    }, {}, discordEnv, task => background.push(task));
     assert.equal(result.status, status);
     assert.deepEqual(await result.json(), { accepted: false });
+    assert.deepEqual(calls, [siteverify, mail]);
+    assert.deepEqual(background, []);
   }
 });

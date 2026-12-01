@@ -58,7 +58,30 @@ async function verifyChallenge(token, hostname, env, send) {
   return null;
 }
 
-export async function onRequestPost({ request, env }, send = fetch) {
+async function notifyDiscord(webhook, send) {
+  try {
+    const url = new URL(webhook);
+    if (url.origin !== 'https://discord.com' || url.username || url.password
+      || !/^\/api\/webhooks\/\d+\/[\w-]+$/.test(url.pathname)) {
+      console.warn('Invalid Discord contact webhook URL');
+      return;
+    }
+    url.searchParams.set('wait', 'true');
+    const result = await send(url.href, {
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(5000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        content: 'Novo contato pelo portfólio. Confira o e-mail com o assunto “Contato pelo portfólio”.',
+        allowed_mentions: { parse: [] }
+      })
+    });
+    if (!result.ok) console.warn('Discord contact notification rejected', result.status);
+  } catch {
+    console.warn('Discord contact notification unavailable');
+  }
+}
+
+export async function onRequestPost({ request, env, waitUntil }, send = fetch) {
   if (!configured(env)) return response({ accepted: false }, 503);
   const url = new URL(request.url);
   if (request.headers.get('origin') !== url.origin) return response({}, 403);
@@ -107,6 +130,11 @@ export async function onRequestPost({ request, env }, send = fetch) {
     if (!outbound.ok) return response({ accepted: false }, 502);
     const delivery = await outbound.json();
     const accepted = typeof delivery?.id === 'string' && delivery.id.trim().length > 0;
+    if (accepted && env.DISCORD_WEBHOOK_URL) {
+      const notification = notifyDiscord(env.DISCORD_WEBHOOK_URL, send);
+      if (waitUntil) waitUntil(notification);
+      else await notification;
+    }
     return response({ accepted }, accepted ? 200 : 502);
   } catch { return response({ accepted: false }, 502); }
 }

@@ -7,7 +7,7 @@ export default {
     if (path !== '/api/github-pulse' && path !== '/api/contact') return env.ASSETS.fetch(request);
 
     const contact = path === '/api/contact';
-    if (contact && request.method === 'POST') return sendContact({ request, env });
+    if (contact && request.method === 'POST') return sendContact({ request, env, waitUntil: task => ctx.waitUntil(task) });
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: contact ? 'GET, HEAD, POST' : 'GET, HEAD' } });
     }
