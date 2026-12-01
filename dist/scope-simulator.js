@@ -23,6 +23,49 @@ function element(tag, text) {
   return node;
 }
 
+function observeScopeArrival(section) {
+  if (!('IntersectionObserver' in window)) return;
+  const header = document.querySelector('.header');
+  let announced = false;
+  let observer;
+
+  function measure() {
+    observer?.disconnect();
+    // Anchor navigation leaves a little breathing room below the sticky header.
+    const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = Math.max(header?.offsetHeight || 0, anchorInset);
+    const viewport = document.documentElement.clientHeight - top;
+    const height = section.getBoundingClientRect().height;
+    if (viewport <= 1 || height <= 1) return;
+    // A tall section fills the reading area; a shorter section fits in it entirely.
+    // Allow one CSS pixel for rounding at the anchor or a fractional section edge.
+    const threshold = (Math.min(viewport, height) - 1) / height;
+    observer = new IntersectionObserver((entries, source) => {
+      if (source !== observer) return;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) announced = false;
+        if (announced || entry.intersectionRatio < threshold || document.hidden) continue;
+        announced = true;
+        globalThis.playPortfolioCue?.('message');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          section.animate?.(
+            [0, -3, 3, -2, 1, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })),
+            { duration: 230, easing: 'ease-in-out' },
+          );
+        }
+      }
+    }, { rootMargin: `-${top}px 0px 0px`, threshold: [0, threshold] });
+    observer.observe(section);
+  }
+
+  window.addEventListener('resize', measure);
+  if ('ResizeObserver' in window) {
+    const resize = new ResizeObserver(measure);
+    resize.observe(section);
+    if (header) resize.observe(header);
+  } else measure();
+}
+
 export function mountScope(section) {
   const find = selector => section.querySelector(selector);
   const choices = [...section.querySelectorAll('[name=scope-service]')];
@@ -75,23 +118,5 @@ export function mountScope(section) {
   find('#scope-review').addEventListener('click', review);
   document.addEventListener('portfolio:languagechange', () => renderScope());
   renderScope();
-
-  if ('IntersectionObserver' in window) {
-    let announced = false;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) announced = false;
-        if (announced || entry.intersectionRatio < .12 || document.hidden) continue;
-        announced = true;
-        globalThis.playPortfolioCue?.('message');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          section.animate?.(
-            [0, -3, 3, -2, 1, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })),
-            { duration: 230, easing: 'ease-in-out' },
-          );
-        }
-      }
-    }, { threshold: [0, .12] });
-    observer.observe(section);
-  }
+  observeScopeArrival(section);
 }
