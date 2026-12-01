@@ -37,6 +37,14 @@
   .journey[data-scroll-scene] + .studio-contact:focus-within .studio-contact__surface {
     translate: 0 0;
   }
+  @supports (transition-timing-function: linear(0, 1)) {
+    /* Reach the upper edge first, then recoil twice within about 1% of the trip. */
+    .journey[data-scroll-scene] + .studio-contact[data-contact-revealed] .studio-contact__surface {
+      transition-duration: 940ms;
+      transition-timing-function: linear(0, .26 6%, .55 14%, .76 23%, .90 33%, .974 44%,
+        1 55%, .995 59%, .991 65%, .992 69%, 1 77%, .997 83%, .9975 87%, 1 95%, 1);
+    }
+  }
   .journey[data-scroll-scene] + .studio-contact:focus-within .studio-contact__surface {
     transition: none;
   }
