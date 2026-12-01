@@ -50,8 +50,20 @@
   let serviceCheck;
   let busy = false;
   let statusKey = '';
+  let lastInvalidCue = -Infinity;
 
   const words = () => document.documentElement.lang.startsWith('en') ? copy.en : copy.pt;
+  function signalInvalidSubmission() {
+    const now = performance.now();
+    if (now - lastInvalidCue < 500) return;
+    lastInvalidCue = now;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      form.animate?.([0, -3, 2, -1, 0].map(x => ({ transform: `translateX(${x}px)` })), {
+        duration: 220, easing: 'ease-in-out',
+      });
+    }
+    globalThis.playPortfolioCue?.('invalid', {maxDelay: 180, queueWhileBlocked: false});
+  }
   function setError(control, error, message) {
     error.textContent = message;
     error.hidden = !message;
@@ -143,6 +155,7 @@
     if (!hasPreferences || invalid.length) {
       const first = !hasPreferences && invalid[0]?.name !== 'name' ? choices[0] : invalid[0];
       first.focus();
+      signalInvalidSubmission();
       return;
     }
     const revisionAtSubmit = draftRevision;
