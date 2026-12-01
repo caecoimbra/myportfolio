@@ -74,7 +74,40 @@
 .genesis__intro strong { font-weight: 600; color: var(--accent); }
 .genesis__actions { grid-area: actions; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 21px; }
 .genesis__actions .button { min-height: 44px; }
-.genesis__actions .text-link { align-items: center; min-height: 44px; padding: 0; }
+.genesis__actions a[download] {
+  position: relative;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--surface);
+}
+.genesis__actions a[download]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.genesis__actions a[download]:is(:active, [data-pressed]) { border-color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .genesis__actions a[download]::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    background: radial-gradient(42px circle at var(--glint-x, 50%) var(--glint-y, 0%),
+      var(--text), var(--accent) 35%, transparent) border-box;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 160ms ease-out;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .genesis__actions a[download]:hover::before { opacity: 1; }
+  }
+  .genesis__actions a[download]:is(:active, [data-pressed])::before { opacity: 1; transition-duration: 0s; }
+}
 .genesis__guide {
   grid-area: guide; display: flex; align-items: center; justify-content: center; gap: 10px;
   color: var(--muted); font: .67rem/1.4 var(--mono); letter-spacing: .06em;

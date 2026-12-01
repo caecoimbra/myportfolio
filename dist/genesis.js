@@ -10,6 +10,25 @@ const chapter = hero.querySelector('.studio-chapter__shell');
 
 const introActions = hero.querySelector('.genesis__actions');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const resumeLink = hero.querySelector('.genesis__actions a[download]');
+function positionResumeGlint(event) {
+  if (reduced.matches) return;
+  const bounds = resumeLink.getBoundingClientRect();
+  resumeLink.style.setProperty('--glint-x', (event.clientX - bounds.left) + 'px');
+  resumeLink.style.setProperty('--glint-y', (event.clientY - bounds.top) + 'px');
+}
+resumeLink?.addEventListener('pointerenter', positionResumeGlint);
+resumeLink?.addEventListener('pointermove', positionResumeGlint);
+resumeLink?.addEventListener('pointerdown', event => {
+  positionResumeGlint(event);
+  if (event.pointerType === 'touch') resumeLink.dataset.pressed = '';
+});
+function releaseResumeGlint() {
+  delete resumeLink.dataset.pressed;
+}
+resumeLink?.addEventListener('pointerup', releaseResumeGlint);
+resumeLink?.addEventListener('pointercancel', releaseResumeGlint);
+resumeLink?.addEventListener('lostpointercapture', releaseResumeGlint);
 const shortScreen = matchMedia('(max-height: 32rem)');
 const useStaticLayout = () => reduced.matches || shortScreen.matches;
 let startY = 0, travel = 1, frame = 0, progress = 0, showPhoto = true;
