@@ -21,6 +21,7 @@ test('the anonymous calendar covers every UTC day in the previous 12 months', as
   const html = [...cells, ...labels].join('\n');
   const result = await fetchCalendar(updated, (url, options) => {
     assert.equal(url, 'https://github.com/users/caecoimbra/contributions');
+    assert.equal(options.redirect, 'manual'); // workerd supports only manual or follow.
     assert.deepEqual(Object.keys(options.headers).sort(), ['Accept', 'Accept-Language', 'User-Agent']);
     return new Response(html);
   });
