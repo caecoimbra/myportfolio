@@ -43,6 +43,18 @@
 .project-card__notes > p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Only the chosen artwork travels. Other controls stay live at their new positions. */
+  :root.project-cover-transition { view-transition-name: none; }
+  .project-cover-transition .projects[data-view='cards'] [data-selected='true'] .project-card__visual,
+  .project-cover-transition .projects[data-view='wheel'] .project-wheel__segment[aria-pressed='true'] {
+    view-transition-name: project-cover;
+  }
+  .project-cover-transition .project-wheel__segment { border-radius: 50%; }
+  :root.project-cover-transition::view-transition { pointer-events: none; }
+  ::view-transition-group(project-cover) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(.2, .75, .2, 1);
+  }
   .project-card--interactive { transition: border-color 240ms ease; }
   .project-card--interactive .project-card__visual img { transition: transform 420ms ease; }
   .project-card--interactive:has(.project-card__details[open]) .project-card__visual img {

@@ -24,7 +24,7 @@ class Element {
   click() { this.listeners.click(); }
 }
 
-function page() {
+function page(browser = {}) {
   const cards = [new Element({ project: 'poke' }), new Element({ project: 'optica' }), new Element({ project: 'portfolio' })];
   const choices = [new Element({ projectChoice: 'poke' }, 'PokéSlot'), new Element({ projectChoice: 'optica' }, 'Óptica Cidade'), new Element({ projectChoice: 'portfolio' }, 'Portfólio')];
   const views = [new Element({ projectView: 'cards' }), new Element({ projectView: 'wheel' })];
@@ -38,7 +38,9 @@ function page() {
   wheel.querySelectorAll = () => choices;
   viewSwitch.querySelectorAll = () => views;
   const nodes = { '#projetos': section, '#projects-view-switch': viewSwitch, '#project-wheel': wheel, '#project-selection-status': status };
-  vm.runInNewContext(source, { document: { querySelector: selector => nodes[selector] } });
+  vm.runInNewContext(source, {
+    document: { documentElement: new Element(), querySelector: selector => nodes[selector], ...browser },
+  });
   return { cards, choices, views, section, wheel, viewSwitch, status, face };
 }
 
@@ -71,4 +73,37 @@ test('project cards remain available without JavaScript', () => {
   assert.match(html, /<article class="project-card" data-project="poke">/);
   assert.match(html, /<article class="project-card" data-project="optica">/);
   assert.match(html, /<article class="project-card" data-project="portfolio">/);
+});
+
+test('using a card control in the grid selects its matching wheel segment', () => {
+  const p = page();
+  p.cards[2].listeners.input();
+  assert.equal(p.cards[2].dataset.selected, 'true');
+  assert.equal(p.choices[2].attributes['aria-pressed'], 'true');
+  assert.equal(p.status.textContent, 'Portfólio');
+  p.views[1].click();
+  assert.deepEqual(p.cards.map(card => card.hidden), [true, true, false]);
+});
+
+test('a pending cover transition respects a second view choice before capture finishes', async () => {
+  let update;
+  let finish;
+  let skipped = false;
+  const p = page({
+    startViewTransition(callback) {
+      update = callback;
+      return {
+        finished: new Promise(resolve => { finish = resolve; }),
+        skipTransition() { skipped = true; },
+      };
+    },
+  });
+  p.views[1].click();
+  p.views[0].click();
+  assert.ok(skipped);
+  update();
+  finish();
+  await Promise.resolve();
+  assert.equal(p.section.dataset.view, 'cards');
+  assert.ok(p.wheel.hidden);
 });
