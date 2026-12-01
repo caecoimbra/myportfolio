@@ -39,10 +39,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .genesis[data-play='scroll'][data-bio-visible='true'] .studio-bio h2 {
     width: fit-content;
-    animation: bio-title-reveal 600ms cubic-bezier(.22,.61,.36,1) backwards;
+    animation: bio-title-reveal 950ms cubic-bezier(.22,.61,.36,1) backwards;
   }
   .genesis[data-play='scroll'][data-bio-visible='true'] .studio-bio .genesis__intro {
-    animation: bio-lines-reveal 830ms ease-out 85ms backwards;
+    animation: bio-lines-reveal 1400ms ease-in-out 180ms backwards;
   }
   @keyframes bio-title-reveal {
     from { clip-path: polygon(0 0, 0 0, -12% 100%, 0 100%); color: var(--text); }
