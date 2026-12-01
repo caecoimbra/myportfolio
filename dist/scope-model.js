@@ -12,9 +12,9 @@ const copy = {
         needs: 'Lista de serviços, fotos autorizadas, cidade ou bairros atendidos e canal de contato.',
       },
       chat: {
-        name: 'Automação de WhatsApp com IA',
-        delivery: 'Triagem no WhatsApp com respostas baseadas nas dúvidas frequentes e encaminhamento para uma pessoa.',
-        needs: 'Número comercial, perguntas frequentes, respostas aprovadas e responsável por assumir a conversa.',
+        name: 'Automação de redes sociais com IA',
+        delivery: 'Respostas a mensagens no Instagram, Facebook e WhatsApp, a comentários nas redes e a avaliações no Perfil da Empresa no Google.',
+        needs: 'Canais que você usa, dúvidas frequentes, exemplos de respostas no tom da sua marca e casos que sua equipe deve assumir.',
       },
       ads: {
         name: 'Gestão de tráfego pago',
@@ -25,22 +25,23 @@ const copy = {
     discovery: 'Busca local',
     paid: 'Anúncio',
     paidAndLocal: 'Busca local ou anúncio',
-    direct: 'Link de WhatsApp do negócio',
+    direct: 'Perfil da empresa ou canal de mensagens',
     access: 'Acesso ao site ou à aplicação',
     task: 'Consulta ou solicitação na interface',
     outcome: 'Resultado da consulta ou confirmação do pedido',
     page: 'Página do serviço',
     contact: 'Canal de contato atual',
-    triage: 'Triagem no WhatsApp',
+    interaction: 'Mensagem, comentário ou avaliação',
+    reply: 'Resposta pelo canal ou atendimento pela equipe',
     next: 'Orçamento ou agendamento com a equipe',
     timing: {
       web: 'Primeiro definimos o fluxo principal. Você revisa um protótipo antes do desenvolvimento e testa a entrega antes da publicação.',
       site: 'Com o conteúdo em mãos, preparo a página para sua revisão. A publicação vem após a aprovação.',
-      chat: 'Depois de alinhar as respostas com a equipe, testamos a triagem e a passagem para o atendimento humano.',
+      chat: 'Escolhemos os canais e testamos como a automação responde a dúvidas e avaliações e quando chama alguém da equipe.',
       ads: 'Depois de definir a verba e o destino dos cliques, preparo a campanha. A veiculação depende da aprovação dos anúncios.',
       parallel: 'Com os materiais e acessos, as frentes selecionadas podem avançar em paralelo. Confirmo o prazo após revisar esses itens.',
       adsLaunch: 'A campanha começa quando o destino dos anúncios estiver pronto.',
-      chatLaunch: 'Antes de publicar o link, testamos a passagem da página para o WhatsApp.',
+      chatLaunch: 'Antes da publicação, testamos os links da página e as respostas nos canais escolhidos.',
     },
   },
   en: {
@@ -56,9 +57,9 @@ const copy = {
         needs: 'Service list, photos cleared for publication, service area and contact channel.',
       },
       chat: {
-        name: 'AI-assisted WhatsApp automation',
-        delivery: 'WhatsApp intake that answers common questions and hands the conversation over to a person.',
-        needs: 'Business number, common questions, approved answers and a team member who can take over.',
+        name: 'AI-assisted social media automation',
+        delivery: 'Replies to messages on Instagram, Facebook and WhatsApp, social media comments, and reviews on your Google Business Profile.',
+        needs: 'The channels you use, common questions, examples of replies in your brand’s voice, and situations your team should handle.',
       },
       ads: {
         name: 'Paid campaign management',
@@ -69,22 +70,23 @@ const copy = {
     discovery: 'Local search',
     paid: 'Ad',
     paidAndLocal: 'Local search or ad',
-    direct: 'Business WhatsApp link',
+    direct: 'Business profile or messaging channel',
     access: 'Visit to the website or app',
     task: 'Look up information or submit a request',
     outcome: 'Search result or request confirmation',
     page: 'Service page',
     contact: 'Existing contact channel',
-    triage: 'WhatsApp intake',
+    interaction: 'Message, comment or review',
+    reply: 'Reply on the channel or follow-up from the team',
     next: 'Quote or booking with the team',
     timing: {
       web: 'We map the main task first. You review a prototype before development and test the working site or app before launch.',
       site: 'Once I have your content, I prepare a page for review. It goes live after you approve it.',
-      chat: 'Once the team agrees on the answers, we test intake and the handoff to a person.',
+      chat: 'We choose the channels and test how the automation handles questions and reviews, including when to bring in your team.',
       ads: 'Once we agree on the budget and destination, I set up the campaign. Ads go live after approval.',
       parallel: 'Once materials and access are ready, work on the selected services can run in parallel. I confirm timing after reviewing those inputs.',
       adsLaunch: 'The campaign starts once the ad destination is ready.',
-      chatLaunch: 'Before publishing the link, we test the handoff from the page to WhatsApp.',
+      chatLaunch: 'Before launch, we test the page links and the replies on your chosen channels.',
     },
   },
 };
@@ -106,9 +108,10 @@ export function buildScope(ids, lang = 'pt') {
   const flow = [entry];
   if (site) flow.push(words.page);
   if (web) flow.push(words.task);
-  if (chat) flow.push(words.triage);
+  if (chat) flow.push(words.interaction);
   else if (!web) flow.push(words.contact);
-  flow.push(web && !chat ? words.outcome : words.next);
+  const outcome = web ? words.outcome : words.next;
+  flow.push(chat ? words.reply : outcome);
 
   let timing = words.timing[keys[0]];
   if (services.length > 1) {
