@@ -91,18 +91,28 @@
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
 }
+/* Paint only underneath the authored alpha, with a gutter for filtering.
+   Keep mask coordinates relative to the full square as the camera moves. */
+.cae-render__desk > :is(.cae-render__top, .cae-render__legs, .cae-render__lights) {
+  padding: var(--paint-inset);
+  box-sizing: border-box;
+  background-clip: content-box;
+}
 .cae-render__top {
+  --paint-inset: 45% .25% 37% .25%;
   background-color: var(--accent);
   mask-image: url('/assets/studio/tampo.webp');
   mix-blend-mode: color;
   opacity: .84;
 }
 .cae-render__legs {
+  --paint-inset: 52% 2% .25% 2%;
   mask-image: url('/assets/studio/pes.webp');
   background-color: var(--secondary);
   mix-blend-mode: screen;
 }
 .cae-render__lights {
+  --paint-inset: 23% 3% 54% 89%;
   --led-key: #ff783b;
   --led-fill: #ffc950;
   mask-image: url('/assets/studio/luzes.webp');
@@ -120,7 +130,7 @@
 .cae-render__lights::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: var(--paint-inset);
   background: var(--studio-signal);
   opacity: 0;
 }
