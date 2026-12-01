@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/genesis.css">
   <link rel="stylesheet" href="/project-interactions.css">
+  <link rel="stylesheet" href="/portrait-compare.css">
   <link rel="stylesheet" href="/screens.css">
   <link rel="stylesheet" href="/studio-avatar.css">
   <link rel="stylesheet" href="/studio-scroll.css">
@@ -36,6 +37,7 @@
   <script defer src="/genesis.js"></script>
   <script defer src="/contact.js"></script>
   <script type="module" src="/project-interactions.js"></script>
+  <script type="module" src="/portrait-compare.js"></script>
   <script src="/app.js" defer></script>
   <script src="/timeline.js" defer></script>
   <script src="/projects.js" defer></script>
@@ -216,6 +218,20 @@
             <details class="project-card__details">
               <summary><h3 id="project-portfolio-title" data-i18n="portfolioTitle">Meu portfólio</h3></summary>
               <p data-i18n="portfolioDescription">Desenhei e desenvolvi este portfólio com apoio de IA. A moeda e o avatar em camadas acompanham a rolagem. Também dá para explorar os projetos e a trajetória por toque ou teclado.</p>
+              <figure class="portrait-compare" hidden>
+                <figcaption id="portrait-compare-label" data-i18n="compareTitle">Da foto ao avatar</figcaption>
+                <div class="portrait-compare__coin">
+                  <div class="portrait-compare__avatar" aria-hidden="true"></div>
+                  <div class="portrait-compare__photo" aria-hidden="true"></div>
+                  <span class="portrait-compare__divider" aria-hidden="true"></span>
+                  <input type="range" min="0" max="100" value="50" aria-labelledby="portrait-compare-label" aria-describedby="portrait-compare-hint">
+                </div>
+                <div class="portrait-compare__choices">
+                  <button type="button" data-compare-value="100" aria-pressed="false" data-i18n="comparePhoto">Foto</button>
+                  <button type="button" data-compare-value="0" aria-pressed="false" data-i18n="compareAvatar">Avatar</button>
+                </div>
+                <small id="portrait-compare-hint" data-i18n="compareHint">Arraste a divisória ou escolha um retrato.</small>
+              </figure>
             </details>
             <div class="project-card__links">
               <a href="#inicio" data-i18n="portfolioVisit">Voltar ao início</a>
