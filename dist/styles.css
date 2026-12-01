@@ -379,8 +379,25 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .footer { display: flex; align-items: center; gap: 28px; min-height: var(--footer-min-height); color: var(--muted); font-size: 10px; }
 .footer__brand { display: inline-flex; align-items: center; }
 .footer__brand .brand__mark { width: 70px; height: 34px; }
-.footer > a:last-child { margin-left: auto; }
-.footer > a:last-child:hover { color: var(--accent); }
+.footer__back-top {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 48px; margin-inline-start: auto; padding: .4rem .5rem .4rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, var(--line)); border-radius: 99px;
+  background: var(--surface); color: var(--text); font: 550 .95rem/1.2 var(--sans);
+}
+.footer__back-top svg { flex: none; padding: 6px; border-radius: 50%; background: var(--accent); fill: var(--accent-ink); }
+.footer__back-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) {
+  .footer__back-top:hover { border-color: var(--accent); color: var(--accent); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .footer__back-top svg { transition: transform 180ms ease-out; }
+  .footer__back-top:hover svg { transform: translateY(-2px); }
+}
+@media (forced-colors: active) {
+  .footer__back-top { border-color: LinkText; }
+  .footer__back-top svg { fill: LinkText; }
+}
 .footer { flex-wrap: wrap; }
 #xray-toggle, #xray-panel button {
   background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 5px;
@@ -502,7 +519,12 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .header__actions { gap: 6px; }
   h1 { font-size: clamp(63px, 20vw, 70px); }
   .button { font-size: 11px; padding-inline: 16px; gap: 20px; }
-  .footer > a:last-child { font-size: 8px; }
+}
+@media (max-width: 620px) {
+  .footer { display: grid; grid-template-columns: 1fr auto; gap: .65rem .75rem; padding-block: 1rem; }
+  .footer__brand, .footer #xray-toggle { justify-self: start; }
+  .footer p, .footer__back-top { justify-self: end; }
+  .footer__back-top { grid-column: 2; }
 }
 @media (max-width: 700px) and (scripting: none) {
   .header { position: static; }
