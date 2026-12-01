@@ -34,10 +34,9 @@
     };
   }
 
-  // In the desk shot, sample skin, glasses and pupils from the same surface.
-  // The brush falls to zero at the collar and before either lens rim.
   function deskFace(desk, image) {
     const cropX = 210, width = 330, height = 350;
+    const pivotX = 302, pivotY = 224;
     const canvas = desk.querySelector('.cae-render__head-crop');
     const lids = desk.querySelector('.cae-render__lids');
     const ctx = canvas.getContext('2d');
@@ -47,6 +46,8 @@
     desk.style.setProperty('--face-left', cropX / image.naturalWidth * 100 + '%');
     desk.style.setProperty('--face-right', (cropX + width) / image.naturalWidth * 100 + '%');
     desk.style.setProperty('--face-height', height / image.naturalHeight * 100 + '%');
+    // The eyelid sprite covers (382, 142) to (469, 181) in the seated artwork.
+    lids.style.transformOrigin = ((pivotX - 382) / 87 * 100) + '% ' + ((pivotY - 142) / 39 * 100) + '%';
     ctx.drawImage(image, cropX, 0, width, height, 0, 0, width, height);
     const source = ctx.getImageData(0, 0, width, height);
     const frame = ctx.createImageData(width, height);
@@ -54,21 +55,24 @@
     const src = source.data, dst = frame.data;
     const indices = [];
     const count = width * height;
-    const sway = new Float32Array(count), nod = new Float32Array(count), tilt = new Float32Array(count);
+    const headWeight = new Float32Array(count);
     const irisX = new Float32Array(count), irisY = new Float32Array(count);
+    // Sample the chair rim in source pixels. Only the neck and its contact
+    // with the chair need a blend; the whole face uses one rigid transform.
+    const chairRim = [[0, 255], [197, 256], [202, 270], [217, 290],
+      [230, 302], [249, 312], [265, 314], [285, 313], [307, 302], [350, 302]];
+    let segment = 0;
     for (let row = 1; row < height - 1; row++) {
-      const elevation = Math.max(0, 340 - row);
-      // Pivot at the visible ear. Keep the entire lobe, hoop and chair rim
-      // together, blending the turn across the cheek and temple.
-      const leftEdge = 236 + 84 * smooth(66, 146, row);
-      for (let col = 1; col < width - 1; col++) {
-        const x = col + cropX, index = row * width + col;
-        const w = smooth(leftEdge, leftEdge + 72, x) * (1 - smooth(505, 530, x)) * (1 - smooth(251, 342, row));
+      if (row > chairRim[segment + 1][0]) segment++;
+      const [y0, x0] = chairRim[segment], [y1, x1] = chairRim[segment + 1];
+      const leftEdge = x0 + (x1 - x0) * (row - y0) / (y1 - y0);
+      const neckWeight = 1 - smooth(286, 338, row);
+      for (let x = Math.floor(leftEdge) + 1; x <= 515; x++) {
+        const index = row * width + x - cropX;
+        const w = smooth(leftEdge, leftEdge + 4, x) * neckWeight;
         if (!w) continue;
         indices.push(index);
-        sway[index] = w * (.039 * elevation + 4);
-        nod[index] = w * .034 * elevation;
-        tilt[index] = w * .029 * (x - 350);
+        headWeight[index] = w;
         if (row < 137 || row > 183 || x < 375 || x > 470) continue;
         const farEye = x > 436;
         const radius = Math.hypot((x - (farEye ? 456 : 397)) / (farEye ? 13 : 22),
@@ -87,10 +91,15 @@
       const active = Math.abs(hx) + Math.abs(hy) + Math.abs(gazeX) + Math.abs(gazeY) > .001;
       desk.classList.toggle('cae-render__desk--articulated', active);
       if (!active) { lids.style.transform = ''; return; }
+      const angle = .039 * hx + .009 * hy, lift = 2.4 * hy;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
       for (let i = 0; i < moving.length; i++) {
         const index = moving[i], y = Math.floor(index / width);
-        let u = index - y * width - hx * sway[index];
-        let v = Math.max(0, Math.min(height - 1.001, y - hy * nod[index] - hx * tilt[index]));
+        const col = index - y * width, dx = col + cropX - pivotX, dy = y - pivotY;
+        const w = headWeight[index];
+        let u = col + w * ((cos - 1) * dx + sin * (dy - lift));
+        let v = Math.max(0, Math.min(height - 1.001,
+          y + w * (-sin * dx + (cos - 1) * dy - cos * lift)));
         const field = Math.round(v) * width + Math.round(u);
         u -= gazeX * irisX[field];
         v -= gazeY * irisY[field];
@@ -113,8 +122,7 @@
         }
       }
       ctx.putImageData(frame, 0, 0);
-      lids.style.transform = 'translate(' + hx * 11 / 87 * 100 + '%,' +
-        (hy * 6 + hx * 2) / 39 * 100 + '%) rotate(' + hx * 1.6 + 'deg)';
+      lids.style.transform = 'translateY(' + lift / 39 * 100 + '%) rotate(' + angle + 'rad)';
     }
     return { look(x, y) { gazeX = x; gazeY = y; }, draw };
   }
