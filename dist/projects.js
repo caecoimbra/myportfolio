@@ -78,6 +78,7 @@ for (const button of projectButtons) {
     if (selectedProject === button.dataset.projectChoice) return;
     requestedView = 'wheel';
     selectProject(button.dataset.projectChoice);
+    globalThis.playPortfolioCue?.('wheel');
     if (!reducedMotion?.matches) {
       const activeCard = projectCards.find(card => card.dataset.project === selectedProject);
       void wheelFace.offsetWidth;

@@ -100,6 +100,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .button > span:last-child { font-size: 20px; line-height: 1; }
 .icon-button { border: 0; border-radius: 4px; background: transparent; width: 40px; height: 40px; display: inline-grid; place-items: center; }
 .icon-button:hover { background: var(--surface-raised); color: var(--accent); }
+#sound-toggle[aria-pressed='true'] { color: var(--accent); }
+#sound-toggle[aria-pressed='true'] .sound-muted, #sound-toggle[aria-pressed='false'] .sound-waves { display: none; }
 .skip-link { position: fixed; z-index: 100; top: 10px; left: 10px; padding: 10px 18px; transform: translateY(-150%); background: var(--accent); color: var(--accent-ink); }
 .skip-link:focus { transform: none; }
 
@@ -408,6 +410,12 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   .header__actions { display: none; }
   .nav { position: static; display: flex; flex-wrap: wrap; gap: 0 1rem; padding: 0; border: 0; font-size: .875rem; }
   .nav a + a { border: 0; }
+}
+@media (max-width: 405px) {
+  .header__inner.shell { width: calc(100% - 12px); gap: 0; }
+  .header__actions { gap: clamp(0px, calc((100vw - 320px) / 12), 5px); }
+  .header .brand__mark { width: clamp(44px, calc(100vw - 276px), 58px); }
+  .header .language > span { display: none; }
 }
 @media (pointer: coarse) and (min-width: 701px) {
   .header .icon-button, .header .language button { width: 44px; height: 44px; }

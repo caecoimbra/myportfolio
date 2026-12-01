@@ -172,6 +172,7 @@ function draw(time = performance.now()) {
   // An already visible coin keeps turning when the page reaches the top.
   const snapFlip = !shotsReady || (atStart && emergeShot.value === 1);
   const flipTarget = progress >= .025 ? 1 : progress <= .005 ? 0 : flipShot.target;
+  if (!snapFlip && flipTarget !== flipShot.target && window.scrollY < startY + travel) globalThis.playPortfolioCue?.('coin');
   const flip = advanceShot(flipShot, flipTarget, time, snapFlip);
   if (snapFlip) photoReadyAt = flip === 1 ? time - photoHold : null;
   else if (flip < 1) photoReadyAt = null;
@@ -267,6 +268,7 @@ coin.disabled = false;
 coin.addEventListener('click', () => {
   if (useStaticLayout()) {
     showPhoto = !showPhoto;
+    globalThis.playPortfolioCue?.('coin');
     draw();
     return;
   }

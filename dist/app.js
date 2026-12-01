@@ -137,10 +137,12 @@ function setLanguage(nextLanguage) {
 
 function setTheme(theme) {
   if (!['cobre', 'neblina', 'iris'].includes(theme)) return;
+  const changed = root.dataset.theme !== theme;
   root.dataset.theme = theme;
   document.querySelector(`input[name="theme"][value="${theme}"]`).checked = true;
   document.querySelector('meta[name="theme-color"]').content = { cobre: '#100f11', neblina: '#0b1419', iris: '#100e1b' }[theme];
   savePreference('cc-theme', theme);
+  if (changed) globalThis.playPortfolioCue?.('pop');
 }
 
 function closeAppearance(returnFocus = false) {
@@ -303,6 +305,7 @@ function enableCommandPalette() {
     closeAppearance();
     search.value = '';
     dialog.showModal();
+    globalThis.playPortfolioCue?.('pop');
     search.focus();
     if (controller) { controller.refresh(); return; }
     status.textContent = translations[language].commandLoading;
@@ -377,6 +380,88 @@ document.querySelector('#year').textContent = String(new Date().getFullYear());
 setTheme(readPreference('cc-theme', root.dataset.theme));
 setLanguage(language);
 enableCommandPalette();
+enableInterfaceSound();
+
+function enableInterfaceSound() {
+  const button = document.querySelector('#sound-toggle');
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!button || !Context) return;
+  let enabled = readPreference('cc-sound', 'on') !== 'off';
+  let context, synth, loading, queued, attempts = 0, revision = 0;
+
+  function updateControl() {
+    const en = language === 'en';
+    button.setAttribute('aria-pressed', String(enabled));
+    button.setAttribute('aria-label', en ? 'Interface sounds' : 'Sons da interface');
+    button.title = en ? (enabled ? 'Mute sounds' : 'Enable sounds') : (enabled ? 'Desativar sons' : 'Ativar sons');
+  }
+
+  function unlock(force = false) {
+    if (!enabled || document.hidden) return;
+    try {
+      // Create/resume synchronously inside a gesture, including on Safari.
+      if (!context) {
+        context = new Context();
+        context.addEventListener('statechange', () => {
+          if (context.state !== 'running' || !queued) return;
+          const {cue, start} = queued;
+          queued = null;
+          play(cue, start);
+        });
+      }
+      if (force || context.state !== 'running') context.resume().catch(() => {});
+    } catch { /* Audio may be restricted by the browser. */ }
+  }
+
+  function silence() {
+    revision++;
+    queued = null;
+    synth?.silence();
+    context?.suspend().catch(() => {});
+  }
+
+  async function play(cue, start = performance.now()) {
+    if (!enabled || document.hidden) return;
+    // A returning visitor's browser may already allow audio on the first wheel turn.
+    if (!context) unlock();
+    if (!context) return;
+    if (context.state !== 'running') {
+      queued = {cue, start};
+      return;
+    }
+    const request = revision;
+    try {
+      loading ??= import(attempts++ ? './sound.js?retry=' + attempts : './sound.js');
+      const module = await loading;
+      if (request !== revision || performance.now() - start > 350 || document.hidden || context.state !== 'running') return;
+      synth ??= module.createSounds(context);
+      synth.play(cue);
+    } catch { loading = undefined; }
+  }
+
+  function onGesture(event) {
+    if (!event.isTrusted || button.contains(event.target) || event.repeat) return;
+    unlock();
+  }
+  for (const type of ['click', 'touchend', 'keydown']) {
+    document.addEventListener(type, onGesture, {capture: true, passive: true});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) silence();
+    else if (context) unlock();
+  });
+  button.addEventListener('click', () => {
+    enabled = !enabled;
+    savePreference('cc-sound', enabled ? 'on' : 'off');
+    updateControl();
+    if (enabled) { unlock(true); play('pop'); }
+    else silence();
+  });
+  document.addEventListener('portfolio:languagechange', updateControl);
+  globalThis.playPortfolioCue = play;
+  updateControl();
+  button.hidden = false;
+}
 
 const scopeSection = document.querySelector('#simulador');
 if (scopeSection) {
