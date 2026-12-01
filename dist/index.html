@@ -55,6 +55,7 @@
         <a href="#contato" data-i18n="navContact">Contato</a>
       </nav>
       <div class="header__actions">
+        <button class="icon-button command-toggle" id="command-toggle" type="button" aria-haspopup="dialog" aria-controls="command-palette" aria-keyshortcuts="Control+k Meta+k" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><span data-i18n="commandTitle">Comandos</span></button>
         <div class="language" role="group" aria-label="Idioma / Language"><button type="button" data-language="pt" aria-pressed="true" lang="pt-BR">PT</button><span aria-hidden="true">/</span><button type="button" data-language="en" aria-pressed="false" lang="en">EN</button></div>
         <div class="appearance">
           <button class="icon-button" type="button" id="appearance-toggle" aria-expanded="false" aria-controls="appearance-panel" aria-label="Escolher aparência" title="Aparência"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></button>
@@ -70,6 +71,16 @@
       </div>
     </div>
   </header>
+  <dialog class="command-palette" id="command-palette" aria-labelledby="command-title">
+    <div class="command-heading">
+      <h2 id="command-title" data-i18n="commandTitle">Comandos</h2>
+      <form method="dialog"><button type="submit" class="icon-button" id="command-close">×</button></form>
+    </div>
+    <label class="visually-hidden" for="command-search" data-i18n="commandSearch">Buscar um comando</label>
+    <input id="command-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus>
+    <ul id="command-results" role="listbox" aria-labelledby="command-title"></ul>
+    <p id="command-status" role="status"></p>
+  </dialog>
 
   <main id="principal">
     <section class="genesis" id="inicio" aria-labelledby="hero-title">

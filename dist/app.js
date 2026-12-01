@@ -1,6 +1,7 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
+    commandTitle: 'Comandos', commandSearch: 'Buscar um comando', commandClose: 'Fechar comandos', commandLoading: 'Carregando comandos…', commandFailed: 'Não foi possível carregar os comandos. Feche e abra novamente para tentar.',
     compareTitle: 'Da foto ao avatar', comparePhoto: 'Foto', compareAvatar: 'Avatar', compareHint: 'Arraste a divisória ou escolha um retrato.',
     skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', studioNav: 'Estúdio', studioMore: 'Saiba mais', studioDescription: 'Caê surge da moeda, vira o rosto e aparece sentado ao computador.', navContact: 'Contato',
     themeTitle: 'Escolha a paleta', themeCopper: 'Cobre', themeCopperNote: 'Carvão, cobre e marfim', themeMist: 'Neblina', themeMistNote: 'Azul-petróleo e prata', themeIris: 'Íris', themeIrisNote: 'Tinta, violeta e ciano',
@@ -33,6 +34,7 @@ const translations = {
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
+    commandTitle: 'Commands', commandSearch: 'Search commands', commandClose: 'Close commands', commandLoading: 'Loading commands…', commandFailed: 'Could not load commands. Close and reopen to try again.',
     compareTitle: 'From photo to avatar', comparePhoto: 'Photo', compareAvatar: 'Avatar', compareHint: 'Drag the divider or choose a portrait.',
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', studioNav: 'Studio', studioMore: 'About me', studioDescription: 'Caê emerges from the coin, turns his head and is revealed sitting at his computer.', navContact: 'Contact',
     themeTitle: 'Choose a palette', themeCopper: 'Copper', themeCopperNote: 'Charcoal, copper and ivory', themeMist: 'Mist', themeMistNote: 'Deep teal and silver', themeIris: 'Iris', themeIrisNote: 'Ink, violet and cyan',
@@ -232,7 +234,7 @@ document.addEventListener('keydown', event => {
 });
 
 
-copyButton.addEventListener('click', async () => {
+async function copyContactEmail() {
   const feedback = document.querySelector('#copy-feedback');
   try {
     if (!navigator.clipboard) throw new Error('Clipboard unavailable');
@@ -243,7 +245,76 @@ copyButton.addEventListener('click', async () => {
     delete copyButton.dataset.copied;
     feedback.textContent = `${translations[language].copyFallback} ${emailAddress}`;
   }
-});
+  return feedback.textContent;
+}
+copyButton.addEventListener('click', copyContactEmail);
+
+function enableCommandPalette() {
+  const dialog = document.querySelector('#command-palette');
+  if (!dialog?.showModal) return;
+  const trigger = document.querySelector('#command-toggle');
+  const search = dialog.querySelector('input');
+  const status = dialog.querySelector('[role=status]');
+  let controller, pending, opener, queuedQuery, attempts = 0;
+  function localizeDialog() {
+    const copy = translations[language];
+    trigger.title = copy.commandTitle + (/Mac|iPhone|iPad/.test(navigator.platform) ? ' (⌘K)' : ' (Ctrl+K)');
+    search.placeholder = copy.commandSearch;
+    dialog.querySelector('#command-close').setAttribute('aria-label', copy.commandClose);
+  }
+  async function open(source) {
+    if (dialog.open) return;
+    opener = source;
+    queuedQuery = null;
+    closeNavigation();
+    closeAppearance();
+    search.value = '';
+    dialog.showModal();
+    search.focus();
+    if (controller) { controller.refresh(); return; }
+    status.textContent = translations[language].commandLoading;
+    try {
+      if (!pending) {
+        const url = attempts++ ? './command-palette.js?retry=' + attempts : './command-palette.js';
+        pending = import(url).then(module => module.mountCommands(dialog, {setTheme, setLanguage, copyContactEmail}));
+      }
+      controller = await pending;
+      if (dialog.open) {
+        controller.refresh();
+        if (queuedQuery === search.value) controller.runSelected();
+        queuedQuery = null;
+      }
+    } catch {
+      pending = null;
+      status.textContent = translations[language].commandFailed;
+    }
+  }
+  trigger.hidden = false;
+  localizeDialog();
+  trigger.addEventListener('click', () => open(trigger));
+  search.addEventListener('keydown', event => {
+    if (!controller && event.key === 'Enter' && !event.repeat && !event.isComposing) {
+      event.preventDefault();
+      queuedQuery = search.value;
+    }
+  });
+  document.addEventListener('portfolio:languagechange', localizeDialog);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.shiftKey) return;
+    if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else open(document.activeElement === document.body ? trigger : document.activeElement);
+  });
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && (document.activeElement === document.body || dialog.contains(document.activeElement))) opener?.focus({preventScroll:true});
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+}
 
 if ('IntersectionObserver' in window) {
   const sections = document.querySelectorAll('#servicos, #projetos, #trajetoria, #contato .studio-contact__surface');
@@ -272,3 +343,4 @@ if ('IntersectionObserver' in window) {
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 setTheme(readPreference('cc-theme', root.dataset.theme));
 setLanguage(language);
+enableCommandPalette();
