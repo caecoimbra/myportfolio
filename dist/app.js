@@ -20,7 +20,7 @@ const translations = {
     coinRimLabel: 'ENGENHARIA DE SOFTWARE',
     perspectiveTitle: 'Quem usa uma interface<br><em>tem um contexto.</em>',
     perspectiveDescription: 'Quando uma informação é difícil de encontrar ou uma tarefa tem etapas confusas, quem usa e quem presta o serviço sentem a diferença. Minha experiência com atendimento e equipes me ajuda a olhar para esses obstáculos e buscar caminhos mais claros.',
-    downloadCv: 'Baixar currículo',
+    downloadCv: 'Baixar currículo (PT)', cvUrl: '/assets/Caetano-Coimbra-Curriculo.pdf',
     servicesTitle: 'Da ideia ao encontro<br><em>com as pessoas certas.</em>', servicesIntro: 'Cada negócio tem desafios próprios. Podemos encontrar o caminho que faz sentido para o seu momento, da presença digital ao atendimento.',
     serviceSoftwareTitle: 'Sites e aplicações', serviceSoftwareDescription: 'Experiências digitais para apresentar seu trabalho, facilitar tarefas e aproximar seu negócio das pessoas.',
     serviceSeoTitle: 'SEO e presença nas buscas', serviceSeoDescription: 'Estrutura e conteúdo pensados para ajudar seu negócio a ser encontrado nos mecanismos de busca.',
@@ -63,7 +63,7 @@ const translations = {
     coinRimLabel: 'SOFTWARE ENGINEERING',
     perspectiveTitle: 'Every interface user<br><em>has a context.</em>',
     perspectiveDescription: 'When information is hard to find or a task has confusing steps, both the people using a service and those providing it feel the difference. My experience in customer service and with teams helps me look at these obstacles and find clearer paths.',
-    downloadCv: 'Download résumé (PT)',
+    downloadCv: 'Download résumé (EN)', cvUrl: '/assets/Caetano-Coimbra-Resume-EN.pdf',
     servicesTitle: 'From an idea to connecting<br><em>with the right people.</em>', servicesIntro: 'Every business has its own challenges. Together, we can find an approach that fits your needs, from digital presence to customer service.',
     serviceSoftwareTitle: 'Websites and applications', serviceSoftwareDescription: 'Digital experiences that showcase your work, make tasks easier and connect your business with people.',
     serviceSeoTitle: 'SEO and search presence', serviceSeoDescription: 'Structure and content designed to help people find your business through search engines.',
@@ -113,6 +113,10 @@ function setLanguage(nextLanguage) {
   if (!Object.hasOwn(translations, nextLanguage)) return;
   language = nextLanguage;
   const copy = translations[language];
+  for (const link of document.querySelectorAll('[data-resume-link]')) {
+    link.href = copy.cvUrl;
+    link.hreflang = language === 'pt' ? 'pt-BR' : 'en';
+  }
   document.querySelector('.brand').setAttribute('aria-label', language === 'en' ? 'Caetano Coimbra, home' : 'Caetano Coimbra, início');
   navigation.setAttribute('aria-label', language === 'en' ? 'Main navigation' : 'Navegação principal');
   for (const element of document.querySelectorAll('[data-i18n]')) {
@@ -335,7 +339,10 @@ function enableCommandPalette() {
     try {
       if (!pending) {
         const url = attempts++ ? './command-palette.js?retry=' + attempts : './command-palette.js';
-        pending = import(url).then(module => module.mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, openXray: () => openXray(opener || trigger)}));
+        pending = import(url).then(module => module.mountCommands(dialog, {
+          setTheme, setLanguage, copyContactEmail, openXray: () => openXray(opener || trigger),
+          resumeLabels: [translations.pt.downloadCv, translations.en.downloadCv],
+        }));
       }
       controller = await pending;
       if (dialog.open) {

@@ -67,7 +67,7 @@ function mountStudioScreens(container, language, pageText = translations[languag
   const background = `
     <p>${pageText.perspectiveDescription}</p>
     <h3>Soft skills</h3><dl class="studio-screen__list">${text.softSkills.map(entry).join('')}</dl>
-    <a class="text-link" href="/assets/Caetano-Coimbra-Curriculo.pdf" download>${pageText.downloadCv} <span aria-hidden="true">↓</span></a>`;
+    <a class="text-link" href="${pageText.cvUrl}" hreflang="${language === 'pt' ? 'pt-BR' : 'en'}" download data-resume-link>${pageText.downloadCv} <span aria-hidden="true">↓</span></a>`;
   const offer = `
     <p>${pageText.servicesIntro}</p>
     <dl class="studio-screen__list">${services}</dl>

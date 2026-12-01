@@ -16,7 +16,7 @@ function normalize(text) {
   return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
-export function mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, openXray}) {
+export function mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, openXray, resumeLabels}) {
   const input = dialog.querySelector('#command-search');
   const list = dialog.querySelector('#command-results');
   const status = dialog.querySelector('#command-status');
@@ -33,7 +33,7 @@ export function mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, 
   }
 
   function downloadResume() {
-    const link = document.querySelector('a[download]').cloneNode(false);
+    const link = document.querySelector('[data-resume-link]').cloneNode(false);
     dialog.append(link);
     link.click();
     link.remove();
@@ -64,7 +64,7 @@ export function mountCommands(dialog, {setTheme, setLanguage, copyContactEmail, 
   add(['Idioma','Language'], 'Português', 'Português', 'portuguese pt brasil', () => apply(() => setLanguage('pt')));
   add(['Idioma','Language'], 'Inglês', 'English', 'en inglês english', () => apply(() => setLanguage('en')));
   add(['Contato','Contact'], 'Copiar e-mail', 'Copy email', 'email mail clipboard endereço', copyEmail);
-  add(['Arquivo','File'], 'Baixar currículo', 'Download résumé', 'cv resume pdf download currículo', downloadResume);
+  add(['Arquivo','File'], ...resumeLabels, 'cv resume pdf download currículo', downloadResume);
   add(['Estúdio','Studio'], 'Modo Raio-X', 'X-ray mode', 'raio x xray fps webgl shader inspecionar inspect', () => apply(openXray));
 
   function select(index, scroll) {
