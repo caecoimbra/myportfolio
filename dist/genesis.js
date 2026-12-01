@@ -68,6 +68,17 @@ function keepBioInView() {
   }, 8000);
 }
 
+const bioCues = new Map([
+  ['bio-title-reveal', 'bioTitle'],
+  ['bio-lines-reveal', 'bioLines'],
+]);
+bio.addEventListener('animationstart', event => {
+  const cue = bioCues.get(event.animationName);
+  if (!cue || useStaticLayout() || hero.dataset.bioVisible !== 'true') return;
+  const bounds = event.target.getBoundingClientRect();
+  if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+  globalThis.playPortfolioCue?.(cue, {maxDelay: 140, queueWhileBlocked: false});
+});
 bio.addEventListener('animationend', event => {
   if (event.animationName === 'bio-lines-reveal') {
     bioPlayed = true;

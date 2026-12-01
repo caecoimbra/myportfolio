@@ -426,9 +426,9 @@ function enableInterfaceSound() {
         context.addEventListener('statechange', () => {
           updateControl();
           if (context.state !== 'running' || !queued) return;
-          const {cue, start} = queued;
+          const {cue, start, options} = queued;
           queued = null;
-          if (performance.now() - start < 350) play(cue, start);
+          if (performance.now() - start < 350) play(cue, options, start);
         });
       }
       if (force || context.state !== 'running') context.resume().catch(() => {});
@@ -442,29 +442,37 @@ function enableInterfaceSound() {
     context?.suspend().catch(() => {});
   }
 
-  async function play(cue, start = performance.now()) {
+  function prepareSounds() {
+    loading ??= import(attempts++ ? './sound.js?retry=' + attempts : './sound.js').catch(() => {
+      loading = undefined;
+      return null;
+    });
+    return loading;
+  }
+
+  async function play(cue, options = {}, start = performance.now()) {
     if (!enabled || document.hidden) return;
     // A returning visitor's browser may already allow audio on the first wheel turn.
     if (!context) unlock();
     if (!context) return;
     if (context.state !== 'running') {
-      queued = {cue, start};
+      if (options.queueWhileBlocked !== false) queued = {cue, start, options};
       button.dataset.prompt = '';
       return;
     }
     const request = revision;
     try {
-      loading ??= import(attempts++ ? './sound.js?retry=' + attempts : './sound.js');
-      const module = await loading;
-      if (request !== revision || performance.now() - start > 750 || document.hidden || context.state !== 'running') return;
+      const module = await prepareSounds();
+      if (!module || request !== revision || performance.now() - start > (options.maxDelay ?? 750) || document.hidden || context.state !== 'running') return;
       synth ??= module.createSounds(context);
       synth.play(cue);
     } catch { loading = undefined; }
   }
 
   function onGesture(event) {
-    if (!event.isTrusted || button.contains(event.target) || event.repeat || context?.state === 'running') return;
-    unlock();
+    if (!enabled || document.hidden || !event.isTrusted || button.contains(event.target) || event.repeat) return;
+    if (context?.state !== 'running') unlock();
+    if (context && !loading) prepareSounds();
   }
   for (const type of ['pointerdown', 'pointerup', 'click', 'touchend', 'keydown']) {
     document.addEventListener(type, onGesture, {capture: true, passive: true});
