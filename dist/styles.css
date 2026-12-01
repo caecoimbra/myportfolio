@@ -394,21 +394,36 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
     border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
   }
 }
-@property --xray-glint-angle {
+@property --glint-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .journey-slider.has-visible-episode .featured.is-open:not(.awaiting-marker) .drawer-frame {
+    border-radius: 10px;
+    box-shadow: 0 0 .85rem color-mix(in srgb, var(--accent) 13%, transparent);
+    transition: box-shadow 320ms ease-out var(--episode-glint-delay);
+  }
   @supports (mask-composite: exclude) {
-    #xray-toggle[data-glint][aria-expanded='false']::before {
+    #xray-toggle[data-glint][aria-expanded='false']::before,
+    .journey-slider.has-visible-episode .featured.is-open:not(.awaiting-marker) .drawer-frame::after {
       content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-      background: conic-gradient(from var(--xray-glint-angle), transparent 0 274deg, var(--secondary) 324deg, var(--accent) 343deg, transparent);
+      background: conic-gradient(from var(--glint-angle), transparent 0 274deg, var(--secondary) 324deg, var(--accent) 343deg, transparent);
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude; opacity: .76;
-      animation: xray-glint-orbit 5.6s linear infinite;
+      animation: glint-orbit 5.6s linear infinite;
     }
-    @keyframes xray-glint-orbit { to { --xray-glint-angle: 360deg; } }
+    @keyframes glint-orbit { to { --glint-angle: 360deg; } }
+    .journey-slider.has-visible-episode .featured.is-open:not(.awaiting-marker) .drawer-frame::after {
+      border-radius: 11px;
+      animation: glint-orbit 8s linear infinite, episode-glint-in 320ms ease-out both;
+      animation-delay: var(--episode-glint-delay), var(--episode-glint-delay);
+    }
+    @keyframes episode-glint-in { from { opacity: 0; } to { opacity: .72; } }
+    .journey-slider.has-visible-episode.halo-paused .featured.is-open .drawer-frame::after {
+      animation-play-state: paused, running;
+    }
   }
 }
 #xray-panel, #xray-error:not(:empty) {
@@ -528,7 +543,13 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 @media (max-width: 390px) { .timeline { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .language-switch::before { transition: none; } }
 
-.journey-slider { --frame-top-duration: 280ms; --frame-side-duration: 220ms; --frame-bottom-duration: 280ms; }
+.journey-slider {
+  --frame-top-duration: 280ms; --frame-side-duration: 220ms; --frame-bottom-duration: 280ms;
+  --frame-duration: calc(var(--frame-top-duration) + var(--frame-side-duration) + var(--frame-bottom-duration));
+  --content-duration: 240ms;
+  --episode-glint-delay: calc(var(--frame-duration) + var(--content-duration));
+}
+.journey-slider.is-following-scroll { --episode-glint-delay: 0ms; }
 .journey-slider .slider-instruction, .journey-slider .featured p { color: var(--muted); font-size: 14px; line-height: 1.75; margin: 0; }
 .journey-slider .featured .date { color: var(--secondary); font-size: 11px; letter-spacing: .09em; }
 .journey-slider .featured strong { display: block; font-size: 16px; line-height: 1.3; }
@@ -591,8 +612,8 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider .period-choice[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 .journey-slider .featured { --frame-anchor: 14px; position: relative; margin-top: 17px; padding: 18px; }
 .journey-slider .featured::before { content: ''; position: absolute; inset: 1px; border-radius: 9px; background: var(--surface-raised); opacity: 0; transition: opacity 240ms ease; }
-.journey-slider .drawer-content { position: relative; opacity: 0; transform: translateY(-5px); transition: opacity 240ms ease, transform 240ms ease; }
-.journey-slider .featured.is-open::before, .journey-slider .featured.is-open .drawer-content { opacity: 1; transition-delay: calc(var(--frame-top-duration) + var(--frame-side-duration) + var(--frame-bottom-duration)); }
+.journey-slider .drawer-content { position: relative; opacity: 0; transform: translateY(-5px); transition: opacity var(--content-duration) ease, transform var(--content-duration) ease; }
+.journey-slider .featured.is-open::before, .journey-slider .featured.is-open .drawer-content { opacity: 1; transition-delay: var(--frame-duration); }
 .journey-slider .featured.is-open .drawer-content { transform: translateY(0); }
 .journey-slider .drawer-frame { position: absolute; inset: 0; pointer-events: none; }
 .journey-slider .drawer-frame span { position: absolute; box-sizing: border-box; opacity: .8; }

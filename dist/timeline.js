@@ -28,8 +28,18 @@
   let departureTimer;
   let arrivalTimer;
   let revealTimer;
+  let markerTimer;
   const section = root.closest?.('#trajetoria');
   let scrollReveal;
+
+  if ('IntersectionObserver' in window) {
+    const visibility = new IntersectionObserver(([entry]) => {
+      root.classList.toggle('has-visible-episode', entry.isIntersecting);
+    });
+    visibility.observe(featured);
+  } else {
+    root.classList.add('has-visible-episode');
+  }
 
   function headerHeight() {
     return document.querySelector('.header')?.getBoundingClientRect().height || 80;
@@ -127,6 +137,9 @@
     clearTimeout(arrivalTimer);
     clearTimeout(revealTimer);
     root.classList.add('is-following-scroll');
+    clearTimeout(markerTimer);
+    featured.classList.add('awaiting-marker');
+    markerTimer = setTimeout(() => featured.classList.remove('awaiting-marker'), timing.travel);
     selectedPeriod = index;
     moveHandle(index);
     openDrawer(index, true);
