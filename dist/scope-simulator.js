@@ -75,4 +75,23 @@ export function mountScope(section) {
   find('#scope-review').addEventListener('click', review);
   document.addEventListener('portfolio:languagechange', () => renderScope());
   renderScope();
+
+  if ('IntersectionObserver' in window) {
+    let announced = false;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) announced = false;
+        if (announced || entry.intersectionRatio < .12 || document.hidden) continue;
+        announced = true;
+        globalThis.playPortfolioCue?.('message');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          section.animate?.(
+            [0, -3, 3, -2, 1, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })),
+            { duration: 230, easing: 'ease-in-out' },
+          );
+        }
+      }
+    }, { threshold: [0, .12] });
+    observer.observe(section);
+  }
 }

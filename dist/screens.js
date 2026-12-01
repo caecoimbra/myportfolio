@@ -214,5 +214,14 @@ function mountStudioScreens(container, language, pageText = translations[languag
       panel.open = true;
       bodies[index].scrollTop = previous.get(panel.dataset.screen);
     }
+    // Language changes rebuild the details elements with their open state restored.
+    let wasOpen = panel.open;
+    panel.addEventListener('toggle', () => {
+      if (panel.open && !wasOpen) {
+        const bounds = panel.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < innerHeight) globalThis.playPortfolioCue?.('popup');
+      }
+      wasOpen = panel.open;
+    }, { signal: events.signal });
   }
 }

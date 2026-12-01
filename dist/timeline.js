@@ -64,8 +64,12 @@
   }
 
   function moveHandle(index) {
+    if (index === handlePeriod) return;
     handlePeriod = index;
     sliderGrid.style.setProperty('--period-index', index);
+    if (!globalThis.playPortfolioCue) return;
+    const bounds = root.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < innerHeight) globalThis.playPortfolioCue('swoosh');
   }
 
   function openDrawer(index, immediate = false) {
@@ -176,6 +180,13 @@
     const shell = section.querySelector('.shell');
     const contact = document.querySelector('#contato');
     const narrow = window.matchMedia('(max-width: 849px)');
+    let sendReady = true;
+    contact?.querySelector('.studio-contact__surface').addEventListener('transitionstart', event => {
+      if (event.target !== event.currentTarget || event.propertyName !== 'translate' || !sendReady
+        || !contact.hasAttribute('data-contact-revealed')) return;
+      sendReady = false;
+      globalThis.playPortfolioCue?.('send');
+    });
     // Let the introduction scroll past when only the controls and episode fit.
     function pinTop() {
       const header = headerHeight();
@@ -191,6 +202,7 @@
       render: showPeriodWithTrail,
       renderProgress(progress) {
         if (!contact) return;
+        if (progress < .88) sendReady = true;
         const revealContact = progress >= .93;
         if (revealContact && !contact.hasAttribute('data-contact-revealed')) showPeriodWithTrail(periods.length - 1);
         contact.toggleAttribute('data-contact-revealed', revealContact);

@@ -1,4 +1,4 @@
-// Frequency in Hz, duration in seconds, peak gain before the master volume.
+// [waveform, start Hz, end Hz, duration (s), peak gain, optional onset delay (s)]
 const timbres = {
   wheel: [
     ['triangle', 760, 190, .034, .52],
@@ -12,18 +12,38 @@ const timbres = {
   pop: [
     ['sine', 540, 310, .074, .70],
   ],
+  popup: [
+    ['sine', 410, 810, .085, .42],
+    ['triangle', 840, 920, .065, .12, .035],
+  ],
+  message: [
+    ['sine', 690, 750, .10, .42],
+    ['sine', 1030, 990, .15, .37, .078],
+  ],
+  swoosh: [
+    ['noise', 1700, 440, .15, .50],
+  ],
+  send: [
+    ['noise', 420, 2200, .20, .44],
+    ['sine', 600, 1110, .135, .23, .055],
+  ],
 };
 
 export function createSounds(context) {
   const master = context.createGain();
   master.connect(context.destination);
   const voices = new Map();
+  let noise;
 
-  function release(oscillator, envelope) {
-    oscillator.onended = null;
-    oscillator.disconnect();
-    envelope.disconnect();
-    voices.delete(oscillator);
+  function noiseSource() {
+    if (!noise) {
+      noise = context.createBuffer(1, Math.ceil(context.sampleRate * .25), context.sampleRate);
+      const samples = noise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    const source = context.createBufferSource();
+    source.buffer = noise;
+    return source;
   }
 
   function play(cue) {
@@ -31,29 +51,41 @@ export function createSounds(context) {
     if (!tones || voices.size + tones.length > 6) return;
     const now = context.currentTime;
     master.gain.value = .12;
-    for (const [type, startHz, endHz, duration, peak] of tones) {
-      const oscillator = context.createOscillator();
+    for (const [type, startHz, endHz, duration, peak, delay = 0] of tones) {
+      const start = now + delay;
+      const end = start + duration;
+      const airy = type === 'noise';
+      const source = airy ? noiseSource() : context.createOscillator();
+      const tone = airy ? context.createBiquadFilter() : source;
+      if (airy) source.connect(tone);
+      tone.type = airy ? 'bandpass' : type;
+      tone.frequency.setValueAtTime(startHz, start);
+      tone.frequency.exponentialRampToValueAtTime(endHz, end);
       const envelope = context.createGain();
-      oscillator.type = type;
-      oscillator.frequency.setValueAtTime(startHz, now);
-      oscillator.frequency.exponentialRampToValueAtTime(endHz, now + duration);
-      envelope.gain.setValueAtTime(.0001, now);
-      envelope.gain.exponentialRampToValueAtTime(peak, now + .004);
-      envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
-      oscillator.connect(envelope);
+      envelope.gain.setValueAtTime(.0001, start);
+      envelope.gain.exponentialRampToValueAtTime(peak, start + (airy ? .045 : .004));
+      envelope.gain.exponentialRampToValueAtTime(.0001, end);
+      tone.connect(envelope);
       envelope.connect(master);
-      voices.set(oscillator, envelope);
-      oscillator.onended = () => release(oscillator, envelope);
-      oscillator.start(now);
-      oscillator.stop(now + duration);
+      const release = () => {
+        source.onended = null;
+        if (airy) source.disconnect();
+        tone.disconnect();
+        envelope.disconnect();
+        voices.delete(source);
+      };
+      voices.set(source, release);
+      source.onended = release;
+      source.start(start);
+      source.stop(end);
     }
   }
 
   function silence() {
     master.gain.value = 0;
-    for (const [oscillator, envelope] of voices) {
-      oscillator.stop();
-      release(oscillator, envelope);
+    for (const [source, release] of voices) {
+      source.stop();
+      release();
     }
   }
 
