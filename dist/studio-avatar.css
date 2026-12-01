@@ -38,6 +38,29 @@
   mask-composite: intersect;
 }
 .cae-render__desk { isolation: isolate; }
+/* Crop the photographed right leg and its matching paint mask together.
+   The original foreground occludes the back corner and the top of the leg. */
+.cae-render__rear-leg {
+  --leg-crop: 97% 88% / 1000% 250% no-repeat;
+  position: absolute;
+  z-index: -1;
+  left: 66.5%;
+  top: 50%;
+  width: 10%;
+  height: 40%;
+  transform-origin: top left;
+  transform: skewX(-2deg) scale(.93, .965);
+  background: url('/assets/studio/cae-no-estudio.webp') var(--leg-crop);
+  filter: brightness(.78);
+}
+.cae-render__rear-leg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--secondary);
+  mask: url('/assets/studio/pes.webp') var(--leg-crop);
+  mix-blend-mode: screen;
+}
 .cae-render__desk > img { display: block; width: 100%; height: 100%; }
 .cae-render__desk--articulated > img {
   --cut-left: calc(var(--face-left) + 1px);

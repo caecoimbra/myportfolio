@@ -58,7 +58,9 @@
     const irisX = new Float32Array(count), irisY = new Float32Array(count);
     for (let row = 1; row < height - 1; row++) {
       const elevation = Math.max(0, 340 - row);
-      const leftEdge = 219 + 64 * smooth(165, 245, row);
+      // The chair and neck share the seated texture. Keep the mesh and its
+      // curved rim fixed, then feather the motion into the neck above the collar.
+      const leftEdge = 219 + 96 * smooth(160, 240, row);
       for (let col = 1; col < width - 1; col++) {
         const x = col + cropX, index = row * width + col;
         const w = smooth(leftEdge, leftEdge + 32, x) * (1 - smooth(505, 530, x)) * (1 - smooth(251, 342, row));
@@ -123,6 +125,7 @@
     stage.setAttribute('aria-hidden', 'true');
     stage.innerHTML = `
       <div class="cae-render__wide-viewport"><div class="cae-render__desk">
+        <span class="cae-render__rear-leg"></span>
         <img src="/assets/studio/cae-no-estudio.webp" width="1254" height="1254" alt="" decoding="async">
         <i class="cae-render__top"></i>
         <i class="cae-render__legs"></i>
