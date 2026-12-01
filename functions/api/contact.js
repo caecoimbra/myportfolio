@@ -44,7 +44,7 @@ async function verifyChallenge(token, hostname, env, send) {
   const rejected = () => response({ accepted: false, code: 'verification_failed' }, 403);
   if (typeof token !== 'string' || token.length > 2048 || !token.trim()) return rejected();
   const verification = await send('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(5000),
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: token })
   });
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }, send = fetch) {
     const failure = await verifyChallenge(data.turnstileToken, url.hostname, env, send);
     if (failure) return failure;
     const outbound = await send('https://api.resend.com/emails', {
-      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+      method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
       headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: env.CONTACT_FROM, to: recipient, reply_to: replyTo, subject: 'Contato pelo portfólio', text

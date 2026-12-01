@@ -108,6 +108,20 @@ test('verification outages and configuration errors fail closed without leaking 
   }
 });
 
+test('never follow a redirect from verification or email delivery', async () => {
+  for (const redirected of [siteverify, mail]) {
+    const calls = [];
+    const result = await post(fields, (url, options) => {
+      calls.push([url, options.redirect]);
+      return url === redirected ? Response.redirect('https://elsewhere.example', 307) : Response.json(verified);
+    });
+    const expected = redirected === siteverify ? [siteverify] : [siteverify, mail];
+    assert.deepEqual(calls, expected.map(url => [url, 'manual']));
+    assert.equal(result.status, 502);
+    assert.deepEqual(await result.json(), { accepted: false });
+  }
+});
+
 test('the owner receives only the selected reply details', async () => {
   const phone = '+55 (14) 99999-0000';
   for (const [preferences, supplied, details, replyTo] of [
