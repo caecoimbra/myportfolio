@@ -102,6 +102,13 @@
 #copy-email[data-copied] svg:last-child { display: block; color: var(--accent); }
 .studio-contact__form { min-width: 0; }
 .studio-contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.studio-contact__fields:has(> [hidden]) > :not([hidden]) { grid-column: 1 / -1; }
+#contact-preferences { margin-bottom: .9rem; }
+#contact-preferences legend { font-size: .9rem; font-weight: 550; }
+#contact-preferences-hint { margin: .25rem 0 .5rem; font-size: .85rem; color: var(--muted); }
+.contact-preference-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.contact-preference-options label { flex: 1 1 9rem; margin: 0; }
+#contact-preferences-error { display: block; margin-top: .35rem; color: var(--accent); font-size: .8rem; }
 .contact-field { display: grid; align-content: start; gap: .35rem; min-width: 0; margin-bottom: .9rem; }
 .contact-field label { color: var(--muted); font-size: .86rem; }
 .contact-field small { color: var(--accent); font-size: .8rem; }

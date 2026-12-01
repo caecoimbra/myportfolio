@@ -303,7 +303,7 @@
       <p class="scope-intro" data-i18n="scopeIntro">Você quer atrair visitas pelo Google, receber pedidos pelo site ou responder clientes nas redes? Combine os serviços e leve um resumo do projeto para a nossa conversa.</p>
       <div class="scope-grid">
         <div class="scope-choices">
-          <fieldset>
+          <fieldset class="checkbox-choices">
             <legend data-i18n="scopeChoose">De quais serviços você precisa?</legend>
             <label><input type="checkbox" name="scope-service" value="web"><span data-i18n="scopeWeb">Sites e aplicações</span></label>
             <label><input type="checkbox" name="scope-service" value="site"><span data-i18n="scopeSite">Landing page e SEO local</span></label>
@@ -398,16 +398,31 @@
               <input type="hidden" name="_subject" value="Contato pelo portfólio">
               <input type="hidden" name="_template" value="table">
               <h3 data-contact-copy="write">Escreva para mim</h3>
-              <div class="studio-contact__fields">
-                <div class="contact-field">
-                  <label for="contact-name" data-contact-copy="name">Seu nome</label>
-                  <input id="contact-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error">
-                  <small id="contact-name-error" hidden></small>
+              <div class="contact-field">
+                <label for="contact-name" data-contact-copy="name">Seu nome</label>
+                <input id="contact-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error">
+                <small id="contact-name-error" hidden></small>
+              </div>
+              <fieldset id="contact-preferences" class="checkbox-choices" aria-describedby="contact-preferences-hint contact-preferences-error" hidden disabled>
+                <legend data-contact-copy="preferences">Como você prefere receber a resposta?</legend>
+                <p id="contact-preferences-hint" data-contact-copy="preferencesHint">Escolha um ou os dois canais.</p>
+                <div class="contact-preference-options">
+                  <label><input type="checkbox" name="contactPreferences" value="email" aria-controls="contact-email"><span data-contact-copy="byEmail">Por e-mail</span></label>
+                  <label><input type="checkbox" name="contactPreferences" value="whatsapp" aria-controls="contact-whatsapp"><span data-contact-copy="byWhatsapp">Por WhatsApp</span></label>
                 </div>
+                <small id="contact-preferences-error" hidden></small>
+              </fieldset>
+              <noscript><input type="hidden" name="contactPreferences" value="E-mail"><p>A resposta será enviada por e-mail.</p></noscript>
+              <div class="studio-contact__fields">
                 <div class="contact-field">
                   <label for="contact-email" data-contact-copy="email">Seu e-mail</label>
                   <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" aria-describedby="contact-email-error">
                   <small id="contact-email-error" hidden></small>
+                </div>
+                <div class="contact-field" hidden>
+                  <label for="contact-whatsapp" data-contact-copy="whatsapp">Número de WhatsApp</label>
+                  <input id="contact-whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="32" aria-describedby="contact-whatsapp-error" disabled>
+                  <small id="contact-whatsapp-error" hidden></small>
                 </div>
               </div>
               <div class="contact-field">

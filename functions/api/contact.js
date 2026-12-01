@@ -34,6 +34,12 @@ async function readPayload(request) {
   return JSON.parse(await new Blob(chunks).text());
 }
 
+function validWhatsApp(value) {
+  if (typeof value !== 'string' || value.length > 32 || !/^ *\+?[\d ().-]+$/u.test(value)) return false;
+  const digits = value.replace(/\D/g, '').length;
+  return digits >= 7 && digits <= 15;
+}
+
 export async function onRequestPost({ request, env }, send = fetch) {
   if (!configured(env)) return response({ accepted: false }, 503);
   if (request.headers.get('origin') !== new URL(request.url).origin) return response({}, 403);
@@ -43,10 +49,30 @@ export async function onRequestPost({ request, env }, send = fetch) {
   catch (error) { return response({}, error instanceof RangeError ? 413 : 400); }
   if (!data || typeof data !== 'object' || data.website) return response({}, 400);
   const name = typeof data.name === 'string' ? data.name.trim() : '';
-  const email = typeof data.email === 'string' ? data.email.trim() : '';
   const message = typeof data.message === 'string' ? data.message.trim() : '';
-  if (!name || name.length > 100 || /[\r\n]/.test(name) || email.length > 254
-    || !emailPattern.test(email) || !message || message.length > 4000) return response({}, 400);
+  if (!name || name.length > 100 || /[\r\n]/.test(name) || !message || message.length > 4000) return response({}, 400);
+
+  const preferences = data.contactPreferences;
+  if (!Array.isArray(preferences) || !preferences.length
+    || !preferences.every(channel => channel === 'email' || channel === 'whatsapp')) return response({}, 400);
+  const contacts = [];
+  let replyTo;
+  if (preferences.includes('email')) {
+    const email = typeof data.email === 'string' ? data.email.trim() : '';
+    if (email.length > 254 || !emailPattern.test(email)) return response({}, 400);
+    replyTo = email;
+    contacts.push(['E-mail', email]);
+  }
+  if (preferences.includes('whatsapp')) {
+    if (!validWhatsApp(data.whatsapp)) return response({}, 400);
+    contacts.push(['WhatsApp', data.whatsapp.trim()]);
+  }
+  const text = [
+    'Nome: ' + name,
+    'Preferência de contato: ' + contacts.map(([label]) => label).join(' e '),
+    ...contacts.map(([label, value]) => label + ': ' + value),
+    '', message
+  ].join('\n');
 
   try {
     const outbound = await send(
@@ -55,8 +81,7 @@ export async function onRequestPost({ request, env }, send = fetch) {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + env.CONTACT_EMAIL_TOKEN, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          from: env.CONTACT_FROM, to: recipient, reply_to: email, subject: 'Contato pelo portfólio',
-          text: name + ' <' + email + '>\n\n' + message
+          from: env.CONTACT_FROM, to: recipient, reply_to: replyTo, subject: 'Contato pelo portfólio', text
         })
       }
     );

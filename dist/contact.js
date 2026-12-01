@@ -7,6 +7,10 @@
     pt: {
       title: 'Contato', direct: 'E-mail', site: 'Site', soon: 'Domínio próprio em breve',
       write: 'Escreva para mim', name: 'Seu nome', email: 'Seu e-mail', message: 'Mensagem',
+      preferences: 'Como você prefere receber a resposta?', preferencesHint: 'Escolha um ou os dois canais.',
+      byEmail: 'Por e-mail', byWhatsapp: 'Por WhatsApp', whatsapp: 'Número de WhatsApp',
+      preferencesRequired: 'Escolha pelo menos uma forma de contato.',
+      whatsappRequired: 'Digite seu número de WhatsApp.', whatsappInvalid: 'Confira o número, incluindo o código de área.',
       social: 'Redes', language: 'Idioma', send: 'Enviar mensagem', retry: 'Tentar novamente',
       sending: 'Enviando…', sent: 'Mensagem enviada. Obrigado pelo contato!',
       error: 'O envio não foi confirmado. Sua mensagem continua aqui.',
@@ -19,6 +23,10 @@
     en: {
       title: 'Contact', direct: 'Email', site: 'Website', soon: 'Custom domain coming soon',
       write: 'Send me a message', name: 'Your name', email: 'Your email', message: 'Message',
+      preferences: 'How would you like me to reply?', preferencesHint: 'Choose one or both channels.',
+      byEmail: 'By email', byWhatsapp: 'By WhatsApp', whatsapp: 'WhatsApp number',
+      preferencesRequired: 'Choose at least one way to receive a reply.',
+      whatsappRequired: 'Enter your WhatsApp number.', whatsappInvalid: 'Check the number, including the area code.',
       social: 'Social', language: 'Language', send: 'Send message', retry: 'Try again',
       sending: 'Sending…', sent: 'Message sent. Thank you for getting in touch!',
       error: 'The message could not be confirmed. Your text is still here.',
@@ -33,24 +41,48 @@
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector('[data-submit-label]');
   const status = form.querySelector('[role="status"]');
-  const fields = ['name', 'email', 'message'].map(name => form.elements.namedItem(name));
+  const fields = ['name', 'email', 'whatsapp', 'message'].map(name => form.elements.namedItem(name));
+  const group = form.querySelector('#contact-preferences');
+  const choices = [...group.querySelectorAll('input[type="checkbox"]')];
+  const groupError = form.querySelector('#contact-preferences-error');
+  let draftRevision = 0;
   let available = false;
   let serviceCheck;
   let busy = false;
   let statusKey = '';
 
   const words = () => document.documentElement.lang.startsWith('en') ? copy.en : copy.pt;
-  function validateField(input) {
-    const error = document.getElementById(input.getAttribute('aria-describedby'));
-    let message = '';
-    if (!input.value.trim()) message = words()[input.name + 'Required'];
-    else if (input.validity.typeMismatch || input.validity.patternMismatch) message = words().emailInvalid;
-    else if (!input.validity.valid) message = input.validationMessage;
+  function setError(control, error, message) {
     error.textContent = message;
     error.hidden = !message;
-    if (message) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
+    if (message) control.setAttribute('aria-invalid', 'true');
+    else control.removeAttribute('aria-invalid');
     return !message;
+  }
+  function validatePreferences() {
+    const selected = choices.some(choice => choice.checked);
+    return setError(group, groupError, selected ? '' : words().preferencesRequired);
+  }
+  function syncPreferences() {
+    for (const choice of choices) {
+      const input = form.elements.namedItem(choice.value);
+      input.required = choice.checked;
+      input.disabled = !choice.checked;
+      input.closest('.contact-field').hidden = !choice.checked;
+      if (!choice.checked && input.hasAttribute('aria-invalid')) validateField(input);
+    }
+    if (!groupError.hidden) validatePreferences();
+  }
+  function validateField(input) {
+    const error = document.getElementById(input.getAttribute('aria-describedby'));
+    if (input.disabled) return setError(input, error, '');
+    const value = input.value.trim();
+    let message = '';
+    if (!value && input.required) message = words()[input.name + 'Required'];
+    else if (input.name === 'whatsapp' && (!/^\+?[\d ().-]+$/u.test(value) || !/^\d{7,15}$/.test(value.replace(/\D/g, '')))) message = words().whatsappInvalid;
+    else if (input.validity.typeMismatch || input.validity.patternMismatch) message = words().emailInvalid;
+    else if (!input.validity.valid) message = input.validationMessage;
+    return setError(input, error, message);
   }
   function translate() {
     const text = words();
@@ -60,6 +92,7 @@
     label.textContent = busy ? text.sending : statusKey === 'error' ? text.retry : text.send;
     status.textContent = text[statusKey] || '';
     fields.filter(input => input.hasAttribute('aria-invalid')).forEach(validateField);
+    if (!groupError.hidden) validatePreferences();
   }
 
   function checkService() {
@@ -76,6 +109,12 @@
     return serviceCheck;
   }
   document.addEventListener('portfolio:languagechange', translate);
+  group.hidden = false;
+  group.disabled = false;
+  syncPreferences();
+  window.addEventListener('pageshow', syncPreferences);
+  form.addEventListener('reset', () => queueMicrotask(syncPreferences));
+  group.addEventListener('change', syncPreferences);
   translate();
   // A static host can serve the same page without the contact function.
   if ('IntersectionObserver' in window) {
@@ -89,6 +128,7 @@
   } else checkService();
 
   form.addEventListener('input', event => {
+    draftRevision++;
     if (event.target.hasAttribute('aria-invalid')) validateField(event.target);
     if (statusKey && !busy) {
       statusKey = '';
@@ -98,12 +138,16 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
+    const hasPreferences = validatePreferences();
     const invalid = fields.filter(input => !validateField(input));
-    if (invalid.length) {
-      invalid[0].focus();
+    if (!hasPreferences || invalid.length) {
+      const first = !hasPreferences && invalid[0]?.name !== 'name' ? choices[0] : invalid[0];
+      first.focus();
       return;
     }
-    const payload = Object.fromEntries(fields.map(input => [input.name, input.value.trim()]));
+    const revisionAtSubmit = draftRevision;
+    const payload = Object.fromEntries(fields.filter(input => !input.disabled).map(input => [input.name, input.value.trim()]));
+    payload.contactPreferences = choices.filter(choice => choice.checked).map(choice => choice.value);
     payload.website = form.elements.namedItem('_honey').value;
 
     if (payload.website) return;
@@ -120,7 +164,8 @@
       const response = await fetch(available ? endpoint : relay.href, {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(available ? payload : {
-          name: payload.name, email: payload.email, message: payload.message,
+          name: payload.name, email: payload.email, whatsapp: payload.whatsapp, message: payload.message,
+          contactPreferences: payload.contactPreferences.map(channel => channel === 'email' ? 'E-mail' : 'WhatsApp').join(', '),
           _subject: words().subject, _template: 'table', _honey: payload.website,
           _url: window.location.href
         }),
@@ -132,7 +177,7 @@
         statusKey = 'activation';
       } else if (response.ok && (available ? result.accepted === true : result.success === true || result.success === 'true')) {
         statusKey = 'sent';
-        if (fields.every(input => input.value.trim() === payload[input.name])) form.reset();
+        if (draftRevision === revisionAtSubmit) form.reset();
       } else {
         statusKey = 'error';
       }

@@ -152,27 +152,27 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   --field-edge: color-mix(in srgb, var(--secondary) 54%, var(--bg));
   --field-radius: .6rem;
 }
-.scope-choices fieldset label {
+.checkbox-choices label {
   display: flex; align-items: center; gap: .8rem; min-height: 48px; margin-bottom: .45rem;
   padding: .65rem .9rem; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--field-radius); cursor: pointer;
 }
-.scope-choices fieldset label:has(:checked) {
+.checkbox-choices label:has(:checked) {
   background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
   border-color: color-mix(in srgb, var(--accent) 65%, var(--surface));
 }
-.scope input[type=checkbox] {
+.checkbox-choices input[type=checkbox] {
   appearance: none; display: grid; place-content: center; flex: none; cursor: pointer;
   inline-size: 1.25rem; block-size: 1.25rem; margin: 0;
   border: 1.5px solid var(--field-edge); border-radius: .35rem; background: var(--bg);
 }
-.scope input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
-.scope input[type=checkbox]:checked::after {
+.checkbox-choices input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+.checkbox-choices input[type=checkbox]:checked::after {
   content: ''; width: .34rem; height: .64rem; margin-top: -.13rem;
   border: solid var(--accent-ink); border-width: 0 2px 2px 0; transform: rotate(43deg);
 }
-.scope-choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
-.scope-choices label:has(:focus-visible) input { outline: none; }
+.checkbox-choices label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.checkbox-choices label:has(:focus-visible) input { outline: none; }
 .scope-goal { display: grid; gap: .45rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .scope-goal p, .scope-sheet > p, #scope-timing, #scope-deliveries dd { color: var(--muted); font-size: .94rem; }
 :is(.scope-goal, .contact-field) :is(input, textarea) {
@@ -182,7 +182,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 :is(.scope-goal, .contact-field) textarea { resize: vertical; }
 @media (hover: hover) {
-  .scope-choices fieldset label:hover { border-color: var(--secondary); }
+  .checkbox-choices label:hover { border-color: var(--secondary); }
   :is(.scope-goal, .contact-field) :is(input, textarea):hover { border-color: var(--secondary); }
 }
 :is(.scope-goal, .contact-field) :is(input, textarea):focus {
@@ -192,20 +192,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(ellipse at bottom left, color-mix(in srgb, var(--accent) 7%, var(--surface)), transparent 74%) var(--surface);
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .scope-choices fieldset label, .scope input[type=checkbox], :is(.scope-goal, .contact-field) :is(input, textarea) {
+  .checkbox-choices label, .checkbox-choices input[type=checkbox], :is(.scope-goal, .contact-field) :is(input, textarea) {
     transition: border-color 140ms var(--ease-control-enter), background-color 140ms var(--ease-control-enter);
   }
-  .scope input[type=checkbox]:checked::after { animation: scope-check-enter 150ms var(--ease-control-enter); }
+  .checkbox-choices input[type=checkbox]:checked::after { animation: scope-check-enter 150ms var(--ease-control-enter); }
   @keyframes scope-check-enter { from { opacity: .35; transform: rotate(43deg) scale(.65); } }
-  .scope-choices label:has(:focus-visible) { animation: choice-focus-enter 150ms var(--ease-control-enter); }
+  .checkbox-choices label:has(:focus-visible) { animation: choice-focus-enter 150ms var(--ease-control-enter); }
   @keyframes choice-focus-enter { from { outline-offset: -4px; } }
   :is(.scope-goal, .contact-field) :is(input, textarea):focus { animation: field-focus-enter 190ms var(--ease-control-enter); }
   @keyframes field-focus-enter { from { background-size: 0% 2px, auto; } }
 }
 @media (forced-colors: active) {
-  .scope input[type=checkbox] { appearance: auto; }
-  .scope input[type=checkbox]:checked::after { content: none; }
-  .scope-choices label:has(:focus-visible), :is(.scope-goal, .contact-field) :is(input, textarea):focus { outline-color: Highlight; }
+  .checkbox-choices input[type=checkbox] { appearance: auto; }
+  .checkbox-choices input[type=checkbox]:checked::after { content: none; }
+  .checkbox-choices label:has(:focus-visible), :is(.scope-goal, .contact-field) :is(input, textarea):focus { outline-color: Highlight; }
 }
 .scope-sheet { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: .4rem; padding: clamp(1rem, 3vw, 2rem); }
 .scope-sheet h3 { margin-bottom: .65rem; font-size: clamp(1.55rem, 2.45vw, 2.15rem); }
