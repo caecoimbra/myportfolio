@@ -74,3 +74,79 @@
     .project-card__details:has(:focus-visible)::details-content { transition: none; }
   }
 }
+.github-pulse {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+.github-pulse__header, .github-pulse__footer, .github-pulse__legend, .github-pulse__scale {
+  display: flex;
+  align-items: center;
+}
+.github-pulse__header, .github-pulse__footer { justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+.github-pulse__header h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.github-pulse__header a { min-height: 2.75rem; color: var(--accent); }
+.github-pulse [data-pulse-summary] { margin-top: .35rem; color: var(--muted); font-size: .95rem; }
+.github-pulse [data-pulse-status]:not(:empty) { margin-top: .75rem; }
+.github-pulse [data-pulse-load] { min-height: 2.75rem; color: var(--accent); }
+.github-pulse__scroll {
+  --pulse-axis: 2.5rem;
+  --pulse-cell: 1rem;
+  margin-block: 1rem .75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--pulse-axis) .25rem;
+  scrollbar-color: var(--line) var(--surface);
+}
+.github-pulse table {
+  width: 100%;
+  min-width: calc(var(--pulse-axis) + var(--pulse-weeks) * var(--pulse-cell));
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font: .7rem/1.3 var(--mono);
+  color: var(--muted);
+}
+.github-pulse td { padding: 0; }
+.github-pulse tr > :first-child { width: var(--pulse-axis); }
+.github-pulse th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: start;
+  background: var(--surface);
+  font-weight: 400;
+}
+.github-pulse thead td { text-align: start; padding-bottom: .45rem; }
+.github-pulse td button {
+  display: block;
+  width: 100%;
+  height: var(--pulse-cell);
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 4px;
+}
+.github-pulse [data-level="0"] { background: var(--surface-raised); }
+.github-pulse [data-level="1"] { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); }
+.github-pulse [data-level="2"] { background: color-mix(in srgb, var(--accent) 51%, var(--surface)); }
+.github-pulse [data-level="3"] { background: color-mix(in srgb, var(--accent) 75%, var(--surface)); }
+.github-pulse [data-level="4"] { background: var(--accent); }
+.github-pulse td button:is([tabindex="0"], :hover) { box-shadow: inset 0 0 0 1px var(--text); }
+.github-pulse td button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.github-pulse__footer { font: .78rem/1.5 var(--mono); }
+.github-pulse__legend { gap: .45rem; color: var(--muted); }
+.github-pulse__scale { gap: 3px; }
+.github-pulse__scale i { width: .7rem; height: .7rem; border-radius: 2px; }
+.github-pulse #pulse-help, .github-pulse [data-pulse-updated] { color: var(--muted); font-size: .76rem; }
+.github-pulse #pulse-help { margin-top: .75rem; }
+.xray-pulse { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; color: var(--accent); }
+@media (pointer: coarse), (max-width: 700px) {
+  .github-pulse__scroll { --pulse-cell: 1.6rem; }
+}
+@media (forced-colors: active) {
+  .github-pulse [data-level] { border: 1px solid ButtonText; }
+  .github-pulse [data-level="0"] { border-style: dotted; }
+  .github-pulse td button[tabindex="0"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

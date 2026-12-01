@@ -1,0 +1,32 @@
+import { fetchCalendar } from '../../lib/github-pulse.js';
+
+const hour = 3600;
+const day = 24 * hour;
+
+function json(calendar, maxAge) {
+  return Response.json(calendar, {
+    headers: { 'Cache-Control': `public, max-age=${maxAge}`, 'X-Content-Type-Options': 'nosniff' }
+  });
+}
+
+export async function getPulse(context, { cache = globalThis.caches?.default, now = new Date(), load = fetchCalendar } = {}) {
+  // One entry per deployment, regardless of the query or visitor's headers.
+  const key = new URL('/.portfolio-cache/github-pulse-v1', context.request.url).href;
+  const stored = await cache?.match(key);
+  const calendar = stored && await stored.json();
+  const age = calendar ? Math.floor((+now - Date.parse(calendar.updatedAt)) / 1000) : Infinity;
+  if (age >= 0 && age < hour) return json(calendar, hour - age);
+
+  try {
+    const fresh = await load(now);
+    if (cache) context.waitUntil(cache.put(key, json(fresh, day)));
+    return json(fresh, hour);
+  } catch {
+    if (age >= 0 && age < day) return json(calendar, Math.min(60, day - age));
+    return Response.json({ available: false }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+  }
+}
+
+export function onRequestGet(context) {
+  return getPulse(context);
+}

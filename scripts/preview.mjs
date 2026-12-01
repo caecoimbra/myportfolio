@@ -2,16 +2,30 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getPulse } from '../functions/api/github-pulse.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist');
 const port = Number(process.env.PORT || 4177);
 const clients = new Set();
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.pdf': 'application/pdf', '.woff2': 'font/woff2' };
 const liveReload = `<script>const events=new EventSource('/__events');events.onmessage=()=>location.reload();</script>`;
 
-const server = http.createServer((request, response) => {
+// The local server has no Cloudflare cache. Seed its single calendar entry from the real capture.
+let pulseEntry = await fs.promises.readFile(path.join(root, 'data/github-pulse.json'), 'utf8');
+const pulseCache = {
+  match: () => new Response(pulseEntry),
+  put: async (_key, response) => { pulseEntry = await response.text(); }
+};
+
+const server = http.createServer(async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') { response.writeHead(405); response.end(); return; }
   const url = new URL(request.url, 'http://127.0.0.1');
+  if (url.pathname === '/api/github-pulse') {
+    const result = await getPulse({ request: new Request(url), waitUntil: promise => promise.catch(console.error) }, { cache: pulseCache });
+    response.writeHead(result.status, Object.fromEntries(result.headers));
+    response.end(request.method === 'HEAD' ? undefined : await result.text());
+    return;
+  }
   if (url.pathname === '/__events') {
     response.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
     response.write(': connected\n\n');

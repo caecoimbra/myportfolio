@@ -6,6 +6,7 @@ const labels = {
     palette: 'Paleta CSS', collecting: 'Medindo…', idle: 'Cena pausada', fallback: 'WebGL indisponível',
     reduced: 'Movimento reduzido', desk: 'Mesa · imagem e Canvas 2D', frozen: 'Leitura pausada',
     sample: 'Amostra de 1 s · somente o retrato', static: 'Retrato estático',
+    pulse: 'Ver Pulse do GitHub',
     cobre: 'Cobre', neblina: 'Neblina', iris: 'Íris',
   },
   en: {
@@ -15,6 +16,7 @@ const labels = {
     palette: 'CSS palette', collecting: 'Sampling…', idle: 'Scene paused', fallback: 'WebGL unavailable',
     reduced: 'Reduced motion', desk: 'Desk · image and Canvas 2D', frozen: 'Readings paused',
     sample: '1 s sample · portrait only', static: 'Static portrait',
+    pulse: 'View GitHub Pulse',
     cobre: 'Copper', neblina: 'Mist', iris: 'Iris',
   },
 };
@@ -139,9 +141,14 @@ function makePanel() {
       <dt>--bg</dt><dd data-reading="--bg"></dd>
       <dt>--accent</dt><dd data-reading="--accent"></dd>
       <dt>--secondary</dt><dd data-reading="--secondary"></dd>
-    </dl></details>`;
+    </dl></details>
+    <a class="xray-pulse" href="#github-pulse" data-label="pulse"></a>`;
   aside.querySelector('[data-label="close"]').addEventListener('click', close);
   aside.querySelector('[data-pause]').addEventListener('click', () => { paused = !paused; sync(); });
+  aside.querySelector('.xray-pulse').addEventListener('click', () => {
+    close();
+    document.querySelector('#github-pulse').focus({preventScroll: true});
+  });
   document.body.append(aside);
   return aside;
 }

@@ -1,6 +1,9 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
+    pulseTitle: 'Pulse do GitHub', pulseIntro: 'Contribuições registradas no meu perfil do GitHub.',
+    pulseLess: 'Menos', pulseMore: 'Mais', pulseHelp: 'Toque em um dia ou use as setas para explorar o calendário.',
+    pulseLoad: 'Carregar calendário', pulseLoading: 'Carregando calendário…', pulseError: 'Calendário indisponível. Você também pode consultar o perfil @caecoimbra.',
     scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver o que seu público poderá fazer e quais materiais precisamos para começar.',
     scopeChoose: 'De quais serviços você precisa?', scopeWeb: 'Sites e aplicações', scopeSite: 'Landing page e SEO local', scopeChat: 'Automação de WhatsApp com IA', scopeAds: 'Gestão de tráfego pago',
     scopeGoal: 'O que você quer facilitar? (opcional)', scopeGoalHint: 'Por exemplo, permitir que alguém consulte seu catálogo ou agende uma visita.',
@@ -40,6 +43,9 @@ const translations = {
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
+    pulseTitle: 'GitHub Pulse', pulseIntro: 'Contributions recorded on my GitHub profile.',
+    pulseLess: 'Less', pulseMore: 'More', pulseHelp: 'Tap a day or use the arrow keys to explore the calendar.',
+    pulseLoad: 'Load calendar', pulseLoading: 'Loading calendar…', pulseError: 'Calendar unavailable. You can also visit the @caecoimbra profile.',
     scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see what people could do and what materials we would need to get started.',
     scopeChoose: 'Which services do you need?', scopeWeb: 'Websites and applications', scopeSite: 'Landing page and local SEO', scopeChat: 'AI-assisted WhatsApp automation', scopeAds: 'Paid campaign management',
     scopeGoal: 'What would you like to make easier? (optional)', scopeGoalHint: 'For example, letting someone browse your catalogue or book a visit.',
@@ -493,5 +499,50 @@ if (scopeSection) {
       if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); loadScope(); }
     }, {rootMargin: '350px'});
     observer.observe(scopeSection);
+  }
+}
+
+const pulseSection = document.querySelector('#github-pulse');
+if (pulseSection) {
+  const button = pulseSection.querySelector('[data-pulse-load]');
+  const notice = pulseSection.querySelector('[data-pulse-status]');
+  let pending = false;
+  let moduleAttempts = 0;
+  let pulseModule;
+  let observer;
+  async function loadPulse(event) {
+    if (event?.type === 'focusin' && event.target === button) return;
+    if (pending) return;
+    pending = true;
+    const manual = event?.currentTarget === button;
+    observer?.disconnect();
+    button.hidden = true;
+    notice.dataset.i18n = 'pulseLoading';
+    notice.textContent = translations[language].pulseLoading;
+    try {
+      pulseModule ??= await import(moduleAttempts++ ? './github-pulse.js?retry=' + moduleAttempts : './github-pulse.js');
+      await pulseModule.mountPulse(pulseSection);
+      delete notice.dataset.i18n;
+      notice.textContent = '';
+      pulseSection.removeEventListener('focusin', loadPulse);
+      if (manual && document.activeElement === document.body) pulseSection.focus({preventScroll: true});
+    } catch {
+      notice.dataset.i18n = 'pulseError';
+      notice.textContent = translations[language].pulseError;
+      pulseSection.removeEventListener('focusin', loadPulse);
+      button.hidden = false;
+      if (manual && document.activeElement === document.body) button.focus({preventScroll: true});
+      pending = false;
+    }
+  }
+  button.addEventListener('click', loadPulse);
+  pulseSection.addEventListener('focusin', loadPulse);
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadPulse();
+    }, { rootMargin: '280px' });
+    observer.observe(pulseSection);
+  } else {
+    button.hidden = false;
   }
 }
