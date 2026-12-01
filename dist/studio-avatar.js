@@ -58,12 +58,12 @@
     const irisX = new Float32Array(count), irisY = new Float32Array(count);
     for (let row = 1; row < height - 1; row++) {
       const elevation = Math.max(0, 340 - row);
-      // The chair and neck share the seated texture. Keep the mesh and its
-      // curved rim fixed, then feather the motion into the neck above the collar.
-      const leftEdge = 219 + 96 * smooth(160, 240, row);
+      // Pivot at the visible ear. Keep the entire lobe, hoop and chair rim
+      // together, blending the turn across the cheek and temple.
+      const leftEdge = 236 + 84 * smooth(66, 146, row);
       for (let col = 1; col < width - 1; col++) {
         const x = col + cropX, index = row * width + col;
-        const w = smooth(leftEdge, leftEdge + 32, x) * (1 - smooth(505, 530, x)) * (1 - smooth(251, 342, row));
+        const w = smooth(leftEdge, leftEdge + 72, x) * (1 - smooth(505, 530, x)) * (1 - smooth(251, 342, row));
         if (!w) continue;
         indices.push(index);
         sway[index] = w * (.039 * elevation + 4);
