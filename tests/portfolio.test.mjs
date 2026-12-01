@@ -322,6 +322,7 @@ test('scroll triggers complete timed shots and synchronizes the biography with t
   page.tick(2480);
   assert.ok(page.poses.at(-1).turn > 0 && page.poses.at(-1).turn < 1);
   assert.equal(page.hero.style['--introduce'], page.poses.at(-1).turn);
+  assert.equal(page.hero.dataset.bioVisible, 'true');
   page.tick(2800);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
   page.scroll(.57, 2900);
@@ -332,9 +333,11 @@ test('scroll triggers complete timed shots and synchronizes the biography with t
   page.tick(3800);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 1 });
   assert.equal(page.elements['.genesis__actions'].inert, true);
+  assert.equal(page.hero.dataset.bioVisible, 'false');
   page.scroll(.57, 3900);
   page.tick(4700);
   assert.deepEqual(page.poses.at(-1), { turn: 1, pullback: 0 });
+  assert.equal(page.hero.dataset.bioVisible, 'true');
 });
 
 test('trigger thresholds tolerate small scroll reversals and finish a deliberate return', () => {

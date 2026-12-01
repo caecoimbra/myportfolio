@@ -36,6 +36,28 @@
   letter-spacing: -.045em; margin: 0 0 .65rem; color: var(--accent);
 }
 .genesis__intro strong { color: var(--text); }
+@media (prefers-reduced-motion: no-preference) {
+  .genesis[data-play='scroll'][data-bio-visible='true'] .studio-bio h2 {
+    width: fit-content;
+    animation: bio-title-reveal 600ms cubic-bezier(.22,.61,.36,1) backwards;
+  }
+  .genesis[data-play='scroll'][data-bio-visible='true'] .studio-bio .genesis__intro {
+    animation: bio-lines-reveal 830ms ease-out 85ms backwards;
+  }
+  @keyframes bio-title-reveal {
+    from { clip-path: polygon(0 0, 0 0, -12% 100%, 0 100%); color: var(--text); }
+    to { clip-path: polygon(0 0, 112% 0, 100% 100%, 0 100%); color: var(--accent); }
+  }
+  @keyframes bio-lines-reveal {
+    from, to {
+      mask-image: linear-gradient(173deg, black 44%, transparent 55%);
+      mask-size: 100% 300%;
+      mask-repeat: no-repeat;
+    }
+    from { mask-position: 0 100%; }
+    to { mask-position: 0 0; }
+  }
+}
 .studio-chapter { position: relative; z-index: 2; pointer-events: none; }
 .studio-chapter__screens { pointer-events: auto; }
 .studio-chapter__shell {

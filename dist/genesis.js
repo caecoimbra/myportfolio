@@ -154,6 +154,10 @@ function draw(time = performance.now()) {
   const introduce = turn;
   const clear = phase(visualProgress, .62, .77) * turn;
   const shift = pullback;
+  const bioVisible = turn >= .4 && clear < .94;
+  if (bioVisible !== (hero.dataset.bioVisible === 'true')) {
+    hero.dataset.bioVisible = String(bioVisible);
+  }
 
   coin.style.setProperty('--coin-angle', (180 * flip) + 'deg');
   coin.style.setProperty('--coin-lift', (-10 * Math.sin(Math.PI * flip)) + 'px');
