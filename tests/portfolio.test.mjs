@@ -230,7 +230,7 @@ test('copy feedback handles both clipboard success and fallback', async () => {
 });
 
 
-function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
+function openGenesis({ reducedMotion = false, hour = 9, width = 1280 } = {}) {
   const document = new Element(), window = new Element();
   const hero = new Element(), header = new Element(), preference = new Element();
   const selectors = ['.genesis__viewport', '.studio-shot', '.genesis__shell', '.studio-chapter__shell', '.studio-bio', '.genesis__services', '.genesis__actions', '.genesis__stage', '.genesis__guide', '.coin', 'canvas', 'time', '[data-greeting]', 'h1'];
@@ -261,7 +261,8 @@ function openGenesis({ reducedMotion = false, hour = 9 } = {}) {
   let animation;
   const fixed = new Date(2026, 10, 28, hour, 0);
   const context = {
-    document, window, innerHeight: 800, innerWidth: 1280, scrollY: 0,
+    document, window, innerHeight: 800, innerWidth: width, scrollY: 0,
+    setTimeout: () => 1, clearTimeout() {},
     navigator: {},
     performance: { now: () => 0 },
     Event,
@@ -313,6 +314,23 @@ function completeReveal(page) {
   page.tick(1680);
   page.tick(2200);
 }
+
+test('a mobile swipe stays at the biography until its text has finished revealing', () => {
+  const page = openGenesis({width: 412});
+  page.window.dispatch('touchstart', {touches: [{}]});
+  page.scroll(.95, 100);
+  completeReveal(page);
+  page.tick(2800);
+  assert.equal(page.hero.dataset.bioVisible, 'true');
+  page.scroll(.98, 3300);
+  assert.equal(page.hero.style['--clear'], 0);
+  assert.equal(page.poses.at(-1).pullback, 0);
+  assert.ok(page.window.scrollY < parseFloat(page.hero.style['--travel']) * .5);
+  page.elements['.studio-bio'].dispatch('animationend', {animationName:'bio-lines-reveal'});
+  page.scroll(.98, 4800);
+  page.tick(5700);
+  assert.equal(page.poses.at(-1).pullback, 1);
+});
 
 test('scroll triggers complete timed shots and synchronizes the biography with the turn', () => {
   const page = openGenesis();

@@ -40,6 +40,52 @@ const deskShot = { value: 0, target: 0, from: 0, start: 0, duration: 780 };
 let shotsReady = false;
 let photoReadyAt = null;
 const photoHold = 480;
+const bio = hero.querySelector('.studio-bio');
+let bioPlayed = false, bioLimit = null, releaseTimer = 0;
+
+function releaseBioLimit() {
+  bioLimit = null;
+  if (releaseTimer) clearTimeout(releaseTimer);
+  releaseTimer = 0;
+}
+
+function prepareBioStop(event) {
+  if (innerWidth >= 850 || useStaticLayout() || bioPlayed || bioLimit !== null) return;
+  if (event.ctrlKey || event.target.closest?.('dialog, .nav.is-open, .appearance__panel, .studio-screen__body')) return;
+  const position = (window.scrollY - startY) / travel;
+  if (position < .62) bioLimit = Math.min(.60, Math.max(.44, position));
+}
+
+function keepBioInView() {
+  if (bioLimit === null) return;
+  const stop = Math.round(startY + travel * bioLimit);
+  if (window.scrollY <= stop) return;
+  window.scrollTo({top: stop, behavior: 'instant'});
+  // An unavailable image or a user stylesheet disabling animation must never trap scrolling.
+  if (!releaseTimer) releaseTimer = setTimeout(() => {
+    bioPlayed = true;
+    releaseBioLimit();
+  }, 8000);
+}
+
+bio.addEventListener('animationend', event => {
+  if (event.animationName === 'bio-lines-reveal') {
+    bioPlayed = true;
+    releaseBioLimit();
+  }
+});
+window.addEventListener('touchstart', event => {
+  if (event.touches.length > 1) releaseBioLimit();
+  else prepareBioStop(event);
+}, {passive: true});
+window.addEventListener('wheel', event => {
+  if (event.deltaY > 0) prepareBioStop(event);
+}, {passive: true});
+// Links, command palette actions and keyboard navigation can jump directly to their destinations.
+document.addEventListener('click', releaseBioLimit, true);
+document.addEventListener('keydown', releaseBioLimit);
+window.addEventListener('hashchange', releaseBioLimit);
+window.addEventListener('pagehide', releaseBioLimit);
 
 function advanceShot(shot, target, time, snap) {
   if (snap) {
@@ -116,7 +162,9 @@ function draw(time = performance.now()) {
     window.setStudioAvatarPose?.(avatar, 1, 1);
     return;
   }
+  keepBioInView();
   progress = window.scrollY <= 0 ? 0 : Math.max(0, Math.min(1, (window.scrollY - startY) / travel));
+  if (progress <= .25) bioPlayed = false;
   // Scroll selects a shot. Its clock completes the motion even after input
   // stops, while the separate return threshold prevents boundary flicker.
   const atStart = progress === 0;
@@ -154,8 +202,9 @@ function draw(time = performance.now()) {
   const introduce = turn;
   const clear = phase(visualProgress, .62, .77) * turn;
   const shift = pullback;
-  const bioVisible = turn >= .4 && clear < .94;
+  const bioVisible = (innerWidth < 850 ? turn === 1 && pullback === 0 : turn >= .4) && clear < .94;
   if (bioVisible !== (hero.dataset.bioVisible === 'true')) {
+    if (bioVisible) bioPlayed = false;
     hero.dataset.bioVisible = String(bioVisible);
   }
 
@@ -196,6 +245,8 @@ function measure() {
 }
 
 function configureMotion() {
+  releaseBioLimit();
+  bioPlayed = false;
   shotsReady = false;
   hero.dataset.play = useStaticLayout() ? 'static' : 'scroll';
   guide.hidden = useStaticLayout();
@@ -224,11 +275,15 @@ coin.addEventListener('click', () => {
 });
 window.addEventListener('scroll', () => {
   if (useStaticLayout()) return;
+  keepBioInView();
   if (progress === 1 && window.scrollY >= startY + travel) return;
   if (progress === 0 && window.scrollY <= startY) return;
   queueDraw();
 }, { passive: true });
-window.addEventListener('resize', measure);
+window.addEventListener('resize', () => {
+  if (innerWidth >= 850) releaseBioLimit();
+  measure();
+});
 reduced.addEventListener('change', configureMotion);
 shortScreen.addEventListener('change', configureMotion);
 document.addEventListener('portfolio:languagechange', () => { localize(); measure(); });

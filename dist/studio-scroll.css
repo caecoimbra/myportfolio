@@ -89,6 +89,12 @@
   .genesis__shell { grid-template-columns: minmax(0,.94fr) minmax(0,1.23fr) minmax(0,1fr); }
 }
 @media (max-width: 849px) {
+  .genesis[data-play='scroll']:not([data-bio-visible='true']) .studio-bio {
+    opacity: 0;
+  }
+  .genesis[data-play='scroll']:not(:has([data-studio-pullback='1'])) .studio-chapter__screens {
+    visibility: hidden;
+  }
   .genesis { --close-size: min(74vw,29svh); --wide-size: min(82vw,34svh); }
   .genesis[data-play='scroll'] .genesis__shell {
     min-height: calc(100svh - var(--header-height)); max-width: 38rem;
