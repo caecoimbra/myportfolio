@@ -12,7 +12,9 @@
       error: 'O envio não foi confirmado. Sua mensagem continua aqui.',
       limited: 'O serviço recebeu muitas mensagens. Tente novamente mais tarde.',
       activation: 'O formulário aguarda ativação pelo responsável. Sua mensagem continua aqui. Você também pode entrar em contato pelo e-mail ao lado.',
-      required: 'Preencha este campo.', subject: 'Contato pelo portfólio'
+      nameRequired: 'Digite seu nome.', emailRequired: 'Digite seu e-mail.',
+      messageRequired: 'Escreva sua mensagem.', emailInvalid: 'Confira o e-mail. Exemplo: nome@dominio.com.',
+      subject: 'Contato pelo portfólio'
     },
     en: {
       title: 'Contact', direct: 'Email', site: 'Website', soon: 'Custom domain coming soon',
@@ -22,19 +24,34 @@
       error: 'The message could not be confirmed. Your text is still here.',
       limited: 'The service has received too many messages. Please try again later.',
       activation: 'This form is awaiting activation by its owner. Your message is still here. You can also use the email address beside the form.',
-      required: 'Please fill in this field.', subject: 'Portfolio enquiry'
+      nameRequired: 'Enter your name.', emailRequired: 'Enter your email address.',
+      messageRequired: 'Write your message.', emailInvalid: 'Check the email address. For example, name@example.com.',
+      subject: 'Portfolio enquiry'
     }
   };
   const endpoint = '/api/contact';
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector('[data-submit-label]');
   const status = form.querySelector('[role="status"]');
+  const fields = ['name', 'email', 'message'].map(name => form.elements.namedItem(name));
   let available = false;
   let serviceCheck;
   let busy = false;
   let statusKey = '';
 
   const words = () => document.documentElement.lang.startsWith('en') ? copy.en : copy.pt;
+  function validateField(input) {
+    const error = document.getElementById(input.getAttribute('aria-describedby'));
+    let message = '';
+    if (!input.value.trim()) message = words()[input.name + 'Required'];
+    else if (input.validity.typeMismatch || input.validity.patternMismatch) message = words().emailInvalid;
+    else if (!input.validity.valid) message = input.validationMessage;
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+    return !message;
+  }
   function translate() {
     const text = words();
     section.querySelectorAll('[data-contact-copy]').forEach(node => {
@@ -42,6 +59,7 @@
     });
     label.textContent = busy ? text.sending : text.send;
     status.textContent = text[statusKey] || '';
+    fields.filter(input => input.hasAttribute('aria-invalid')).forEach(validateField);
   }
 
   function checkService() {
@@ -71,7 +89,7 @@
   } else checkService();
 
   form.addEventListener('input', event => {
-    event.target.setCustomValidity?.('');
+    if (event.target.hasAttribute('aria-invalid')) validateField(event.target);
     if (statusKey && !busy) {
       statusKey = '';
       translate();
@@ -80,14 +98,12 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
-    const fields = ['name', 'email', 'message'];
-    const payload = {};
-    for (const field of fields) {
-      const input = form.elements.namedItem(field);
-      payload[field] = input.value.trim();
-      input.setCustomValidity(payload[field] ? '' : words().required);
+    const invalid = fields.filter(input => !validateField(input));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
     }
-    if (!form.reportValidity()) return;
+    const payload = Object.fromEntries(fields.map(input => [input.name, input.value.trim()]));
     payload.website = form.elements.namedItem('_honey').value;
 
     if (payload.website) return;
@@ -116,7 +132,7 @@
         statusKey = 'activation';
       } else if (response.ok && (available ? result.accepted === true : result.success === true || result.success === 'true')) {
         statusKey = 'sent';
-        if (fields.every(field => form.elements.namedItem(field).value.trim() === payload[field])) form.reset();
+        if (fields.every(input => input.value.trim() === payload[input.name])) form.reset();
       } else {
         statusKey = 'error';
       }
@@ -128,4 +144,6 @@
       translate();
     }
   });
+  // The HTML keeps browser validation when the enhancement is unavailable.
+  form.noValidate = true;
 })();

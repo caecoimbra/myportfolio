@@ -322,10 +322,22 @@
               <input type="hidden" name="_template" value="table">
               <h3 data-contact-copy="write">Escreva para mim</h3>
               <div class="studio-contact__fields">
-                <label><span data-contact-copy="name">Seu nome</span><input name="name" autocomplete="name" required maxlength="100"></label>
-                <label><span data-contact-copy="email">Seu e-mail</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+                <div class="contact-field">
+                  <label for="contact-name" data-contact-copy="name">Seu nome</label>
+                  <input id="contact-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error">
+                  <small id="contact-name-error" hidden></small>
+                </div>
+                <div class="contact-field">
+                  <label for="contact-email" data-contact-copy="email">Seu e-mail</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+" aria-describedby="contact-email-error">
+                  <small id="contact-email-error" hidden></small>
+                </div>
               </div>
-              <label><span data-contact-copy="message">Mensagem</span><textarea name="message" rows="4" required maxlength="4000"></textarea></label>
+              <div class="contact-field">
+                <label for="contact-message" data-contact-copy="message">Mensagem</label>
+                <textarea id="contact-message" name="message" rows="4" required maxlength="4000" aria-describedby="contact-message-error"></textarea>
+                <small id="contact-message-error" hidden></small>
+              </div>
               <div hidden aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off" aria-label="Website"></div>
               <button class="studio-contact__submit" type="submit"><span data-submit-label>Enviar</span><span aria-hidden="true">↗</span></button>
               <p role="status" aria-live="polite" class="studio-contact__status"></p>

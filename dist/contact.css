@@ -94,7 +94,9 @@
 #copy-email[data-copied] svg:last-child { display: block; color: var(--accent); }
 .studio-contact__form { min-width: 0; }
 .studio-contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.studio-contact__form label { display: grid; gap: .35rem; margin-bottom: .9rem; color: var(--muted); font-size: .86rem; }
+.contact-field { display: grid; align-content: start; gap: .35rem; min-width: 0; margin-bottom: .9rem; }
+.contact-field label { color: var(--muted); font-size: .86rem; }
+.contact-field small { color: var(--accent); font-size: .8rem; }
 .studio-contact__form :is(input,textarea) {
   width: 100%; min-width: 0; padding: .65rem .8rem;
   background: var(--surface); color: var(--text);
@@ -104,6 +106,7 @@
 }
 .studio-contact__form textarea { resize: vertical; min-height: 6rem; }
 .studio-contact__form :is(input,textarea):focus-visible { border-color: var(--accent); }
+.contact-field :is(input,textarea)[aria-invalid="true"] { border-color: var(--accent); box-shadow: inset 2px 0 var(--accent); }
 .studio-contact__submit {
   display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem;
   min-height: 44px; padding: .55rem 1.15rem; border: 0; border-radius: .25rem;
