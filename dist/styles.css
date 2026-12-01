@@ -387,6 +387,30 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
   background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 5px;
   padding: .35rem .7rem; min-height: 38px; font: 500 .75rem var(--mono); cursor: pointer;
 }
+#xray-toggle { position: relative; }
+@media (forced-colors: none) {
+  #xray-toggle {
+    box-shadow: 0 0 .85rem color-mix(in srgb, var(--accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  }
+}
+@property --xray-glint-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-composite: exclude) {
+    #xray-toggle[data-glint][aria-expanded='false']::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: conic-gradient(from var(--xray-glint-angle), transparent 0 274deg, var(--secondary) 324deg, var(--accent) 343deg, transparent);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude; opacity: .76;
+      animation: xray-glint-orbit 5.6s linear infinite;
+    }
+    @keyframes xray-glint-orbit { to { --xray-glint-angle: 360deg; } }
+  }
+}
 #xray-panel, #xray-error:not(:empty) {
   position: fixed; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom));
   z-index: 100; border: 1px solid var(--secondary); border-radius: 10px; padding: .85rem 1rem;

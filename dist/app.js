@@ -284,6 +284,15 @@ async function openXray(source) {
 }
 if (xrayToggle) {
   xrayToggle.hidden = false;
+  if ('IntersectionObserver' in window) {
+    let visible = false;
+    const updateGlint = () => xrayToggle.toggleAttribute('data-glint', visible && !document.hidden);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      updateGlint();
+    }, {threshold: .25}).observe(xrayToggle);
+    document.addEventListener('visibilitychange', updateGlint);
+  }
   xrayToggle.addEventListener('click', () => {
     if (xrayToggle.getAttribute('aria-expanded') === 'true') document.querySelector('#xray-panel button').click();
     else openXray(xrayToggle);
