@@ -128,7 +128,7 @@
 }
 .github-pulse__header, .github-pulse__footer { justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
 .github-pulse__header h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
-.github-pulse__header a { min-height: 2.75rem; color: var(--accent); }
+.github-pulse__header a { min-height: 2.75rem; gap: .6rem; color: var(--accent); }
 .github-pulse [data-pulse-summary] { margin-top: .35rem; color: var(--muted); font-size: .95rem; }
 .github-pulse [data-pulse-status]:not(:empty) { margin-top: .75rem; }
 .github-pulse [data-pulse-load] { min-height: 2.75rem; color: var(--accent); }
