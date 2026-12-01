@@ -59,6 +59,29 @@
 .genesis .coin__back { display: block; padding: 4%; }
 .coin-photo { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
 
+/* Both faces share the flip's angle so the highlight retraces its path on reversal. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (opacity: sin(90deg)) and (mask-composite: exclude) {
+    .genesis[data-play='scroll'] .coin__face::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      border-radius: 50%;
+      background: conic-gradient(from -65deg, transparent 0 5deg, var(--accent) 27deg,
+        var(--text) 43deg, var(--accent) 59deg, transparent 84deg);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: clamp(0, calc(1.4 * sin(var(--coin-angle)) - .25), 1);
+      transform: rotate(var(--coin-angle));
+      pointer-events: none;
+    }
+    .genesis[data-play='scroll'] .coin__back::before {
+      transform: scaleX(-1) rotate(var(--coin-angle));
+    }
+  }
+}
+
 .genesis__medallion:has(.coin:focus-visible) { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 50%; }
 .genesis__narrative { grid-area: story; min-width: 0; }
 .genesis__services { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }
