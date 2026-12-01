@@ -7,7 +7,7 @@
     pt: {
       title: 'Contato', direct: 'E-mail', site: 'Site', soon: 'Domínio próprio em breve',
       write: 'Escreva para mim', name: 'Seu nome', email: 'Seu e-mail', message: 'Mensagem',
-      social: 'Redes', language: 'Idioma', send: 'Enviar',
+      social: 'Redes', language: 'Idioma', send: 'Enviar mensagem', retry: 'Tentar novamente',
       sending: 'Enviando…', sent: 'Mensagem enviada. Obrigado pelo contato!',
       error: 'O envio não foi confirmado. Sua mensagem continua aqui.',
       limited: 'O serviço recebeu muitas mensagens. Tente novamente mais tarde.',
@@ -19,7 +19,7 @@
     en: {
       title: 'Contact', direct: 'Email', site: 'Website', soon: 'Custom domain coming soon',
       write: 'Send me a message', name: 'Your name', email: 'Your email', message: 'Message',
-      social: 'Social', language: 'Language', send: 'Send',
+      social: 'Social', language: 'Language', send: 'Send message', retry: 'Try again',
       sending: 'Sending…', sent: 'Message sent. Thank you for getting in touch!',
       error: 'The message could not be confirmed. Your text is still here.',
       limited: 'The service has received too many messages. Please try again later.',
@@ -57,7 +57,7 @@
     section.querySelectorAll('[data-contact-copy]').forEach(node => {
       node.textContent = text[node.dataset.contactCopy];
     });
-    label.textContent = busy ? text.sending : text.send;
+    label.textContent = busy ? text.sending : statusKey === 'error' ? text.retry : text.send;
     status.textContent = text[statusKey] || '';
     fields.filter(input => input.hasAttribute('aria-invalid')).forEach(validateField);
   }
