@@ -10,10 +10,12 @@ const reducedMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'
 let selectedProject = projectButtons[0].dataset.projectChoice;
 let requestedView = 'cards';
 let coverTransition;
+let wheelTurn;
+let cardEntrance;
 
 function clearProjectAnimations() {
-  wheelFace.classList.remove('is-turning');
-  for (const card of projectCards) card.classList.remove('is-entering');
+  wheelTurn?.cancel();
+  cardEntrance?.cancel();
 }
 
 function updateProjectsView(view) {
@@ -71,7 +73,6 @@ for (const card of projectCards) {
   card.addEventListener('focusin', event => {
     if (event.target.matches(':focus-visible')) chooseCard();
   });
-  card.addEventListener('animationend', () => card.classList.remove('is-entering'));
 }
 for (const button of projectButtons) {
   button.addEventListener('click', () => {
@@ -81,15 +82,16 @@ for (const button of projectButtons) {
     globalThis.playPortfolioCue?.('wheel');
     if (!reducedMotion?.matches) {
       const activeCard = projectCards.find(card => card.dataset.project === selectedProject);
-      void wheelFace.offsetWidth;
-      void activeCard.offsetWidth;
-      wheelFace.classList.add('is-turning');
-      activeCard.classList.add('is-entering');
+      wheelTurn = wheelFace.animate?.([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], {
+        duration: 650, easing: 'ease-in-out',
+      });
+      cardEntrance = activeCard.animate?.([
+        { opacity: 0, transform: 'translateY(12px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ], { duration: 400, easing: 'ease-out' });
     }
   });
 }
-wheelFace.addEventListener('animationend', () => wheelFace.classList.remove('is-turning'));
-wheelFace.addEventListener('animationcancel', () => wheelFace.classList.remove('is-turning'));
 reducedMotion?.addEventListener('change', () => {
   clearProjectAnimations();
   if (reducedMotion.matches) coverTransition?.skipTransition();

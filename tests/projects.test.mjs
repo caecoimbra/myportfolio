@@ -75,6 +75,25 @@ test('project cards remain available without JavaScript', () => {
   assert.match(html, /<article class="project-card" data-project="portfolio">/);
 });
 
+test('interrupting a spin cancels both old animations without reading layout', () => {
+  const p = page();
+  const animations = [];
+  for (const node of [p.face, ...p.cards]) {
+    Object.defineProperty(node, 'offsetWidth', { get() { throw Error('Synchronous layout read'); } });
+    node.animate = () => {
+      const animation = { node, cancelled: false, cancel() { this.cancelled = true; } };
+      animations.push(animation);
+      return animation;
+    };
+  }
+  p.views[1].click();
+  p.choices[1].click();
+  p.choices[2].click();
+  assert.deepEqual(animations.map(a => a.node), [p.face, p.cards[1], p.face, p.cards[2]]);
+  assert.deepEqual(animations.map(a => a.cancelled), [true, true, false, false]);
+  assert.equal(p.cards[2].hidden, false);
+});
+
 test('using a card control in the grid selects its matching wheel segment', () => {
   const p = page();
   p.cards[2].listeners.input();
