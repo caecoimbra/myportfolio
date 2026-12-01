@@ -15,19 +15,15 @@
   const periodGroup = root.querySelector('.periods');
   const buttons = root.querySelectorAll('.period-choice');
   const sliderGrid = root.querySelector('.slider-grid');
-  const sliderHandle = root.querySelector('.slider-handle');
-  const sliderDust = root.querySelector('.slider-dust');
   const drawerLine = root.querySelector('.drawer-line');
   const haloControl = root.querySelector('.halo-control');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const touchInput = window.matchMedia('(pointer: coarse)');
   root.style.setProperty('--travel-duration', `${timing.travel}ms`);
   root.style.setProperty('--connector-duration', `${timing.connector}ms`);
-  let trailFrame = null;
   let selectedPeriod = 0;
   let displayedPeriod = 0;
   let handlePeriod = 0;
-  let sparkleCount = 0;
   let drawerPhase = 'open';
   let departureTimer;
   let arrivalTimer;
@@ -67,34 +63,9 @@
     haloControl.textContent = root.classList.contains('halo-paused') ? copy.timelineResume : copy.timelinePause;
   }
 
-  function showTrail() {
-    if (trailFrame !== null) cancelAnimationFrame(trailFrame);
-    if (reducedMotion.matches) return;
-    let previousX = null;
-    let previousTime = 0;
-    const until = performance.now() + timing.travel + 40;
-    const gridLeft = sliderGrid.getBoundingClientRect().left;
-    function draw(now) {
-      if (reducedMotion.matches) { trailFrame = null; return; }
-      const rect = sliderHandle.getBoundingClientRect();
-      const x = rect.left + rect.width / 2 - gridLeft;
-      if (previousX === null) previousX = x;
-      if (Math.abs(x - previousX) >= 1.5 && now - previousTime >= 35) {
-        const sparkle = document.createElement('span');
-        sparkle.className = 'sparkle';
-        sparkle.style.left = `${x}px`;
-        sparkle.style.setProperty('--size', `${4 + sparkleCount % 2}px`);
-        sparkle.style.setProperty('--rise', `${8 + sparkleCount % 3 * 3}px`);
-        sliderDust.appendChild(sparkle);
-        setTimeout(() => sparkle.remove(), 950);
-        sparkleCount++;
-        previousX = x;
-        previousTime = now;
-      }
-      if (now < until) trailFrame = requestAnimationFrame(draw);
-      else trailFrame = null;
-    }
-    trailFrame = requestAnimationFrame(draw);
+  function moveHandle(index) {
+    handlePeriod = index;
+    sliderGrid.style.setProperty('--period-index', index);
   }
 
   function openDrawer(index, immediate = false) {
@@ -114,9 +85,7 @@
   function travelToSelectedPeriod() {
     if (selectedPeriod === handlePeriod) { openDrawer(selectedPeriod); return; }
     drawerPhase = 'travelling';
-    handlePeriod = selectedPeriod;
-    sliderHandle.style.left = `${selectedPeriod * 25}%`;
-    showTrail();
+    moveHandle(selectedPeriod);
     clearTimeout(arrivalTimer);
     arrivalTimer = setTimeout(() => openDrawer(selectedPeriod), timing.travel);
   }
@@ -129,8 +98,7 @@
         clearTimeout(departureTimer);
         clearTimeout(arrivalTimer);
         clearTimeout(revealTimer);
-        handlePeriod = index;
-        sliderHandle.style.left = `${index * 25}%`;
+        moveHandle(index);
         openDrawer(index);
       } else if (drawerPhase === 'travelling') {
         travelToSelectedPeriod();
@@ -154,12 +122,9 @@
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
     clearTimeout(revealTimer);
-    if (trailFrame !== null) cancelAnimationFrame(trailFrame);
     root.classList.add('is-following-scroll');
-    const moved = index !== handlePeriod;
-    selectedPeriod = handlePeriod = index;
-    sliderHandle.style.left = `${index * 25}%`;
-    if (moved) showTrail();
+    selectedPeriod = index;
+    moveHandle(index);
     openDrawer(index, true);
     selectPeriod(index);
     scrollReveal?.cancel();
@@ -201,8 +166,7 @@
     clearTimeout(departureTimer);
     clearTimeout(arrivalTimer);
     clearTimeout(revealTimer);
-    handlePeriod = selectedPeriod;
-    sliderHandle.style.left = `${selectedPeriod * 25}%`;
+    moveHandle(selectedPeriod);
     openDrawer(selectedPeriod);
   });
   updateLanguage();

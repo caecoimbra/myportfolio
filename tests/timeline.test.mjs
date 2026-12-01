@@ -41,10 +41,10 @@ function createTimeline({ reduced = false, touch = false, layout } = {}) {
     addEventListener(type, callback) { this.click = callback; },
   }));
   const line = { style: { left: '0%' }, classList: classes(['is-open']) };
-  const handle = { style: { left: '0%' } };
+  const grid = { style: { '--period-index': 0, setProperty(key, value) { this[key] = value; } } };
   const halo = { textContent: '', addEventListener(type, callback) { this.click = callback; } };
   const group = { attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } };
-  const elements = { '.featured': panel, '.time-range': range, '.periods': group, '.slider-grid': { getBoundingClientRect: () => ({ left: 0 }) }, '.slider-handle': handle, '.slider-dust': {}, '.drawer-line': line, '.halo-control': halo };
+  const elements = { '.featured': panel, '.time-range': range, '.periods': group, '.slider-grid': grid, '.drawer-line': line, '.halo-control': halo };
   const root = {
     classList: classes(), hidden: true, style: { setProperty(key, value) { this[key] = value; } },
     querySelector: selector => elements[selector], querySelectorAll: () => buttons,
@@ -92,7 +92,7 @@ function createTimeline({ reduced = false, touch = false, layout } = {}) {
     time = target;
   }
   function setLanguage(language) { context.language = language; listeners['portfolio:languagechange'](); }
-  return { buttons, range, panel, line, handle, fields, motion, root, halo, fallback, group, advance, setLanguage, scene, scrolls };
+  return { buttons, range, panel, line, grid, fields, motion, root, halo, fallback, group, advance, setLanguage, scene, scrolls };
 }
 
 test('the slider replaces a readable fallback only after initialization', () => {
@@ -109,9 +109,9 @@ test('the drawer closes before the light travels and opens at the chosen period'
   page.buttons[1].click();
   assert.equal(page.panel.classList.contains('is-open'), false);
   assert.equal(page.line.classList.contains('is-open'), false);
-  assert.equal(page.handle.style.left, '0%');
+  assert.equal(page.grid.style['--period-index'], 0);
   page.advance(400);
-  assert.equal(page.handle.style.left, '25%');
+  assert.equal(page.grid.style['--period-index'], 1);
   page.advance(800);
   assert.equal(page.fields.strong.textContent, 'Minha base técnica na Trybe');
   assert.equal(page.line.classList.contains('is-open'), true);
@@ -127,7 +127,7 @@ test('a compact phone pins the controls after the introduction only when the epi
   assert.equal(phone.scene.enabled(), true);
   phone.buttons[4].click();
   assert.equal(phone.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
-  assert.equal(phone.handle.style.left, '100%');
+  assert.equal(phone.grid.style['--period-index'], 4);
   assert.deepEqual(phone.scrolls, [850]);
   const short = createTimeline({ layout: { ...layout, height: 350 } });
   assert.equal(short.scene.enabled(), false);
@@ -142,7 +142,7 @@ test('range input and rapid changes settle on the most recent selection', () => 
   page.range.value = '4';
   page.range.listeners.input();
   page.advance(250);
-  assert.equal(page.handle.style.left, '100%');
+  assert.equal(page.grid.style['--period-index'], 4);
   page.advance(1000);
   assert.equal(page.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
   assert.match(page.fields.p.textContent, /Engenharia de Software/);
@@ -169,11 +169,11 @@ test('reduced motion immediately selects content and can settle an ongoing trans
   page.buttons[4].click();
   page.motion.matches = true;
   page.motion.onChange({ matches: true });
-  assert.equal(page.handle.style.left, '100%');
+  assert.equal(page.grid.style['--period-index'], 4);
   assert.equal(page.fields.strong.textContent, 'Engenharia de Software e um jogo publicado');
   page.advance(2000);
   assert.equal(page.panel.classList.contains('is-open'), true);
   page.buttons[3].click();
-  assert.equal(page.handle.style.left, '75%');
+  assert.equal(page.grid.style['--period-index'], 3);
   assert.equal(page.fields.strong.textContent, 'Front-end na Wexark e na Penumbra Digital');
 });

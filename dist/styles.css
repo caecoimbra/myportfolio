@@ -359,7 +359,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider .halo-control { min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .journey-slider .time-slider { display: flex; flex-direction: column; margin-top: 30px; }
 .journey-slider .slider-rail { position: relative; height: 32px; display: flex; align-items: center; }
-.journey-slider .slider-grid { position: absolute; inset: 0 14px; z-index: 2; pointer-events: none; }
+.journey-slider .slider-grid { position: absolute; inset: 0 14px; z-index: 2; pointer-events: none; container-type: inline-size; }
 .journey-slider .slider-marks, .journey-slider .slider-dust { position: absolute; inset: 0; }
 .journey-slider .slider-marks { z-index: 3; }
 .journey-slider .slider-marks span { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--secondary); transform: translate(-50%, -50%); }
@@ -370,12 +370,33 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider .slider-marks span:nth-child(5) { left: 100%; }
 .journey-slider .drawer-line { position: absolute; z-index: 1; top: 50%; left: 0%; height: 33px; width: 1px; background: var(--accent); opacity: .8; transform: translateX(-50%) scaleY(0); transform-origin: top; transition: transform var(--connector-duration) ease-in-out 180ms; }
 .journey-slider .drawer-line.is-open { transform: translateX(-50%) scaleY(1); transition-delay: 0ms; }
-.journey-slider .slider-handle { position: absolute; z-index: 2; top: 50%; left: 0%; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); box-shadow: 0 0 15px var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 25px color-mix(in srgb, var(--accent) 30%, transparent); transform: translate(-50%, -50%); transition: left var(--travel-duration) cubic-bezier(.22,.7,.25,1); }
+.journey-slider .slider-handle {
+  position: absolute; z-index: 2; top: 50%; left: calc(var(--period-index, 0) * 25%);
+  width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 50%;
+  background: var(--surface); transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 25px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+@supports (width: 1cqw) {
+  .journey-slider .slider-handle,
+  .journey-slider .slider-dust::before,
+  .journey-slider .slider-dust::after {
+    left: 0;
+    transform: translate(calc(var(--period-index, 0) * 25cqw - 50%), -50%);
+    transition: transform var(--travel-duration) cubic-bezier(.22,.7,.25,1);
+  }
+  /* Two permanent lights follow the same target with a slight lag. Both settle
+     underneath the marker and reverse naturally when a gesture changes direction. */
+  .journey-slider .slider-dust::before,
+  .journey-slider .slider-dust::after {
+    content: ''; position: absolute; top: 50%; width: 10px; height: 4px;
+    border-radius: 50%; background: var(--accent); opacity: .85;
+    box-shadow: 0 0 6px var(--accent); transition-delay: 55ms;
+  }
+  .journey-slider .slider-dust::after { width: 4px; height: 3px; opacity: .55; transition-delay: 105ms; }
+}
 .journey-slider .slider-handle::after { content: ''; position: absolute; inset: -6px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%; animation: timeline-halo 2.8s ease-in-out infinite; }
 .journey-slider.halo-paused .slider-handle::after { animation-play-state: paused; }
 @keyframes timeline-halo { 0%, 100% { transform: scale(.95); opacity: .55; box-shadow: 0 0 3px var(--accent); } 50% { transform: scale(1.1); opacity: .95; box-shadow: 0 0 10px var(--accent); } }
-.journey-slider .sparkle { position: absolute; top: 50%; width: var(--size); height: var(--size); border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); pointer-events: none; animation: timeline-dust 800ms ease-out forwards; }
-@keyframes timeline-dust { from { opacity: .9; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, calc(-50% - var(--rise))) scale(.3); } }
 .journey-slider .time-range { appearance: none; -webkit-appearance: none; position: relative; z-index: 1; display: block; width: 100%; height: 32px; margin: 0; background: transparent; cursor: grab; touch-action: pan-y; }
 .journey-slider .time-range:active { cursor: grabbing; }
 .journey-slider .time-range::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
@@ -411,7 +432,7 @@ h2 { font-size: clamp(32px, 3.25vw, 45px); font-weight: 500; line-height: 1.16; 
 .journey-slider .featured.is-open .frame-bottom-left, .journey-slider .featured.is-open .frame-bottom-right { transform: scaleX(1); transition-duration: var(--frame-bottom-duration); transition-delay: calc(var(--frame-top-duration) + var(--frame-side-duration)); }
 .journey-slider .featured strong { margin: 8px 0; }
 .journey-slider button:focus-visible, .journey-slider summary:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .journey-slider .slider-handle, .journey-slider .drawer-line, .journey-slider .drawer-content, .journey-slider .drawer-frame span, .journey-slider .featured::before { transition: none; } .journey-slider .slider-handle::after { animation: none; } .journey-slider .sparkle, .journey-slider .halo-control { display: none; } }
+@media (prefers-reduced-motion: reduce) { .journey-slider .slider-handle, .journey-slider .drawer-line, .journey-slider .drawer-content, .journey-slider .drawer-frame span, .journey-slider .featured::before { transition: none; } .journey-slider .slider-handle::after { animation: none; } .journey-slider .slider-dust, .journey-slider .halo-control { display: none; } }
 
 /* Keep the reading panel in view for the length of its scroll range. */
 .journey { padding-block: 0; }
