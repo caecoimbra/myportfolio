@@ -21,9 +21,14 @@ export async function getPulse(context, { cache = globalThis.caches?.default, no
     const fresh = await load(now);
     if (cache) context.waitUntil(cache.put(key, json(fresh, day)));
     return json(fresh, hour);
-  } catch {
+  } catch (error) {
     if (age >= 0 && age < day) return json(calendar, Math.min(60, day - age));
-    return Response.json({ available: false }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
+    const reason = /^(GitHub HTTP \d{3}|Invalid contribution day|Incomplete contribution calendar|Unexpected calendar size)$/.test(error.message)
+      ? error.message : error.name;
+    console.warn('GitHub Pulse refresh failed:', error.message);
+    return Response.json({ available: false }, {
+      status: 503, headers: { 'Cache-Control': 'no-store', 'X-Pulse-Status': reason }
+    });
   }
 }
 
