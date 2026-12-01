@@ -117,6 +117,16 @@
   --led-key: #b75bff;
   --led-fill: #34eccb;
 }
+.cae-render__lights::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--studio-signal);
+  opacity: 0;
+}
+/* The same open attribute drives the header rail and the masked fan LEDs,
+   whether the reader uses the scroll scene or the native summary control. */
+.genesis:has(.studio-screen[open]) .cae-render__lights::after { opacity: .85; }
 .cae-render__desk > .cae-render__lids {
   position: absolute;
   inset: 11.3238% auto auto 30.4625%;
@@ -128,6 +138,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .cae-render--visible.cae-render--wide .cae-render__lights { animation: studio-rgb 3s linear infinite alternate; }
+  .cae-render__lights::after { transition: opacity 180ms, background-color 280ms; }
   .cae-render--visible[data-shot='desk'] .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
 }
 @media (prefers-reduced-motion: reduce) {

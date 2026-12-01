@@ -118,8 +118,15 @@ function mountStudioScreens(container, language, pageText = translations[languag
     body.scrollTop = reading * (body.scrollHeight - body.clientHeight);
   }
 
+  function prepareOpening(index) {
+    const incoming = panels[index];
+    // Only the lower header has to travel when the drawer above it closes.
+    if (incoming && !incoming.open) incoming.toggleAttribute('data-after-collapse', index > 0 && panels[0].open);
+  }
+
   function select(index) {
     pending = null;
+    prepareOpening(index);
     panels.forEach((panel, position) => { panel.open = position === index; });
   }
 
@@ -188,7 +195,10 @@ function mountStudioScreens(container, language, pageText = translations[languag
       });
     }
     const readManually = () => { readingManually = true; pending = null; };
-    summary.addEventListener('click', readManually);
+    summary.addEventListener('click', () => {
+      readManually();
+      prepareOpening(index);
+    });
     for (const event of ['wheel', 'touchstart', 'focusin']) {
       bodies[index].addEventListener(event, readManually, { passive: true });
     }

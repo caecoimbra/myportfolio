@@ -1,9 +1,22 @@
 .studio-screens {
+  --screen-close-time: 220ms;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: .85rem;
   min-width: 0;
 }
+
+/* The pinned camera has a fixed reading origin. Let the drawers grow down
+   from it instead of vertically centering the stack on every animation frame. */
+@media (min-width: 850px) {
+  .studio-chapter__screens.studio-screens {
+    align-self: start;
+    margin-block-start: clamp(0rem, calc((var(--shot-height, 82svh) - 38rem) / 2), 8rem);
+  }
+}
+
+.genesis { --studio-signal: var(--accent); }
+.genesis:has(.studio-screen[data-screen='services'][open]) { --studio-signal: var(--secondary); }
 
 .studio-screen {
   position: relative;
@@ -24,6 +37,7 @@
 .studio-screen summary::-webkit-details-marker { display: none; }
 .studio-screen summary:focus-visible { outline-offset: 2px; }
 .studio-screen__bar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -33,6 +47,21 @@
   background: color-mix(in srgb, var(--surface-raised) 65%, transparent);
   border-radius: .4rem .4rem 0 0;
 }
+.studio-screen__bar::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -1px 1.05rem;
+  width: 3.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--studio-signal);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--studio-signal) 48%, transparent);
+  opacity: 0;
+  transform: scaleX(.2);
+  transform-origin: left;
+  pointer-events: none;
+}
+.studio-screen[open] .studio-screen__bar::after { opacity: 1; transform: none; }
 .studio-screen__title {
   display: inline-flex;
   align-items: center;
@@ -66,9 +95,9 @@
 }
 .studio-screen__toggle::after { transform: rotate(90deg); }
 .studio-screen[open] .studio-screen__toggle::after { transform: rotate(0); }
-.studio-screen[open], .studio-screen:focus-within { border-color: var(--accent); }
-.studio-screen[open] { box-shadow: inset 2px 0 0 var(--accent), 0 .4rem 1.5rem #0002; }
-.studio-screen[open] .studio-screen__bar { border-bottom-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.studio-screen:focus-within { border-color: var(--accent); }
+.studio-screen[open] { border-color: color-mix(in srgb, var(--studio-signal) 65%, var(--line)); }
+.studio-screen[open] .studio-screen__title { color: var(--studio-signal); }
 .studio-screen__headline {
   display: block;
   padding: 1rem 1.05rem 1.1rem;
@@ -139,7 +168,7 @@
   .studio-screen__headline { padding: .75rem .9rem .9rem; }
   .studio-screen__body { padding-inline: .9rem; font-size: 1rem; }
   .studio-screen__body > .text-link { min-height: 44px; }
-  .studio-chapter[data-scroll-scene] .studio-screens:has(.studio-screen[open]) .studio-screen:not([open]) .studio-screen__headline {
+  .studio-chapter[data-scroll-scene] .studio-screen:not([open]) .studio-screen__headline {
     display: none;
   }
   .studio-chapter[data-scroll-scene] .studio-screen__body {
@@ -148,18 +177,20 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .studio-screen, .studio-screen__bar { transition: border-color 180ms, box-shadow 240ms; }
+  .studio-screen__bar::after { transition: opacity 180ms, transform 280ms cubic-bezier(.2,.7,.25,1); }
   .studio-screen__toggle::after { transition: transform 180ms; }
   @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
     .studio-screen::details-content {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 320ms cubic-bezier(.22,.61,.36,1),
-        content-visibility 320ms allow-discrete;
+      transition: grid-template-rows var(--screen-close-time) cubic-bezier(.22,.61,.36,1),
+        content-visibility var(--screen-close-time) allow-discrete;
     }
     .studio-screen[open]::details-content {
       grid-template-rows: 1fr;
-      transition-duration: 420ms;
+      transition-duration: 340ms;
     }
+    .studio-screen[data-after-collapse][open]::details-content { transition-delay: var(--screen-close-time), 0ms; }
     .studio-screen__body {
       opacity: 0;
       transform: translateY(-4px);
@@ -170,5 +201,6 @@
       transform: translateY(0);
       transition-delay: 70ms;
     }
+    .studio-screen[data-after-collapse][open] .studio-screen__body { transition-delay: calc(var(--screen-close-time) + 30ms); }
   }
 }
