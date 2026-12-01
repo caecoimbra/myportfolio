@@ -45,6 +45,32 @@
 .project-card__notes > p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .projects--presenting .project-card__visual { position: relative; }
+  .projects--presenting :is(.project-card__visual, .project-wheel__face)::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+    color: var(--accent);
+    opacity: 0;
+    animation: project-frame-settle 480ms ease-out;
+  }
+  /* Registration marks briefly frame each cover as the gallery comes into view. */
+  .projects--presenting .project-card__visual::after {
+    --ends: currentColor 16px, transparent 16px calc(100% - 16px), currentColor 0;
+    --across: linear-gradient(to right, var(--ends));
+    --down: linear-gradient(to bottom, var(--ends));
+    background:
+      var(--across) top / 100% 2px, var(--across) bottom / 100% 2px,
+      var(--down) left / 2px 100%, var(--down) right / 2px 100%;
+    background-repeat: no-repeat;
+  }
+  .projects--presenting .project-wheel__face::after { border: 2px solid currentColor; border-radius: inherit; }
+  @keyframes project-frame-settle {
+    0% { opacity: 0; transform: scale(.97); }
+    30% { opacity: .85; }
+    100% { opacity: 0; transform: scale(1); }
+  }
   /* Only the chosen artwork travels. Other controls stay live at their new positions. */
   :root.project-cover-transition { view-transition-name: none; }
   .project-cover-transition .projects[data-view='cards'] [data-selected='true'] .project-card__visual,

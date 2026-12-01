@@ -16,6 +16,7 @@ let cardEntrance;
 function clearProjectAnimations() {
   wheelTurn?.cancel();
   cardEntrance?.cancel();
+  projectsSection.classList.remove('projects--presenting');
 }
 
 function updateProjectsView(view) {
@@ -32,6 +33,7 @@ function updateProjectsView(view) {
 
 function switchProjectsView(view) {
   if (view === requestedView) return;
+  projectsSection.classList.remove('projects--presenting');
   requestedView = view;
   coverTransition?.skipTransition();
   if (!document.startViewTransition || reducedMotion?.matches || projectsSection.dataset.view === view) {
@@ -98,3 +100,9 @@ reducedMotion?.addEventListener('change', () => {
 });
 updateProjectsView(requestedView);
 viewSwitch.hidden = false;
+
+globalThis.observeSectionArrival?.(projectsSection, () => {
+  if (reducedMotion?.matches) return;
+  projectsSection.classList.add('projects--presenting');
+  globalThis.playPortfolioCue?.('gallery', {maxDelay: 160, queueWhileBlocked: false});
+}, () => projectsSection.classList.remove('projects--presenting'));

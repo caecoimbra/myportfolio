@@ -24,7 +24,7 @@ class Element {
   click() { this.listeners.click(); }
 }
 
-function page(browser = {}) {
+function page(browser = {}, runtime = {}) {
   const cards = [new Element({ project: 'poke' }), new Element({ project: 'optica' }), new Element({ project: 'portfolio' })];
   const choices = [new Element({ projectChoice: 'poke' }, 'PokéSlot'), new Element({ projectChoice: 'optica' }, 'Óptica Cidade'), new Element({ projectChoice: 'portfolio' }, 'Portfólio')];
   const views = [new Element({ projectView: 'cards' }), new Element({ projectView: 'wheel' })];
@@ -40,6 +40,7 @@ function page(browser = {}) {
   const nodes = { '#projetos': section, '#projects-view-switch': viewSwitch, '#project-wheel': wheel, '#project-selection-status': status };
   vm.runInNewContext(source, {
     document: { documentElement: new Element(), querySelector: selector => nodes[selector], ...browser },
+    ...runtime,
   });
   return { cards, choices, views, section, wheel, viewSwitch, status, face };
 }
@@ -65,6 +66,33 @@ test('view switch preserves the chosen project and restores both cards', () => {
   assert.deepEqual(p.cards.map(card => card.hidden), [false, false, false]);
   p.views[1].click();
   assert.deepEqual(p.cards.map(card => card.hidden), [true, true, false]);
+});
+
+test('present the covers on arrival and respect view switches and reduced motion', () => {
+  const cues = [];
+  let arrive, leave;
+  const motion = { matches: false, addEventListener() {} };
+  const p = page({}, {
+    matchMedia: () => motion,
+    playPortfolioCue: (name, options) => cues.push([name, options]),
+    observeSectionArrival(section, onEnter, onLeave) { arrive = onEnter; leave = onLeave; },
+  });
+  arrive();
+  assert.ok(p.section.classList.contains('projects--presenting'));
+  assert.equal(cues[0][0], 'gallery');
+  assert.equal(cues[0][1].queueWhileBlocked, false);
+  p.views[1].click();
+  assert.equal(p.section.classList.contains('projects--presenting'), false);
+  assert.equal(cues.length, 1);
+  leave();
+  motion.matches = true;
+  arrive();
+  assert.equal(cues.length, 1);
+  assert.equal(p.section.classList.contains('projects--presenting'), false);
+  leave();
+  motion.matches = false;
+  arrive();
+  assert.equal(cues.length, 2);
 });
 
 test('project cards remain available without JavaScript', () => {

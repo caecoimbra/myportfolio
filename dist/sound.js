@@ -1,5 +1,9 @@
 // [waveform, start Hz, end Hz, duration (s), peak gain, optional onset delay (s)]
 const timbres = {
+  gallery: [
+    ['noise', 1850, 600, .10, .18],
+    ['triangle', 290, 170, .042, .22, .074],
+  ],
   wheel: [
     ['triangle', 760, 190, .034, .52],
     ['sine', 132, 84, .055, .48],

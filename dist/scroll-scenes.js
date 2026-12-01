@@ -1,4 +1,42 @@
 (() => {
+  window.observeSectionArrival = (section, onEnter, onLeave) => {
+    if (!('IntersectionObserver' in window)) return;
+    const header = document.querySelector('.header');
+    let announced = false;
+    let observer;
+
+    function measure() {
+      observer?.disconnect();
+      // Anchor links leave breathing room below the sticky header.
+      const anchorInset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const top = Math.max(header?.offsetHeight || 0, anchorInset);
+      const viewport = document.documentElement.clientHeight - top;
+      const height = section.getBoundingClientRect().height;
+      if (viewport <= 1 || height <= 1) return;
+      // Allow a CSS pixel of rounding: either the section or the reading area fits in full.
+      const threshold = (Math.min(viewport, height) - 1) / height;
+      observer = new IntersectionObserver((entries, source) => {
+        if (source !== observer) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            if (announced) onLeave?.();
+            announced = false;
+          } else if (!announced && entry.intersectionRatio >= threshold && !document.hidden) {
+            announced = true;
+            onEnter();
+          }
+        }
+      }, {rootMargin: `-${top}px 0px 0px`, threshold: [0, threshold]});
+      observer.observe(section);
+    }
+    window.addEventListener('resize', measure, {passive: true});
+    if ('ResizeObserver' in window) {
+      const resize = new ResizeObserver(measure);
+      resize.observe(section);
+      if (header) resize.observe(header);
+    } else measure();
+  };
+
   const scenes = new Set();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0, needsMeasure = true;
