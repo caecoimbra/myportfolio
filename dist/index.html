@@ -267,6 +267,46 @@
       </div>
     </section>
 
+    <section class="scope section shell" id="simulador" aria-labelledby="scope-title">
+      <h2 id="scope-title" data-i18n="scopeTitle">Simulador de escopo</h2>
+      <p class="scope-intro" data-i18n="scopeIntro">Escolha os serviços para ver como seus clientes chegariam até você e o que precisamos preparar.</p>
+      <div class="scope-grid">
+        <div class="scope-choices">
+          <fieldset>
+            <legend data-i18n="scopeChoose">Quais serviços você precisa combinar?</legend>
+            <label><input type="checkbox" name="scope-service" value="site"><span data-i18n="scopeSite">Landing page e SEO local</span></label>
+            <label><input type="checkbox" name="scope-service" value="chat"><span data-i18n="scopeChat">Automação de WhatsApp com IA</span></label>
+            <label><input type="checkbox" name="scope-service" value="ads"><span data-i18n="scopeAds">Gestão de tráfego pago</span></label>
+          </fieldset>
+          <details id="scope-finance">
+            <summary data-i18n="scopeEstimate">Estimar retorno mensal (opcional)</summary>
+            <p data-i18n="scopeAssumptions">Use valores adicionais que você espera para um mês. No investimento, inclua mídia, ferramentas e serviços.</p>
+            <div class="scope-numbers">
+              <label><span data-i18n="scopeLeads">Novos contatos no mês</span><input type="number" min="0" step="1" inputmode="numeric" name="leads"></label>
+              <label><span data-i18n="scopeConversion">Conversão em vendas (%)</span><input type="number" min="0" max="100" step="any" inputmode="decimal" name="conversion"></label>
+              <label><span data-i18n="scopeMargin">Margem por venda (R$)</span><input type="number" min="0" step="any" inputmode="decimal" name="margin"></label>
+              <label><span data-i18n="scopeInvestment">Investimento mensal (R$)</span><input type="number" min="0" step="any" inputmode="decimal" name="investment"></label>
+            </div>
+            <p id="scope-roi" role="status"></p>
+            <label class="scope-include"><input type="checkbox" id="scope-include-roi" disabled><span data-i18n="scopeInclude">Incluir a projeção no pedido</span></label>
+          </details>
+        </div>
+        <div class="scope-sheet">
+          <h3 data-i18n="scopeResult">Seu escopo</h3>
+          <p id="scope-empty" data-i18n="scopeEmpty">Selecione um serviço para ver o percurso e as entregas.</p>
+          <div id="scope-result" hidden>
+            <h4 data-i18n="scopeFlow">Percurso do cliente</h4><ol id="scope-flow"></ol>
+            <h4 data-i18n="scopeDeliveries">Entregas e materiais</h4><dl id="scope-deliveries"></dl>
+            <h4 data-i18n="scopeTiming">Prazo de implantação</h4><p id="scope-timing"></p>
+            <button type="button" id="scope-review" class="button button--accent" data-i18n="scopeReview">Revisar no formulário</button>
+          </div>
+          <p id="scope-notice" role="status"></p>
+          <p id="scope-announcement" class="visually-hidden" role="status"></p>
+        </div>
+      </div>
+      <a class="text-link scope-direct" href="#contato" data-i18n="scopeDirect">Ir direto ao contato</a>
+    </section>
+
     <section class="journey section" id="trajetoria" aria-labelledby="journey-title">
       <div class="shell">
         <div class="journey__intro">

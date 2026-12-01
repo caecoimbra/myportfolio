@@ -1,6 +1,12 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
+    scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver como seus clientes chegariam até você e o que precisamos preparar.',
+    scopeChoose: 'Quais serviços você precisa combinar?', scopeSite: 'Landing page e SEO local', scopeChat: 'Automação de WhatsApp com IA', scopeAds: 'Gestão de tráfego pago',
+    scopeEstimate: 'Estimar retorno mensal (opcional)', scopeAssumptions: 'Use valores adicionais que você espera para um mês. No investimento, inclua mídia, ferramentas e serviços.',
+    scopeLeads: 'Novos contatos no mês', scopeConversion: 'Conversão em vendas (%)', scopeMargin: 'Margem por venda (R$)', scopeInvestment: 'Investimento mensal (R$)', scopeInclude: 'Incluir a projeção no pedido',
+    scopeResult: 'Seu escopo', scopeEmpty: 'Selecione um serviço para ver o percurso e as entregas.', scopeFlow: 'Percurso do cliente', scopeDeliveries: 'Entregas e materiais', scopeTiming: 'Prazo de implantação', scopeReview: 'Revisar no formulário', scopeDirect: 'Ir direto ao contato',
+    scopeLoadError: 'O simulador não carregou. Selecione um serviço para tentar novamente ou vá direto ao contato.',
     commandTitle: 'Comandos', commandSearch: 'Buscar um comando', commandClose: 'Fechar comandos', commandLoading: 'Carregando comandos…', commandFailed: 'Não foi possível carregar os comandos. Feche e abra novamente para tentar.',
     compareTitle: 'Da foto ao avatar', comparePhoto: 'Foto', compareAvatar: 'Avatar', compareHint: 'Arraste a divisória ou escolha um retrato.',
     skip: 'Pular para o conteúdo', navStory: 'Trajetória', navProjects: 'Projetos', studioNav: 'Estúdio', studioMore: 'Saiba mais', studioDescription: 'Caê surge da moeda, vira o rosto e aparece sentado ao computador.', navContact: 'Contato',
@@ -34,6 +40,12 @@ const translations = {
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
+    scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see how customers could reach you and what we would need to prepare.',
+    scopeChoose: 'Which services do you need?', scopeSite: 'Landing page and local SEO', scopeChat: 'AI-assisted WhatsApp automation', scopeAds: 'Paid campaign management',
+    scopeEstimate: 'Estimate monthly return (optional)', scopeAssumptions: 'Use the additional contacts and costs you expect for one month. Include ad spend, tools and service fees in your investment.',
+    scopeLeads: 'New contacts per month', scopeConversion: 'Sales conversion (%)', scopeMargin: 'Margin per sale (BRL)', scopeInvestment: 'Monthly investment (BRL)', scopeInclude: 'Include the projection in my enquiry',
+    scopeResult: 'Your project scope', scopeEmpty: 'Choose a service to see the customer journey and deliverables.', scopeFlow: 'Customer journey', scopeDeliveries: 'Deliverables and materials', scopeTiming: 'Setup timeline', scopeReview: 'Review in contact form', scopeDirect: 'Go straight to contact',
+    scopeLoadError: 'The planner could not load. Select a service to try again or go straight to contact.',
     commandTitle: 'Commands', commandSearch: 'Search commands', commandClose: 'Close commands', commandLoading: 'Loading commands…', commandFailed: 'Could not load commands. Close and reopen to try again.',
     compareTitle: 'From photo to avatar', comparePhoto: 'Photo', compareAvatar: 'Avatar', compareHint: 'Drag the divider or choose a portrait.',
     skip: 'Skip to content', navStory: 'Background', navProjects: 'Projects', studioNav: 'Studio', studioMore: 'About me', studioDescription: 'Caê emerges from the coin, turns his head and is revealed sitting at his computer.', navContact: 'Contact',
@@ -344,3 +356,26 @@ document.querySelector('#year').textContent = String(new Date().getFullYear());
 setTheme(readPreference('cc-theme', root.dataset.theme));
 setLanguage(language);
 enableCommandPalette();
+
+const scopeSection = document.querySelector('#simulador');
+if (scopeSection) {
+  let loading;
+  const loadScope = () => {
+    loading ??= import('./scope-simulator.js').then(module => {
+      module.mountScope(scopeSection);
+      scopeSection.removeEventListener('focusin', loadScope);
+      scopeSection.removeEventListener('click', loadScope);
+    }).catch(() => {
+      loading = null;
+      scopeSection.querySelector('#scope-notice').textContent = translations[language].scopeLoadError;
+    });
+  };
+  scopeSection.addEventListener('focusin', loadScope);
+  scopeSection.addEventListener('click', loadScope);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); loadScope(); }
+    }, {rootMargin: '350px'});
+    observer.observe(scopeSection);
+  }
+}

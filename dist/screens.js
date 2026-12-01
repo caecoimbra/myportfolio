@@ -72,6 +72,7 @@ function mountStudioScreens(container, language, pageText = translations[languag
     <p>${pageText.servicesIntro}</p>
     <dl class="studio-screen__list">${services}</dl>
     <h3>Hard skills</h3>${groups}
+    <a class="text-link" href="#simulador">${pageText.scopeTitle} <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="#contato">${pageText.servicesContact} <span aria-hidden="true">↗</span></a>`;
 
   // All HTML here comes from the portfolio's own bilingual copy.

@@ -2,6 +2,7 @@ const sections = [
   ['inicio', 'Início', 'Home'],
   ['servicos', 'Estúdio', 'Studio'],
   ['projetos', 'Projetos', 'Projects'],
+  ['simulador', 'Simulador de escopo', 'Project scope planner'],
   ['trajetoria', 'Trajetória', 'Journey'],
   ['contato', 'Contato', 'Contact'],
 ];
