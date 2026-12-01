@@ -2,6 +2,7 @@
 const translations = {
   pt: {
     pulseTitle: 'Pulse do GitHub', pulseIntro: 'Contribuições no meu perfil do GitHub nos últimos seis meses.',
+    pulseRepos: 'Repositórios dos projetos',
     pulseLess: 'Menos', pulseMore: 'Mais', pulseHelp: 'Toque em um dia ou use as setas para explorar o calendário.',
     pulseLoad: 'Carregar calendário', pulseLoading: 'Carregando calendário…', pulseError: 'Calendário indisponível. Você também pode consultar o perfil @caecoimbra.',
     scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver o que seu público poderá fazer e quais materiais precisamos para começar.',
@@ -44,6 +45,7 @@ const translations = {
   },
   en: {
     pulseTitle: 'GitHub Pulse', pulseIntro: 'Contributions on my GitHub profile in the last six months.',
+    pulseRepos: 'Project repositories',
     pulseLess: 'Less', pulseMore: 'More', pulseHelp: 'Tap a day or use the arrow keys to explore the calendar.',
     pulseLoad: 'Load calendar', pulseLoading: 'Loading calendar…', pulseError: 'Calendar unavailable. You can also visit the @caecoimbra profile.',
     scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see what people could do and what materials we would need to get started.',
@@ -521,6 +523,28 @@ if (scopeSection) {
 
 const pulseSection = document.querySelector('#github-pulse');
 if (pulseSection) {
+  const repos = pulseSection.querySelector('.github-pulse__repos');
+  const list = repos.querySelector('ul');
+  for (const card of document.querySelectorAll('#projetos [data-project]')) {
+    const source = card.querySelector('a[data-project-repo][href]:not([hidden], [aria-disabled="true"])');
+    const title = card.querySelector('h3');
+    if (!source || !title) continue;
+    const link = document.createElement('a');
+    link.href = source.href;
+    link.target = source.target;
+    link.rel = source.rel;
+    const label = document.createElement('span');
+    label.textContent = title.textContent;
+    if (title.dataset.i18n) label.dataset.i18n = title.dataset.i18n;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↗';
+    link.append(label, arrow);
+    const item = document.createElement('li');
+    item.append(link);
+    list.append(item);
+  }
+  repos.hidden = !list.childElementCount;
   const button = pulseSection.querySelector('[data-pulse-load]');
   const notice = pulseSection.querySelector('[data-pulse-status]');
   let pending = false;

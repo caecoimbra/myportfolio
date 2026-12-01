@@ -75,11 +75,26 @@
   }
 }
 .github-pulse {
+  container-type: inline-size;
   margin-top: clamp(2.5rem, 6vw, 5rem);
   padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid var(--line);
   border-radius: .5rem;
   background: var(--surface);
+}
+.github-pulse__calendar { min-width: 0; }
+.github-pulse__repos { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.github-pulse__repos h4 { margin: 0 0 .35rem; color: var(--secondary); font: 500 .78rem/1.5 var(--mono); }
+.github-pulse__repos a {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  min-height: 44px; font-size: .94rem; overflow-wrap: anywhere; border-bottom: 1px solid var(--line);
+}
+.github-pulse__repos a span[aria-hidden], .github-pulse__repos a:is(:hover, :focus-visible) { color: var(--accent); }
+@container (min-width: 64rem) {
+  .github-pulse__body:has(.github-pulse__repos:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 12.5rem; gap: 1.5rem;
+  }
+  .github-pulse__repos { align-self: start; padding: 0 0 0 1rem; border-top: 0; border-left: 1px solid var(--line); }
 }
 .github-pulse__header, .github-pulse__footer, .github-pulse__legend, .github-pulse__scale {
   display: flex;
