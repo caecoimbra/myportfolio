@@ -14,6 +14,7 @@
       social: 'Redes', language: 'Idioma', send: 'Enviar mensagem', retry: 'Tentar novamente',
       sending: 'Enviando…', sent: 'Mensagem enviada. Obrigado pelo contato!',
       error: 'O envio não foi confirmado. Sua mensagem continua aqui.',
+      emailDraft: 'Abrir mensagem no meu e-mail',
       limited: 'O serviço recebeu muitas mensagens. Tente novamente mais tarde.',
       activation: 'O formulário aguarda ativação pelo responsável. Sua mensagem continua aqui. Você também pode entrar em contato pelo e-mail ao lado.',
       nameRequired: 'Digite seu nome.', emailRequired: 'Digite seu e-mail.',
@@ -30,6 +31,7 @@
       social: 'Social', language: 'Language', send: 'Send message', retry: 'Try again',
       sending: 'Sending…', sent: 'Message sent. Thank you for getting in touch!',
       error: 'The message could not be confirmed. Your text is still here.',
+      emailDraft: 'Open this message in my email app',
       limited: 'The service has received too many messages. Please try again later.',
       activation: 'This form is awaiting activation by its owner. Your message is still here. You can also use the email address beside the form.',
       nameRequired: 'Enter your name.', emailRequired: 'Enter your email address.',
@@ -41,6 +43,8 @@
   const button = form.querySelector('button[type="submit"]');
   const label = button.querySelector('[data-submit-label]');
   const status = form.querySelector('[role="status"]');
+  const emailDraft = form.querySelector('[data-contact-draft]');
+  const mailbox = section.querySelector('.contact__email a').getAttribute('href');
   const fields = ['name', 'email', 'whatsapp', 'message'].map(name => form.elements.namedItem(name));
   const group = form.querySelector('#contact-preferences');
   const choices = [...group.querySelectorAll('input[type="checkbox"]')];
@@ -103,6 +107,14 @@
     });
     label.textContent = busy ? text.sending : statusKey === 'error' ? text.retry : text.send;
     status.textContent = text[statusKey] || '';
+    emailDraft.hidden = !['error', 'limited', 'activation'].includes(statusKey);
+    if (emailDraft.hidden) emailDraft.removeAttribute('href');
+    else {
+      const details = fields.filter(input => input.name !== 'message' && !input.disabled)
+        .map(input => text[input.name] + ': ' + input.value.trim());
+      const body = [...details, '', form.elements.message.value].join('\r\n');
+      emailDraft.href = mailbox + '?subject=' + encodeURIComponent(text.subject) + '&body=' + encodeURIComponent(body);
+    }
     fields.filter(input => input.hasAttribute('aria-invalid')).forEach(validateField);
     if (!groupError.hidden) validatePreferences();
   }
