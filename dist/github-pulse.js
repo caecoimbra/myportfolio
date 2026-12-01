@@ -1,4 +1,4 @@
-const dayMs = 86400000;
+import { calendarRange, dayMs } from './github-pulse-range.js';
 
 function dateOf(day) {
   return new Date(day + 'T00:00:00Z');
@@ -9,7 +9,8 @@ function validCalendar(calendar) {
   const age = Date.now() - Date.parse(calendar.updatedAt);
   if (!(age >= 0 && age <= dayMs)) return false;
   const { days, from, to, total } = calendar;
-  if (!days.length || days.length > 367 || days[0].date !== from || days.at(-1).date !== to) return false;
+  const expected = calendarRange(new Date(calendar.updatedAt));
+  if (from !== expected.from || to !== expected.to || days[0]?.date !== from || days.at(-1)?.date !== to) return false;
   const first = dateOf(from).getTime();
   return days.every((day, index) => dateOf(day.date).getTime() === first + index * dayMs
     && Number.isSafeInteger(day.count) && day.count >= 0
@@ -32,7 +33,7 @@ async function loadCalendar(url) {
 }
 
 export async function mountPulse(section) {
-  const calendar = await loadCalendar('/api/github-pulse').catch(() => loadCalendar('/data/github-pulse.json'));
+  const calendar = await loadCalendar('/api/github-pulse?period=6m').catch(() => loadCalendar('/data/github-pulse.json?period=6m'));
   const { days } = calendar;
   const dates = days.map(day => dateOf(day.date));
   const offset = dates[0].getUTCDay();
@@ -97,7 +98,7 @@ export async function mountPulse(section) {
       const noun = en ? (count === 1 ? 'contribution' : 'contributions') : (count === 1 ? 'contribuição' : 'contribuições');
       return number.format(count) + ' ' + noun;
     }
-    summary.textContent = contributions(calendar.total) + ' · ' + shortDate.formatRange(dates[0], dates.at(-1));
+    summary.textContent = contributions(calendar.total) + (en ? ' in the last six months' : ' nos últimos seis meses') + ' · ' + shortDate.formatRange(dates[0], dates.at(-1));
     updated.textContent = (en ? 'Updated ' : 'Atualizado em ') + timestamp.format(new Date(calendar.updatedAt)) + ' (UTC)';
     for (const heading of months) {
       heading.cell.textContent = heading.cell.colSpan >= 2 ? month.format(heading.date).replace('.', '') : '';

@@ -93,7 +93,7 @@
 .github-pulse [data-pulse-load] { min-height: 2.75rem; color: var(--accent); }
 .github-pulse__scroll {
   --pulse-axis: 2.5rem;
-  --pulse-cell: 1rem;
+  --pulse-cell: clamp(1rem, 2.3vw, 1.75rem);
   margin-block: 1rem .75rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -101,8 +101,7 @@
   scrollbar-color: var(--line) var(--surface);
 }
 .github-pulse table {
-  width: 100%;
-  min-width: calc(var(--pulse-axis) + var(--pulse-weeks) * var(--pulse-cell));
+  width: calc(var(--pulse-axis) + var(--pulse-weeks) * var(--pulse-cell));
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;

@@ -11,16 +11,18 @@ function json(calendar, maxAge) {
 
 export async function getPulse(context, { cache = globalThis.caches?.default, now = new Date(), load = fetchCalendar } = {}) {
   // One entry per deployment, regardless of the query or visitor's headers.
-  const key = new URL('/.portfolio-cache/github-pulse-v1', context.request.url).href;
+  const key = new URL('/.portfolio-cache/github-pulse-six-months', context.request.url).href;
   const stored = await cache?.match(key);
   const calendar = stored && await stored.json();
   const age = calendar ? Math.floor((+now - Date.parse(calendar.updatedAt)) / 1000) : Infinity;
-  if (age >= 0 && age < hour) return json(calendar, hour - age);
+  const today = now.toISOString().slice(0, 10);
+  const untilMidnight = day - (now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds());
+  if (age >= 0 && age < hour && calendar.to === today) return json(calendar, Math.min(hour - age, untilMidnight));
 
   try {
     const fresh = await load(now);
     if (cache) context.waitUntil(cache.put(key, json(fresh, day)));
-    return json(fresh, hour);
+    return json(fresh, Math.min(hour, untilMidnight));
   } catch (error) {
     if (age >= 0 && age < day) return json(calendar, Math.min(60, day - age));
     const reason = /^(GitHub HTTP \d{3}|Invalid contribution day|Incomplete contribution calendar|Unexpected calendar size)$/.test(error.message)

@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { calendarRange, fetchCalendar, parseCalendar } from '../lib/github-pulse.js';
+import { calendarRange } from '../dist/github-pulse-range.js';
+import { fetchCalendar, parseCalendar } from '../lib/github-pulse.js';
 import { getPulse } from '../functions/api/github-pulse.js';
 
 const snapshot = JSON.parse(await readFile(new URL('../dist/data/github-pulse.json', import.meta.url)));
 const updated = new Date(snapshot.updatedAt);
 const dayMs = 86_400_000;
 
-test('the anonymous calendar covers every UTC day in the previous 12 months', async () => {
-  assert.deepEqual(calendarRange(new Date('2024-02-29')), { from: '2023-03-01', to: '2024-02-29' });
-  assert.deepEqual(calendarRange(new Date('2025-02-28')), { from: '2024-02-29', to: '2025-02-28' });
+test('six rolling months include today and clamp the cutoff to the last day of shorter months', () => {
+  for (const [to, from] of [
+    ['2024-02-29', '2023-08-30'], ['2024-08-31', '2024-03-01'],
+    ['2025-08-30', '2025-03-01'], ['2025-03-31', '2024-10-01'],
+    ['2026-12-01', '2026-06-02']
+  ]) assert.deepEqual(calendarRange(new Date(to + 'T23:59:59Z')), { from, to });
+});
+
+test('the anonymous calendar covers every UTC day in the previous six months', async () => {
   assert.deepEqual(calendarRange(updated), { from: snapshot.from, to: snapshot.to });
   assert.equal(snapshot.days.length, (Date.parse(snapshot.to) - Date.parse(snapshot.from)) / dayMs + 1);
   assert.equal(snapshot.total, snapshot.days.reduce((sum, day) => sum + day.count, 0));
@@ -31,7 +38,7 @@ test('the anonymous calendar covers every UTC day in the previous 12 months', as
 });
 
 test('the cache serves one profile, refreshes hourly and expires outage data after 24 hours', async () => {
-  const key = 'https://portfolio.example/.portfolio-cache/github-pulse-v1';
+  const key = 'https://portfolio.example/.portfolio-cache/github-pulse-six-months';
   const context = { request: new Request('https://portfolio.example/api/github-pulse?login=other'), waitUntil: promise => promise };
   const cache = {
     match: url => { assert.equal(url, key); return Response.json(snapshot); },
@@ -57,4 +64,17 @@ test('the cache serves one profile, refreshes hourly and expires outage data aft
   assert.equal((await get(86399, true)).headers.get('Cache-Control'), 'public, max-age=1');
   assert.equal((await get(86400, true)).status, 503);
   assert.equal((await get(-10, true)).status, 503);
+});
+
+test('a cached calendar refreshes when the UTC date changes', async () => {
+  const previous = { ...snapshot, updatedAt: snapshot.to + 'T23:59:00Z' };
+  const cache = { match: () => Response.json(previous), put: async () => {} };
+  const context = { request: new Request('https://example.org/api/github-pulse'), waitUntil() {} };
+  let refreshes = 0;
+  const load = async () => { refreshes++; return snapshot; };
+  const get = delay => getPulse(context, { cache, now: new Date(Date.parse(previous.updatedAt) + delay), load });
+  assert.equal((await get(1000)).headers.get('Cache-Control'), 'public, max-age=59');
+  assert.equal(refreshes, 0);
+  await get(60000);
+  assert.equal(refreshes, 1);
 });

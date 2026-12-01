@@ -1,7 +1,7 @@
 // Os textos e o estado de apresentação ficam separados da estrutura HTML e do CSS.
 const translations = {
   pt: {
-    pulseTitle: 'Pulse do GitHub', pulseIntro: 'Contribuições registradas no meu perfil do GitHub.',
+    pulseTitle: 'Pulse do GitHub', pulseIntro: 'Contribuições no meu perfil do GitHub nos últimos seis meses.',
     pulseLess: 'Menos', pulseMore: 'Mais', pulseHelp: 'Toque em um dia ou use as setas para explorar o calendário.',
     pulseLoad: 'Carregar calendário', pulseLoading: 'Carregando calendário…', pulseError: 'Calendário indisponível. Você também pode consultar o perfil @caecoimbra.',
     scopeTitle: 'Simulador de escopo', scopeIntro: 'Escolha os serviços para ver o que seu público poderá fazer e quais materiais precisamos para começar.',
@@ -43,7 +43,7 @@ const translations = {
     appearanceLabel: 'Escolher aparência', menuOpen: 'Abrir navegação', menuClose: 'Fechar navegação', copyLabel: 'Copiar endereço de e-mail', emailLabel: 'Enviar e-mail para Caetano', copied: 'E-mail copiado.', copyFallback: 'Copie:', pageTitle: 'Caetano Coimbra — Engenharia de software', description: 'Portfólio de Caetano Coimbra. Explore projetos full stack, leia o estudo de caso do PokéSlot e conheça minha trajetória em interfaces, atendimento e liderança.',
   },
   en: {
-    pulseTitle: 'GitHub Pulse', pulseIntro: 'Contributions recorded on my GitHub profile.',
+    pulseTitle: 'GitHub Pulse', pulseIntro: 'Contributions on my GitHub profile in the last six months.',
     pulseLess: 'Less', pulseMore: 'More', pulseHelp: 'Tap a day or use the arrow keys to explore the calendar.',
     pulseLoad: 'Load calendar', pulseLoading: 'Loading calendar…', pulseError: 'Calendar unavailable. You can also visit the @caecoimbra profile.',
     scopeTitle: 'Project scope planner', scopeIntro: 'Choose services to see what people could do and what materials we would need to get started.',
