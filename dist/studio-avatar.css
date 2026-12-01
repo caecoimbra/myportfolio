@@ -141,6 +141,30 @@
   .cae-render__lights::after { transition: opacity 180ms, background-color 280ms; }
   .cae-render--visible[data-shot='desk'] .cae-render__lids { animation: studio-blink 5.8s linear infinite; }
 }
+/* Follow the photographed top bevel, from the near corner toward the panels. */
+@media (min-width: 850px) and (prefers-reduced-motion: no-preference) {
+  .genesis:has(.studio-screen[data-screen='background'][open]) .cae-render[data-shot='desk'] .cae-render__desk::before,
+  .genesis:has(.studio-screen[data-screen='services'][open]) .cae-render[data-shot='desk'] .cae-render__desk::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 13.85%;
+    width: 8%;
+    height: 2px;
+    border-radius: 50%;
+    transform-origin: left center;
+    background: linear-gradient(90deg, transparent, var(--studio-signal) 65%, var(--text) 83%, transparent);
+    opacity: 0;
+    animation: monitor-edge-pulse 460ms ease-out;
+    pointer-events: none;
+  }
+}
+@keyframes monitor-edge-pulse {
+  from { transform: rotate(-3.4deg) translateX(0); opacity: 0; }
+  20%, 70% { opacity: .95; }
+  to { transform: rotate(-3.4deg) translateX(335%); opacity: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .cae-render__bust { filter: none !important; }
   .cae-render__desk--articulated > img { clip-path: none; }
