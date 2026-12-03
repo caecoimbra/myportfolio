@@ -1,6 +1,34 @@
 /* A texture-space puppet. All landmarks are in the approved front view's
    768 × 1024 coordinate system. The same field moves the face and its glasses. */
 
+async function preparePortraitArt(image) {
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(image, 0, 0);
+  const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const pixels = frame.data, stride = canvas.width * 4;
+  const alpha = new Uint8ClampedArray(canvas.width * canvas.height);
+  // Contract the contaminated perimeter once. Retain fractional coverage so
+  // the cutout remains antialiased and leave all interior colors untouched.
+  for (let y = 2; y < canvas.height - 2; y++) {
+    if (y % 128 === 0) await new Promise(resolve => setTimeout(resolve, 0));
+    for (let x = 2; x < canvas.width - 2; x++) {
+      const index = y * canvas.width + x, p = index * 4;
+      if (!pixels[p + 3]) continue;
+      const near = Math.min(pixels[p + 3], pixels[p - 4 + 3], pixels[p + 4 + 3],
+        pixels[p - stride + 3], pixels[p + stride + 3]);
+      const far = Math.min(near, pixels[p - 8 + 3], pixels[p + 8 + 3],
+        pixels[p - 2 * stride + 3], pixels[p + 2 * stride + 3]);
+      alpha[index] = (near + far) / 2;
+    }
+  }
+  for (let i = 0; i < alpha.length; i++) pixels[i * 4 + 3] = alpha[i];
+  ctx.putImageData(frame, 0, 0);
+  return canvas;
+}
+
 // Corresponding points on the two authored views, in pixels within each half.
 // Lens rims, nostrils, lips and chin each get their own contour during a turn.
 const portraitPairs=[
@@ -105,13 +133,13 @@ function mountPortrait(canvas,source,{cutout=false}={}) {
     }
     vec3 eye(vec2 p, vec2 c, vec2 radius, vec3 base){
       vec2 d=p-c;
-      if(abs(d.x)>43.||abs(d.y)>47.) return base;
       vec2 eyeZone=${cutout ? 'radius*vec2(1.95,1.50)' : 'vec2(39.,43.)'};
       float zone=1.-smoothstep(.62,1.15,length(d/eyeZone));
       vec2 q=p-zone*${cutout ? 'vec2(11.,6.5)' : 'vec2(6.,3.3)'}*pose.xy;
-      vec3 openEye=at(q);
+      // Blend each eye locally and sample outside divergent fragment branches.
+      // This keeps texture filtering continuous at the edges of the eye patch.
+      vec3 openEye=mix(base,at(q),zone);
       float blink=pose.z;
-      if(blink<.001)return openEye;
       vec2 v=q-c;
       float mask=1.-smoothstep(.96,1.42,length(v/radius));
       // Borrow unoccluded skin either side of this eye, inside the lens.

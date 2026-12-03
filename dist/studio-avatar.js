@@ -154,6 +154,7 @@
     const deskImage = desk.querySelector('img');
     element.dataset.studioDesk = 'loading';
     const source = new Image();
+    let portraitArt;
     let wideHead = () => {};
     let renderer, frame, turn = 0, pullback = 0, inView = false, visible = false;
     let sourceReady = false, initialized = false;
@@ -387,14 +388,29 @@
       initialized = true;
       if (typeof mountPortrait !== 'function') return;
       try {
-        renderer = mountPortrait(canvas, source, { cutout: true });
+        renderer = mountPortrait(canvas, portraitArt || source, { cutout: true });
       } catch {
         canvas.dataset.renderer = 'unavailable';
         // The diagonal portrait shares the desk's resting angle.
       }
     }
     canvas.addEventListener('webglcontextrestored', () => { initialized = false; schedule(); });
-    source.onload = () => {
+    source.onload = async () => {
+      if (typeof preparePortraitArt === 'function') {
+        try {
+          portraitArt = await preparePortraitArt(source);
+          // The static diagonal fallback uses the same contracted silhouette.
+          portraitArt.toBlob(blob => {
+            if (!blob) return;
+            side.style.maskImage = 'url("' + URL.createObjectURL(blob) + '")';
+            side.style.maskSize = '200% 100%';
+            side.style.maskPosition = 'right center';
+            side.style.maskRepeat = 'no-repeat';
+          });
+        } catch {
+          portraitArt = null;
+        }
+      }
       element.dataset.studioPortrait = 'ready';
       sourceReady = true;
       sideGaze = gazePatches(side, source, 768, 768,
